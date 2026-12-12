@@ -1,0 +1,12 @@
+{
+  "client_id": "https://hymlock.github.io/haley/client.json",
+  "client_name": "Haley",
+  "client_uri": "https://hymlock.github.io/haley/",
+  "policy_uri": "https://hymlock.github.io/haley/privacy/",
+  "tos_uri": "https://hymlock.github.io/haley/terms/",
+  "redirect_uris": ["https://hymlock.github.io/haley/return"],
+  "grant_types": ["authorization_code", "refresh_token"],
+  "response_types": ["code"],
+  "token_endpoint_auth_method": "none",
+  "application_type": "native"
+}

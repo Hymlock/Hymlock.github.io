@@ -1,0 +1,33 @@
+.studio-tool-intro{background-image:linear-gradient(90deg,#061517 36%,transparent 72%),url(assets/haley.png)}
+.trio img[src$="haley.png"]{object-position:65% 30%}
+.studio-project img[src$="haley.png"]{object-position:83% center;mask-image:linear-gradient(90deg,black 67%,transparent 89%)}
+.haley:not(.legal){max-width:1240px}
+.haley .h-intro{display:grid;grid-template-columns:1fr;position:relative;isolation:isolate;border-radius:16px;border:1px solid #bea16b80;overflow:hidden;padding:clamp(30px,5vw,80px);min-height:clamp(510px,48vw,690px);background:#041018;margin-top:16px}
+.h-intro .keyart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 40%;z-index:-2}
+.h-intro:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#020d14f7,#03101ac9 30%,transparent 53%)}
+.h-intro>div{width:43%;text-shadow:0 2px 10px black}
+.h-intro h1{font-size:clamp(84px,10vw,148px);color:#ffe3aa;line-height:1;margin:.1em 0}
+.h-intro h2{font-size:clamp(26px,3vw,40px);text-wrap:balance}
+.h-intro p:not(.studio-kicker){font-size:17px;color:#e3ebec;margin-bottom:1.4em}
+.h-intro .studio-button{background:linear-gradient(115deg,#ffe3ad,#d7ae66);text-shadow:none}
+.haley-nav{justify-content:center}
+.haley #examples{text-align:center}
+.examples{margin:36px auto 0;max-width:940px;text-align:left;background:linear-gradient(100deg,#021018f5,#05202b80),url(assets/ridges.svg) center/cover;padding:40px 7%;border:1px solid #a5dcd142;border-radius:22px;grid-template-columns:1fr 1fr;gap:8%}
+.choices button{display:flex;align-items:center;gap:15px;margin:12px 0;background:#061722cc}
+.choices svg,.steps svg{width:24px;height:24px;flex:none}
+.steps svg{display:block;color:#f9d795;width:38px;height:38px;margin-bottom:20px}
+.handset{width:min(100%,316px);justify-self:center;background:#06111c;border-radius:38px;border:4px double #b5a17b;box-shadow:0 20px 44px #010910aa,0 0 50px #52ffe528;padding:12px 18px 25px}
+.ear{width:65px;height:6px;background:#273747;margin:0 auto 18px;border-radius:8px}
+.handset header{display:flex;gap:12px;align-items:center;color:#ffe3aa;font:25px Georgia}
+.handset header i{width:50px;height:50px;border-radius:50%;background:url(assets/haley.png) 70% 13%/350%;border:1px solid #e9c889}
+.handset header small{margin-left:auto;font-size:9px}
+.handset #reply{padding:22px 0 0;border:0;box-shadow:none;display:flex;flex-direction:column;background:none;min-height:300px}
+.handset #reply h3{order:-1;border-radius:18px 18px 4px 18px;background:#184451;padding:14px 18px;font:17px/1.4 system-ui;align-self:end;max-width:90%;margin:0 0 20px}
+#reply p{font-size:15px}.pulse{display:flex;gap:4px;align-items:center;justify-content:center}.pulse i{background:#70e9e3;width:3px;border-radius:4px;box-shadow:0 0 9px #56e9e499}
+@media(max-width:820px){
+.haley .h-intro{display:block;padding:0 0 28px}.h-intro .keyart{position:static;aspect-ratio:1.55;height:auto;mask-image:linear-gradient(black 76%,transparent)}
+.h-intro:after{display:none}.h-intro>div{width:auto;margin:-10px 22px 0;position:relative}
+.h-intro h1{font-size:74px}.examples{grid-template-columns:100%;gap:20px;padding:20px 12px}.choices button{margin:6px 0;padding:10px}
+.studio-project img[src$="haley.png"]{mask-image:linear-gradient(black 70%,transparent)}
+.studio-tool-intro{background-image:linear-gradient(transparent,#081517 170px),url(assets/haley.png);background-size:cover,100% auto;background-position:center top;background-color:#081517}
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hymlockgroves.haley",
+      "sha256_cert_fingerprints": [
+        "A5:23:DA:43:37:83:B5:E4:18:01:DB:3F:FE:64:53:0A:97:0A:00:6A:4E:ED:81:6A:41:A4:B7:9A:08:91:AD:5E"
+      ]
+    }
+  }
+]

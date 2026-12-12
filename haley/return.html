@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Back to Haley</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh; display: flex;
+         align-items: center; justify-content: center; background: #0b0f14; color: #e8eef5; }
+  main { max-width: 28rem; padding: 2rem; text-align: center; }
+  a.go { display: inline-block; margin-top: 1.25rem; padding: .8rem 1.4rem; border-radius: .6rem;
+         background: #3aa0ff; color: #04121f; font-weight: 600; text-decoration: none; }
+  p.small { margin-top: 1.5rem; font-size: .85rem; opacity: .7; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Almost done</h1>
+  <p>Your sign-in worked. Tap the button to go back to Haley and finish.</p>
+  <a class="go" id="go" href="#">Back to Haley</a>
+  <p class="small">If nothing happens, open Haley and start the connection again. This page keeps
+  nothing and sends nothing anywhere.</p>
+</main>
+<script>
+  // Hands this same address to the Haley app. Nothing is sent to any server.
+  (function () {
+    var here = location.host + location.pathname + location.search;
+    document.getElementById('go').href =
+      'intent://' + here + '#Intent;scheme=https;package=com.hymlockgroves.haley;end';
+  })();
+</script>
+</body>
+</html>
