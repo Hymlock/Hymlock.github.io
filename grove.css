@@ -118,4 +118,4 @@ body:before{position:absolute;inset:370px 0 0;mask-image:linear-gradient(transpa
   .catalog-a11y .studio-shelf-mods .work .work-copy h3{font-size:1.15rem;line-height:1.2}
   .catalog-a11y .studio-shelf-mods .work .work-actions{margin:0}
 }
-.haley-mark{border-radius:22%;object-fit:cover;flex:none}.legal section>.haley-mark{display:block;margin-bottom:16px}h1>.haley-mark,h3>.haley-mark{display:inline-block;vertical-align:middle;margin-right:.18em}.h-intro h1>.haley-mark{width:.82em;height:.82em;margin-top:-.12em}
+.haley-mark{border-radius:22%;object-fit:cover;flex:none}.legal section>.haley-mark{display:block;margin-bottom:16px}h1>.haley-mark,h2>.haley-mark,h3>.haley-mark{display:inline-block;vertical-align:middle;margin-right:.18em}.trio h3>.haley-mark{width:40px;height:40px;aspect-ratio:1;mask-image:none;margin-top:-.12em}.studio-project h2>.haley-mark{width:64px;height:64px;border-radius:22%;margin-top:-.12em}.h-intro h1>.haley-mark{width:.82em;height:.82em;margin-top:-.12em}

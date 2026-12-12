@@ -19,7 +19,6 @@
 .handset{width:min(100%,316px);justify-self:center;background:#06111c;border-radius:38px;border:4px double #b5a17b;box-shadow:0 20px 44px #010910aa,0 0 50px #52ffe528;padding:12px 18px 25px}
 .ear{width:65px;height:6px;background:#273747;margin:0 auto 18px;border-radius:8px}
 .handset header{display:flex;gap:12px;align-items:center;color:#ffe3aa;font:25px Georgia}
-.handset header i{width:50px;height:50px;border-radius:50%;background:url(assets/haley.png) 70% 13%/350%;border:1px solid #e9c889}
 .handset header small{margin-left:auto;font-size:9px}
 .handset #reply{padding:22px 0 0;border:0;box-shadow:none;display:flex;flex-direction:column;background:none;min-height:300px}
 .handset #reply h3{order:-1;border-radius:18px 18px 4px 18px;background:#184451;padding:14px 18px;font:17px/1.4 system-ui;align-self:end;max-width:90%;margin:0 0 20px}
