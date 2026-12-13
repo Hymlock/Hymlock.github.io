@@ -198,3 +198,28 @@ html:has(.shot-viewer[open]){overflow:hidden;scrollbar-gutter:stable}
 @media(max-width:400px){.haley-story .sensor-grid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.story-hero-copy{animation:hp-appear .42s ease-out both}.owl-note .owl-portrait{transition:box-shadow .2s ease}.owl-note:hover .owl-portrait{box-shadow:0 0 22px #9ad8bd50}}
 @media(prefers-reduced-motion:reduce){.story-hero-copy,.owl-note .owl-portrait{animation:none;transition:none}}
+
+/* Wake dock and picture work table. */
+.card-chapter{--card-accent:#8fe5d6;border-block:1px solid #374852}
+.card-chapter-intro,.card-edit{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(1rem,4vw,4rem);align-items:center}
+.card-chapter h2 em{color:var(--card-accent);font-style:normal}
+.card-owl{margin:0;display:flex;align-items:center;gap:.9rem;padding:1rem;background:#15313a;border:1px solid #346471;border-radius:1rem;color:#e5f6f5}
+.card-owl img{height:56px;width:56px;min-width:56px;object-fit:cover;object-position:62% 40%;border-radius:50%;border:1px solid #6db5af}
+.card-owl p,.card-edit p{margin:.35rem 0;overflow-wrap:anywhere}
+.card-walk-label{margin:clamp(1.5rem,4vw,3rem) 0 1.25rem;max-width:66ch}
+.card-walk-label h3,.card-edit h3{margin:0 0 .4rem}
+.card-walk-label p{margin:0}
+.card-walk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.7rem,2vw,1.5rem)}
+.haley-product .card-step{padding:0;margin:0;min-width:0;align-self:start}
+.haley-product .card-step>a{display:block;overflow:hidden;border:1px solid #455564;border-radius:.8rem;background:#111528}
+.haley-product .card-step img{width:100%;height:auto;max-height:none;aspect-ratio:824/1280;object-fit:contain;display:block;transition:transform 180ms ease}
+@media(hover:hover){.haley-product .card-step a:hover img{transform:scale(1.035)}}
+.card-step a:focus-visible{outline:2px solid var(--card-accent);outline-offset:4px}
+.haley-product .card-step figcaption{padding:.75rem 0;font-size:.94rem;overflow-wrap:anywhere}
+.card-step figcaption b{display:inline-block;color:#ecf8f9;font-size:1.1em;margin-block-end:.3rem}
+.card-step figcaption b span{color:var(--card-accent);margin-inline-end:.35em;font-variant-numeric:tabular-nums}
+.card-edit{margin-top:1.5rem;padding:1.3rem;border:1px solid #354d59;border-radius:1rem;background:linear-gradient(120deg,#15313a,#131d2b)}
+.card-examples{display:flex;flex-wrap:wrap;gap:.4rem 1rem;color:#bcece4}
+@media(max-width:850px){.card-walk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.card-chapter-intro,.card-edit{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.haley-product .card-step img{transition:none}}
