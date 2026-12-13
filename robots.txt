@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://hymlock.github.io/sitemap.xml

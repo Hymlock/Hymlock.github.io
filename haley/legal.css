@@ -1,0 +1,17 @@
+/* Tables and long lists on Haley's privacy, terms and credits pages. */
+.legal{line-height:1.7}
+.legal h2{margin-top:2.2em}
+.legal :is(p,li){max-width:72ch}
+.legal li{margin:.5em 0;color:var(--muted)}
+.legal li strong,.legal p strong{color:var(--ink)}
+.legal nav[aria-label="On this page"] ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+.legal nav[aria-label="On this page"] li{margin:0}
+.legal nav[aria-label="On this page"] a{display:inline-flex;align-items:center;min-height:44px;padding:.3rem 1rem;border:1px solid #446761;border-radius:2rem;background:#102d2b;text-decoration:none}
+.table-wrap{overflow-x:auto;margin:1.3rem 0;border:1px solid #3f6562;border-radius:16px;background:#0c1e22}
+.model-table{width:100%;min-width:38rem;border-collapse:collapse;text-align:left;font-size:.98rem}
+.model-table :is(th,td){padding:.75rem 1rem;border-top:1px solid #4b6b674d;vertical-align:top}
+.model-table thead th{border-top:0;color:#4fe3cf;font-size:.88rem}
+.model-table tbody th{color:#eaf6f0;width:26%}
+.model-table td{color:var(--muted)}
+.legal .studio-kicker{font-size:12.5px}
+.studio-brand small{font-size:.76rem}

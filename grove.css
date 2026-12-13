@@ -10,7 +10,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradi
 .ornament:after,.show h2:after{transform:rotate(180deg)}
 .canopy h1{font-size:clamp(3.2rem,8.5vw,8rem);letter-spacing:-.05em;margin:0;line-height:1.08}
 .canopy p:not(.studio-kicker){font:clamp(18px,2vw,23px)/1.45 Georgia;margin:16px auto 28px;max-width:660px;color:#eeeee4}
-.studio-kicker,.trio small,.haley small{font:600 11px/1.6 system-ui;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}
+.studio-kicker,.trio small,.haley small{font:600 12px/1.6 system-ui;letter-spacing:.17em;text-transform:uppercase;color:var(--accent)}
 .studio-button{background:linear-gradient(120deg,#ffe2a9,#dfb679);color:#211608;border-radius:4px;padding:.8rem 1.4rem;box-shadow:inset 0 0 0 1px #ffe6ba,0 6px 30px #0006;text-shadow:none;font-size:15px}
 .studio-button:hover{filter:brightness(1.15);color:#111}
 .show h2{font-size:clamp(24px,3vw,36px);white-space:nowrap}

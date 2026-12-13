@@ -1,5 +1,68 @@
-function revealCapability(){const id=location.hash.slice(1);if(!/^cap-[a-z]+$/.test(id))return;const d=document.getElementById(id);if(d instanceof HTMLDetailsElement)d.open=true;}
-addEventListener('hashchange',revealCapability);revealCapability();
+// Opens the guide card an address such as #cap-sound points at.
+function revealCapability() {
+  const card = /^#cap-[a-z]+$/.test(location.hash) && document.querySelector(location.hash);
+  if (!(card instanceof HTMLDetailsElement)) return;
+  if (card.hidden) resetGuide();
+  card.open = true;
+  card.scrollIntoView();
+}
+
+// Search and status filters for the guide. Without this script every card still opens by itself.
+const tools = document.querySelector('.guide-tools');
+const search = document.getElementById('cap-search');
+const cards = [...document.querySelectorAll('.cap-card')];
+const filters = [...document.querySelectorAll('.guide-filter button')];
+const openAll = document.querySelector('.guide-all');
+const result = document.querySelector('.guide-result');
+const plain = text => text.toLowerCase().replace(/[‑-]/g, '-').replace(/[‘’]/g, "'");
+
+function setAll(open) {
+  cards.forEach(card => { card.open = open; });
+  openAll.setAttribute('aria-pressed', String(open));
+  openAll.textContent = open ? 'Close all cards' : 'Open all cards';
+}
+function showGuide() {
+  const words = plain(search.value).split(/\s+/).filter(Boolean);
+  const status = filters.find(b => b.getAttribute('aria-pressed') === 'true').dataset.filter;
+  const narrowed = words.length > 0 || status !== '';
+  let shown = 0;
+  for (const card of cards) {
+    const about = plain(card.querySelector('.cap-title').textContent);
+    let inCard = 0;
+    for (const item of card.querySelectorAll('.cap-items li')) {
+      const text = about + ' ' + plain(item.textContent);
+      item.hidden = !((!status || item.dataset.status === status) && words.every(w => text.includes(w)));
+      if (!item.hidden) inCard++;
+    }
+    card.hidden = inCard === 0;
+    card.querySelector('.cap-count').firstChild.textContent = inCard;
+    shown += inCard;
+  }
+  document.querySelectorAll('.guide-band').forEach(band => { band.hidden = !band.querySelector('.cap-card:not([hidden])'); });
+  setAll(narrowed);
+  result.textContent = !narrowed ? '' : shown === 0 ? 'Nothing matches that. Try another word.' : shown === 1 ? '1 match' : shown + ' matches';
+}
+function resetGuide() {
+  search.value = '';
+  filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === '')));
+  showGuide();
+}
+if (tools && search) {
+  tools.hidden = false;
+  search.addEventListener('input', showGuide);
+  filters.forEach(button => button.addEventListener('click', () => {
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    showGuide();
+  }));
+  openAll.addEventListener('click', () => setAll(openAll.getAttribute('aria-pressed') !== 'true'));
+}
+addEventListener('hashchange', revealCapability);
+// A second click on the same link leaves the address unchanged, so open the card here too.
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#cap-"]');
+  if (link && link.hash === location.hash) setTimeout(revealCapability);
+});
+revealCapability();
 
 const shotViewer = document.getElementById('haley-screenshot-viewer');
 if (shotViewer instanceof HTMLDialogElement && typeof shotViewer.showModal === 'function') {

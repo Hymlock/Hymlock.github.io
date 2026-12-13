@@ -1,6 +1,6 @@
-.studio-tool-intro{background-image:linear-gradient(90deg,#061517 36%,transparent 72%),url(assets/haley.png)}
-.trio img[src$="haley.png"]{object-position:65% 30%}
-.studio-project img[src$="haley.png"]{object-position:83% center;mask-image:linear-gradient(90deg,black 67%,transparent 89%)}
+.studio-tool-intro{background-image:linear-gradient(90deg,#061517 36%,transparent 72%),url(assets/haley.webp)}
+.trio img[src$="haley.webp"]{object-position:65% 30%}
+.studio-project img[src$="haley.webp"]{object-position:83% center;mask-image:linear-gradient(90deg,black 67%,transparent 89%)}
 .haley:not(.legal){max-width:1240px}
 .haley .h-intro{display:grid;grid-template-columns:1fr;position:relative;isolation:isolate;border-radius:16px;border:1px solid #bea16b80;overflow:hidden;padding:clamp(30px,5vw,80px);min-height:clamp(510px,48vw,690px);background:#041018;margin-top:16px}
 .h-intro .keyart{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 40%;z-index:-2}
@@ -27,6 +27,6 @@
 .haley .h-intro{display:block;padding:0 0 28px}.h-intro .keyart{position:static;aspect-ratio:1.55;height:auto;mask-image:linear-gradient(black 76%,transparent)}
 .h-intro:after{display:none}.h-intro>div{width:auto;margin:-10px 22px 0;position:relative}
 .h-intro h1{font-size:74px}.examples{grid-template-columns:100%;gap:20px;padding:20px 12px}.choices button{margin:6px 0;padding:10px}
-.studio-project img[src$="haley.png"]{mask-image:linear-gradient(black 70%,transparent)}
-.studio-tool-intro{background-image:linear-gradient(transparent,#081517 170px),url(assets/haley.png);background-size:cover,100% auto;background-position:center top;background-color:#081517}
+.studio-project img[src$="haley.webp"]{mask-image:linear-gradient(black 70%,transparent)}
+.studio-tool-intro{background-image:linear-gradient(transparent,#081517 170px),url(assets/haley.webp);background-size:cover,100% auto;background-position:center top;background-color:#081517}
 }
