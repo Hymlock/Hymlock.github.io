@@ -1,0 +1,2 @@
+function revealCapability(){const id=location.hash.slice(1);if(!/^cap-[a-z]+$/.test(id))return;const d=document.getElementById(id);if(d instanceof HTMLDetailsElement)d.open=true;}
+addEventListener('hashchange',revealCapability);revealCapability();
