@@ -37,6 +37,7 @@ const groups = [
     ['docs/REWARD-ACCOUNTS.md', 'credits-and-demerits', 'Credits and demerits', 'Virtual points for specialists'],
   ]],
   ['Remote helpers', [
+    ['docs/REMOTE-HELPER.md', 'connect-a-remote-helper', 'Connect a remote helper', 'Connecting, trying and ending one, step by step'],
     ['docs/REMOTE-CONNECTION.md', 'remote-connection', 'Remote connection', 'Planning a remote helper'],
     ['docs/RELAY-ACTIVATE.md', 'relay-activation', 'One-time activation', 'Activating a remote helper once'],
     ['docs/REMOTE-HOST.md', 'remote-host', 'Remote host', 'Keeping a remote helper connected'],
@@ -55,18 +56,12 @@ const groups = [
 const docs = groups.flatMap(([, d]) => d), hosted = docs.filter(d => d[1]);
 const bySrc = new Map(hosted.map(d => [d[0], d]));
 
-// Example names of local seats in the documents, made neutral for the website.
-// "helper" would be wrong here, because the documents use that word for a remote assistant.
-const neutral = s => s
-  .replace(/"dot"/g, '"planner"').replace(/--seat dot\b/g, '--seat planner')
-  .replace(/No Dot process/g, 'No other assistant’s process').replace(/"astra"/g, '"planner"').replace(/--from astra\b/g, '--from planner').replace(/example-astra\b/g, 'example-planner');
-
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 const strip = h => unesc(h.replace(/<[^>]+>/g, ''));
 
 const nav = up => `<a class="skip" href="#main">Skip to content</a><header class="studio-header"><a class="studio-brand" href="${up}index.html"><span class="studio-monogram" aria-hidden="true">HG</span><span>Hymlock Groves<small>Fear of the Dark Press</small></span></a><nav aria-label="Browse the catalog"><a href="${up}work/index.html#games">Games</a><a href="${up}work/index.html#music">Music</a><a href="${up}work/index.html#tabletop">Tabletop</a><a href="${up}work/index.html#mods">Tools</a><a href="${up}haley/index.html">Haley</a><a href="${up}ai-bus/index.html" aria-current="true">AI Bus</a><a href="${up}index.html#about">About</a></nav></header>`;
-const head = (up, title, desc, path) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="icon" type="image/png" href="${up}ai-bus/icon.png"><link rel="stylesheet" href="${up}styles.css"><link rel="stylesheet" href="${up}grove.css?v=5"><link rel="stylesheet" href="${up}ai-bus/bus.css?v=1"><script src="${up}ai-bus/bus.js?v=1" defer></script><link rel="canonical" href="https://hymlock.github.io/ai-bus/docs/${path}"><meta property="og:type" content="article"><meta property="og:site_name" content="Hymlock Groves"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="https://hymlock.github.io/ai-bus/share.jpg"><meta property="og:url" content="https://hymlock.github.io/ai-bus/docs/${path}"><meta name="twitter:card" content="summary_large_image"></head><body class="studio-v2 bus-page">`;
+const head = (up, title, desc, path) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="icon" type="image/png" href="${up}ai-bus/icon.png"><link rel="stylesheet" href="${up}styles.css"><link rel="stylesheet" href="${up}grove.css?v=5"><link rel="stylesheet" href="${up}ai-bus/bus.css?v=2"><script src="${up}ai-bus/bus.js?v=1" defer></script><link rel="canonical" href="https://hymlock.github.io/ai-bus/docs/${path}"><meta property="og:type" content="article"><meta property="og:site_name" content="Hymlock Groves"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="https://hymlock.github.io/ai-bus/share.jpg"><meta property="og:url" content="https://hymlock.github.io/ai-bus/docs/${path}"><meta name="twitter:card" content="summary_large_image"></head><body class="studio-v2 bus-page">`;
 const foot = up => `<footer class="studio-footer"><a href="${up}index.html">Hymlock Groves</a><span>Fear of the Dark Press</span><a href="${up}index.html#about">About &amp; credits</a><a href="https://github.com/Hymlock/Portable-AI-Bus">Portable AI Bus on GitHub</a></footer></body></html>\n`;
 const bar = up => `<div class="bus-brand"><img src="${up}ai-bus/icon.png" width="48" height="48" alt=""><a href="${up}ai-bus/index.html">Portable AI Bus</a><span aria-hidden="true">/</span><a href="${up}ai-bus/docs/index.html">Documentation</a></div>`;
 const href = (d, base) => d[1] ? `${base}${d[1]}/index.html` : repo + d[0];
@@ -106,7 +101,8 @@ for (const [i, d] of hosted.entries()) {
     table(t) { return `<div class="scroll" tabindex="0">${base.call(this, t)}</div>\n`; },
     paragraph(t) { const h = this.parser.parseInline(t.tokens); section.text += ' ' + strip(h); return `<p>${h}</p>\n`; },
   } });
-  let body = marked.parse(neutral(readFileSync(join(src, file), 'utf8')).replace(/\r\n/g, '\n'));
+  // One sentence names somebody's own assistant, which means nothing to other readers.
+  let body = marked.parse(readFileSync(join(src, file), 'utf8').replace(/\r\n/g, '\n').replace('No Dot process', 'No other assistant’s process'));
   // Lists and tables are read for the search from the finished page.
   const parts = body.split(/(?=<h[2-6] id=")/);
   parts.forEach((p, k) => { if (sections[k]) sections[k].text = strip(p.replace(/^<h[1-6][\s\S]*?<\/h[1-6]>/, '').replace(/<\/(p|li|td|th|tr|pre)>/g, ' ')).replace(/\s+/g, ' ').trim(); });
