@@ -5,12 +5,14 @@ import { Marked } from 'marked';
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join, dirname, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const src = process.argv[2];
 if (!src) throw new Error('Name the folder of the Portable-AI-Bus repository.');
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(site, 'ai-bus', 'docs');
-const repo = 'https://github.com/Hymlock/Portable-AI-Bus/blob/main/';
+const commit = execFileSync('git', ['-C', src, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const repo = `https://github.com/Hymlock/Portable-AI-Bus/blob/${commit}/`;
 const version = JSON.parse(readFileSync(join(src, 'package.json'), 'utf8')).version;
 
 const groups = [
@@ -53,10 +55,11 @@ const groups = [
 const docs = groups.flatMap(([, d]) => d), hosted = docs.filter(d => d[1]);
 const bySrc = new Map(hosted.map(d => [d[0], d]));
 
-// Example seat names in the documents, made neutral for the website.
+// Example names of local seats in the documents, made neutral for the website.
+// "helper" would be wrong here, because the documents use that word for a remote assistant.
 const neutral = s => s
-  .replace(/"dot"/g, '"helper"').replace(/--seat dot\b/g, '--seat helper')
-  .replace(/No Dot process/g, 'No helper process').replace(/"astra"/g, '"helper"').replace(/--from astra\b/g, '--from helper').replace(/example-astra\b/g, 'example-helper');
+  .replace(/"dot"/g, '"planner"').replace(/--seat dot\b/g, '--seat planner')
+  .replace(/No Dot process/g, 'No other assistant’s process').replace(/"astra"/g, '"planner"').replace(/--from astra\b/g, '--from planner').replace(/example-astra\b/g, 'example-planner');
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unesc = s => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
@@ -112,18 +115,18 @@ for (const [i, d] of hosted.entries()) {
   const tocHtml = toc.length > 3 ? `<details class="toc"><summary>On this page</summary><ul>${toc.map(([id, t]) => `<li><a href="#${id}">${esc(t)}</a></li>`).join('')}</ul></details>` : '';
   body = body.replace('</h1>', `</h1>${tocHtml}`);
   const up = '../../../', prev = hosted[i - 1], next = hosted[i + 1];
-  const side = `<nav class="doc-nav" aria-label="Documentation"><details><summary>All documentation pages</summary>${groups.map(([g, l]) => `<h2>${g}</h2><ul>${l.map(x => `<li><a href="${href(x, '../')}"${x === d ? ' aria-current="page"' : ''}>${esc(x[2])}</a></li>`).join('')}</ul>`).join('')}</details></nav>`;
+  const side = `<nav class="doc-nav" aria-label="Documentation"><details open><summary>All documentation pages</summary>${groups.map(([g, l]) => `<h2>${g}</h2><ul>${l.map(x => `<li><a href="${href(x, '../')}"${x === d ? ' aria-current="page"' : ''}>${esc(x[2])}</a></li>`).join('')}</ul>`).join('')}</details></nav>`;
   mkdirSync(join(out, slug), { recursive: true });
   writeFileSync(join(out, slug, 'index.html'), `${head(up, `${title} | Portable AI Bus`, `${desc}. Documentation of Portable AI Bus ${version}.`, slug + '/')}${nav(up)}<div class="bus in">${bar(up)}<div class="doc-wrap">${side}<main id="main" class="doc">${body}<p class="meta">This page describes version ${version}. <a href="${repo}${file}">See the original on GitHub</a>.</p><nav class="pager" aria-label="Previous and next page">${prev ? `<a href="../${prev[1]}/index.html">← ${esc(prev[2])}</a>` : '<span></span>'}${next ? `<a href="../${next[1]}/index.html">${esc(next[2])} →</a>` : ''}</nav></main></div></div>${foot(up)}`);
 }
-const shelf = base => groups.map(([g, l]) => `<section class="shelf"><h3>${g}</h3><ul>${l.map(d => `<li><a href="${href(d, base)}"><b>${esc(d[2])}</b><span>${esc(d[3])}</span></a></li>`).join('')}</ul></section>`).join('\n');
-writeFileSync(join(out, 'index.html'), `${head('../../', 'Documentation | Portable AI Bus', `All guides for Portable AI Bus ${version}: installing, using, specialists, joint voice, remote helpers and testing.`, '')}${nav('../../')}<main id="main" class="bus in">${bar('../../')}<div class="sec"><h1>Documentation</h1><p class="intro">Everything here describes version ${version}. If you are new, begin with <a href="start-here/index.html">Start here</a>.</p><div class="search" hidden><label for="doc-search">Search all pages</label><input id="doc-search" type="search" autocomplete="off" data-index="search.json"><span id="search-state" role="status"></span></div><ul id="hits" class="hits"></ul>${shelf('')}</div></main>${foot('../../')}`);
+const shelf = (base, h) => groups.map(([g, l]) => `<section class="shelf"><${h}>${g}</${h}><ul>${l.map(d => `<li><a href="${href(d, base)}"><b>${esc(d[2])}</b><span>${esc(d[3])}</span></a></li>`).join('')}</ul></section>`).join('\n');
+writeFileSync(join(out, 'index.html'), `${head('../../', 'Documentation | Portable AI Bus', `All guides for Portable AI Bus ${version}: installing, using, specialists, joint voice, remote helpers and testing.`, '')}${nav('../../')}<main id="main" class="bus in">${bar('../../')}<div class="sec"><h1>Documentation</h1><p class="intro">Everything here describes version ${version}. If you are new, begin with <a href="start-here/index.html">Start here</a>.</p><div class="search" hidden><label for="doc-search">Search all pages</label><input id="doc-search" type="search" autocomplete="off" data-index="search.json"><span id="search-state" role="status"></span></div><ul id="hits" class="hits"></ul>${shelf('', 'h2')}</div></main>${foot('../../')}`);
 writeFileSync(join(out, 'search.json'), JSON.stringify(index));
 
 const landing = join(site, 'ai-bus', 'index.html');
 const page = readFileSync(landing, 'utf8'), a = '<!-- docs:start -->', b = '<!-- docs:end -->';
 if (!page.includes(a) || !page.includes(b)) throw new Error('The markers for the documentation list are missing in ai-bus/index.html.');
-writeFileSync(landing, page.slice(0, page.indexOf(a) + a.length) + '\n' + shelf('docs/') + '\n' + page.slice(page.indexOf(b)));
+writeFileSync(landing, page.slice(0, page.indexOf(a) + a.length) + '\n' + shelf('docs/', 'h3') + '\n' + page.slice(page.indexOf(b)));
 
 const broken = wanted.filter(([, s, h]) => !anchors.get(s)?.has(h));
 console.log(`${hosted.length} pages, ${index.length} sections, version ${version}`);

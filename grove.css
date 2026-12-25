@@ -174,3 +174,5 @@ body:before{position:absolute;inset:370px 0 0;mask-image:linear-gradient(transpa
 
 .studio-detail-art{border-radius:8px}.studio-detail-art>.keyart{width:100%}
 .studio-project.bus-promo>.studio-feature-art img{max-width:none;object-position:92% 60%}
+/* Keep the seven menu entries on one line on small phones. */
+@media(max-width:389px){.studio-header nav{gap:0 .5rem;font-size:.82rem}}

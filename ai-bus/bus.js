@@ -10,7 +10,9 @@ for (const pre of document.querySelectorAll('.code pre')) {
   });
   pre.after(b);
 }
-if (matchMedia('(min-width: 901px)').matches) document.querySelector('.doc-nav details')?.setAttribute('open', '');
+// The menu beside a page is always open on wide screens and starts closed on narrow ones.
+const menu = document.querySelector('.doc-nav details'), wide = matchMedia('(min-width: 901px)');
+if (menu) { const fit = () => { menu.open = wide.matches; }; fit(); wide.addEventListener('change', fit); }
 const field = document.getElementById('doc-search');
 if (field) {
   const hits = document.getElementById('hits'), state = document.getElementById('search-state');
