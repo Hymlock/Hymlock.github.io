@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><title>Testing | Portable AI Bus</title><meta name="description" content="Checking a build or an installation. Documentation of Portable AI Bus 0.11.0."><link rel="icon" type="image/png" href="../../../ai-bus/icon.png"><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../../grove.css?v=5"><link rel="stylesheet" href="../../../ai-bus/bus.css?v=1"><script src="../../../ai-bus/bus.js?v=1" defer></script><link rel="canonical" href="https://hymlock.github.io/ai-bus/docs/testing/"><meta property="og:type" content="article"><meta property="og:site_name" content="Hymlock Groves"><meta property="og:title" content="Testing | Portable AI Bus"><meta property="og:description" content="Checking a build or an installation. Documentation of Portable AI Bus 0.11.0."><meta property="og:image" content="https://hymlock.github.io/ai-bus/share.jpg"><meta property="og:url" content="https://hymlock.github.io/ai-bus/docs/testing/"><meta name="twitter:card" content="summary_large_image"></head><body class="studio-v2 bus-page"><a class="skip" href="#main">Skip to content</a><header class="studio-header"><a class="studio-brand" href="../../../index.html"><span class="studio-monogram" aria-hidden="true">HG</span><span>Hymlock Groves<small>Fear of the Dark Press</small></span></a><nav aria-label="Browse the catalog"><a href="../../../work/index.html#games">Games</a><a href="../../../work/index.html#music">Music</a><a href="../../../work/index.html#tabletop">Tabletop</a><a href="../../../work/index.html#mods">Tools</a><a href="../../../haley/index.html">Haley</a><a href="../../../ai-bus/index.html" aria-current="true">AI Bus</a><a href="../../../index.html#about">About</a></nav></header><div class="bus in"><div class="bus-brand"><img src="../../../ai-bus/icon.png" width="48" height="48" alt=""><a href="../../../ai-bus/index.html">Portable AI Bus</a><span aria-hidden="true">/</span><a href="../../../ai-bus/docs/index.html">Documentation</a></div><div class="doc-wrap"><nav class="doc-nav" aria-label="Documentation"><details><summary>All documentation pages</summary><h2>Begin</h2><ul><li><a href="../start-here/index.html">Start here</a></li><li><a href="../guide/index.html">Your guide</a></li><li><a href="../sign-in/index.html">Provider sign-in</a></li><li><a href="../install-update-remove/index.html">Install, update, remove</a></li></ul><h2>Run the bus</h2><ul><li><a href="../operator/index.html">Operator guide</a></li><li><a href="../how-it-fits-together/index.html">How the parts fit together</a></li><li><a href="../joint-voice/index.html">Joint voice</a></li><li><a href="../device-registry/index.html">Device registry</a></li><li><a href="../file-evidence/index.html">File evidence</a></li><li><a href="../outcome-check/index.html">Outcome check</a></li></ul><h2>Specialists</h2><ul><li><a href="../specialists/index.html">Specialists</a></li><li><a href="../talent-directory/index.html">Talent directory</a></li><li><a href="../playbooks/index.html">Playbooks</a></li><li><a href="../credits-and-demerits/index.html">Credits and demerits</a></li></ul><h2>Remote helpers</h2><ul><li><a href="../remote-connection/index.html">Remote connection</a></li><li><a href="../relay-activation/index.html">One-time activation</a></li><li><a href="../remote-host/index.html">Remote host</a></li><li><a href="../sending-work/index.html">Sending work</a></li><li><a href="../remote-relay/index.html">Remote relay</a></li><li><a href="../relay-sign-in/index.html">Relay sign-in</a></li><li><a href="../shared-results/index.html">Shared results</a></li></ul><h2>Test and background</h2><ul><li><a href="../testing/index.html" aria-current="page">Testing</a></li><li><a href="../test-mac-linux/index.html">Test on Mac or Linux</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/LOOP_ARCHITECTURE.md">Why background workers exist</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/PROVENANCE.md">Provenance</a></li></ul></details></nav><main id="main" class="doc"><h1 id="testing">Testing</h1><details class="toc"><summary>On this page</summary><ul><li><a href="#which-check-do-i-need">Which check do I need?</a></li><li><a href="#check-a-build">Check a build</a></li><li><a href="#check-the-extension">Check the extension</a></li><li><a href="#how-long-it-takes">How long it takes</a></li><li><a href="#what-is-skipped-where">What is skipped where</a></li><li><a href="#check-an-installation">Check an installation</a></li><li><a href="#before-you-hand-out-a-build">Before you hand out a build</a></li></ul></details>
+<p>How to check a build of the bus, and how to check that it is installed and working in a project. For setting it up, see the <a href="../start-here/index.html">README</a>.</p>
+<h2 id="which-check-do-i-need"><a class="a" href="#which-check-do-i-need">Which check do I need?</a></h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>You want to know</th>
+<th>Run</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Did my change break anything?</td>
+<td><code>npm run check</code></td>
+<td>copy of this repository</td>
+</tr>
+<tr>
+<td>Does the extension work in VS Code?</td>
+<td><code>npm run test:vscode</code></td>
+<td>copy of this repository</td>
+</tr>
+<tr>
+<td>May I hand this build to others?</td>
+<td><code>npm run check:release</code></td>
+<td>copy of this repository</td>
+</tr>
+<tr>
+<td>Is the bus in my project healthy?</td>
+<td><code>mailbox.js doctor</code></td>
+<td>your project</td>
+</tr>
+<tr>
+<td>Does an assistant really answer?</td>
+<td>a short test message</td>
+<td>your project</td>
+</tr>
+<tr>
+<td>Are the installed files the right ones?</td>
+<td><code>overlay-verify.js</code></td>
+<td>copy of this repository</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="check-a-build"><a class="a" href="#check-a-build">Check a build</a></h2>
+<p>You need Node.js 22 or newer and Git. (Using the bus needs only Node.js 20; the test tools need more.)</p>
+<div class="code"><pre tabindex="0"><code>npm ci
+npm run check</code></pre></div>
+<p><code>npm ci</code> installs exactly the versions in the lock file. <code>npm run check</code> then does three things: it compiles the code, runs all automatic tests and asks npm for known security problems in the libraries.</p>
+<p><strong>Good result:</strong> the test summary says <code>fail 0</code>, npm reports no problem rated high or critical, and the command ends with exit code 0. Skipped tests are normal, see <a href="#what-is-skipped-where">below</a>.</p>
+<p>The tests use temporary folders and small stand-ins. They start no real assistant, need no sign-in and use no microphone. The security check needs the internet.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>npm test</code></td>
+<td>Compile and automatic tests</td>
+</tr>
+<tr>
+<td><code>npm run check</code></td>
+<td>The same, plus the security check</td>
+</tr>
+<tr>
+<td><code>npm run test:vscode:source</code></td>
+<td>A real VS Code with the extension from this folder</td>
+</tr>
+<tr>
+<td><code>npm run test:vscode:vsix</code></td>
+<td>Builds the <code>.vsix</code>, installs it in an empty VS Code profile and tests that</td>
+</tr>
+<tr>
+<td><code>npm run test:vscode</code></td>
+<td>Both VS Code tests</td>
+</tr>
+<tr>
+<td><code>npm run test:release</code></td>
+<td><code>npm test</code> and the <code>.vsix</code> test</td>
+</tr>
+<tr>
+<td><code>npm run check:release</code></td>
+<td><code>npm run check</code> and both VS Code tests. The fullest check</td>
+</tr>
+</tbody></table>
+</div>
+<p><code>npm test</code> alone never opens VS Code, so don&#39;t take it as proof that the extension works.</p>
+<p>To run one test file, compile first. Otherwise you test the old build:</p>
+<div class="code"><pre tabindex="0"><code>npm run compile
+node --test tests/mailbox.test.js</code></pre></div>
+<h2 id="check-the-extension"><a class="a" href="#check-the-extension">Check the extension</a></h2>
+<div class="code"><pre tabindex="0"><code>npm run test:vscode</code></pre></div>
+<p>This opens a VS Code window and closes it again. It uses the program named in <code>VSCODE_EXECUTABLE_PATH</code>, or on Windows your installed VS Code, and otherwise downloads one. Your own profile and extensions are not used.</p>
+<p>It sets up two test projects, starts and stops the server, suspends, resumes and removes the bus, and checks that files it doesn&#39;t own stay as they are. Everything it made is deleted at the end.</p>
+<p><strong>Good result:</strong> the line <code>Portable AI Bus VS Code integration smoke passed.</code> appears once for each of the two tests, and the exit code is 0. Exit code 124 means that the time ran out, 125 that cleaning up failed.</p>
+<p>On Linux without a screen, use <code>xvfb-run -a npm run test:vscode</code>.</p>
+<p>To build a <code>.vsix</code> file and check that it has everything it needs to run, and nothing that isn&#39;t in Git:</p>
+<div class="code"><pre tabindex="0"><code>npm run package</code></pre></div>
+<p><strong>Good result:</strong> <code>has every part it needs, and no file that isn&#39;t in Git</code>. Otherwise it names each file. <code>node scripts/check-vsix.js</code> checks the file of the present version once more.</p>
+<p>To try your changes by hand, open this repository in VS Code and press F5. Use an empty test project in the new window.</p>
+<h2 id="how-long-it-takes"><a class="a" href="#how-long-it-takes">How long it takes</a></h2>
+<p><code>npm run check</code> has no time limit of its own. Plan for 10 to 15 minutes on a Windows computer. The long queue tests in one file (<code>queue-transport.test.js</code>) take about ten minutes of that, so don&#39;t stop it because nothing seems to happen. After compiling, the VS Code tests are stopped after 3 minutes for the source and 4 minutes for the <code>.vsix</code>. A download of VS Code counts towards that, so run the test again if the first try ran out of time.</p>
+<h2 id="what-is-skipped-where"><a class="a" href="#what-is-skipped-where">What is skipped where</a></h2>
+<p>The test summary counts skipped tests, and each one gives its reason.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What is skipped</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Linux and macOS</td>
+<td>21 tests that need Windows: how worker programs are started and ended there, one mailbox test, and two for the Skyrim tools</td>
+</tr>
+<tr>
+<td>Windows without the right to make links</td>
+<td>Some tests that need folder or file links</td>
+</tr>
+<tr>
+<td>Everywhere</td>
+<td>One comparison with old builds, unless <code>PAB_FROZEN_BINS</code> names them</td>
+</tr>
+</tbody></table>
+</div>
+<p>So a good result on Linux says little about background workers on Windows. Run the check on Windows too before you hand out a build.</p>
+<p>On GitHub, <code>npm run check</code> and the <code>.vsix</code> check are set up for Windows and Ubuntu, for each pull request to <code>main</code>, each push to <code>main</code> or to a branch of an assistant (<code>codex/</code>, <code>claude/</code>, <code>grok/</code>), once a week and on demand. The VS Code tests are set up for Ubuntu only, once a week, on demand, or for a pull request with the label <code>vscode-tier</code>. Nothing is tested on macOS.</p>
+<h2 id="check-an-installation"><a class="a" href="#check-an-installation">Check an installation</a></h2>
+<p>Run these in your project folder.</p>
+<p><strong>1. Are the stored files in order?</strong> This works with or without a running bus.</p>
+<div class="code"><pre tabindex="0"><code>node .ai-bus/bin/mailbox.js doctor</code></pre></div>
+<p>Good: <code>&quot;ok&quot;: true</code> and an empty <code>problems</code> list. A warning is not an error. If a lock file is named, make sure that no bus program is running before you remove that one file.</p>
+<p><strong>2. Are server and workers running?</strong></p>
+<div class="code"><pre tabindex="0"><code>node .ai-bus/scripts/bus-tick.js --root . --health-json</code></pre></div>
+<p>Good: each worker that you started is listed with a <code>pid</code>. That shows only that the program runs. For the server, <code>node .ai-bus/bin/worker-client.js status --root . --seat claude</code> must answer. Without VS Code, take the script from the <code>scripts</code> folder of your copy of this repository.</p>
+<p><strong>3. Does an assistant answer?</strong> Do this only when nobody has other work on the bus, because the test message passes the turn to that assistant. It uses a little of its account. If you use another chat window than Claude, change the names, and pick a word of your own.</p>
+<div class="code"><pre tabindex="0"><code>node .ai-bus/bin/mailbox.js send --from claude --to codex --kind task --subject &quot;Test&quot; --body &quot;Reply with: ready, maple 42. Change nothing.&quot;
+node .ai-bus/bin/mailbox.js inbox --for claude</code></pre></div>
+<p>Good: after a while, the second command shows an answer from <code>codex</code> with exactly your word. A receipt or an older reply doesn&#39;t count. This shows that the worker can answer now, not which account it uses. If none comes, read <code>.ai-bus/runtime/brain-codex.log</code>.</p>
+<p><strong>4. Are the installed files the right ones?</strong> This works after an update with <code>install-bin.js</code>. It needs a clean, compiled copy of this repository at the same commit, and runs there:</p>
+<div class="code"><pre tabindex="0"><code>node scripts/overlay-verify.js --root path/to/project --commit FULL_SHA --source .</code></pre></div>
+<p>Good: <code>&quot;ok&quot;: true</code>. Otherwise <code>failures</code> names each file that differs. It doesn&#39;t check <code>brains</code>, <code>providers</code>, <code>templates</code> and <code>docs</code>. See <a href="../install-update-remove/index.html">distribution</a>.</p>
+<p><strong>5. In VS Code:</strong> <strong>Portable AI Bus: Show Server and Workers</strong> shows the server and the workers.</p>
+<h2 id="before-you-hand-out-a-build"><a class="a" href="#before-you-hand-out-a-build">Before you hand out a build</a></h2>
+<ol>
+<li><code>npm run check</code> is good on Windows, and on Linux if people use it there.</li>
+<li><code>npm run test:vscode:vsix</code> is good.</li>
+<li><code>node scripts/publication-check.js</code> finds no private data, also with <code>--since origin/main</code> before a push.</li>
+<li>The new <code>.vsix</code> starts the bus in a test project, and an assistant answers there.</li>
+</ol>
+<p class="meta">This page describes version 0.11.0. <a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/TESTING.md">See the original on GitHub</a>.</p><nav class="pager" aria-label="Previous and next page"><a href="../shared-results/index.html">← Shared results</a><a href="../test-mac-linux/index.html">Test on Mac or Linux →</a></nav></main></div></div><footer class="studio-footer"><a href="../../../index.html">Hymlock Groves</a><span>Fear of the Dark Press</span><a href="../../../index.html#about">About &amp; credits</a><a href="https://github.com/Hymlock/Portable-AI-Bus">Portable AI Bus on GitHub</a></footer></body></html>

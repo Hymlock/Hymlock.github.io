@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><title>Specialists | Portable AI Bus</title><meta name="description" content="Named reviewer roles for one project. Documentation of Portable AI Bus 0.11.0."><link rel="icon" type="image/png" href="../../../ai-bus/icon.png"><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../../grove.css?v=5"><link rel="stylesheet" href="../../../ai-bus/bus.css?v=1"><script src="../../../ai-bus/bus.js?v=1" defer></script><link rel="canonical" href="https://hymlock.github.io/ai-bus/docs/specialists/"><meta property="og:type" content="article"><meta property="og:site_name" content="Hymlock Groves"><meta property="og:title" content="Specialists | Portable AI Bus"><meta property="og:description" content="Named reviewer roles for one project. Documentation of Portable AI Bus 0.11.0."><meta property="og:image" content="https://hymlock.github.io/ai-bus/share.jpg"><meta property="og:url" content="https://hymlock.github.io/ai-bus/docs/specialists/"><meta name="twitter:card" content="summary_large_image"></head><body class="studio-v2 bus-page"><a class="skip" href="#main">Skip to content</a><header class="studio-header"><a class="studio-brand" href="../../../index.html"><span class="studio-monogram" aria-hidden="true">HG</span><span>Hymlock Groves<small>Fear of the Dark Press</small></span></a><nav aria-label="Browse the catalog"><a href="../../../work/index.html#games">Games</a><a href="../../../work/index.html#music">Music</a><a href="../../../work/index.html#tabletop">Tabletop</a><a href="../../../work/index.html#mods">Tools</a><a href="../../../haley/index.html">Haley</a><a href="../../../ai-bus/index.html" aria-current="true">AI Bus</a><a href="../../../index.html#about">About</a></nav></header><div class="bus in"><div class="bus-brand"><img src="../../../ai-bus/icon.png" width="48" height="48" alt=""><a href="../../../ai-bus/index.html">Portable AI Bus</a><span aria-hidden="true">/</span><a href="../../../ai-bus/docs/index.html">Documentation</a></div><div class="doc-wrap"><nav class="doc-nav" aria-label="Documentation"><details><summary>All documentation pages</summary><h2>Begin</h2><ul><li><a href="../start-here/index.html">Start here</a></li><li><a href="../guide/index.html">Your guide</a></li><li><a href="../sign-in/index.html">Provider sign-in</a></li><li><a href="../install-update-remove/index.html">Install, update, remove</a></li></ul><h2>Run the bus</h2><ul><li><a href="../operator/index.html">Operator guide</a></li><li><a href="../how-it-fits-together/index.html">How the parts fit together</a></li><li><a href="../joint-voice/index.html">Joint voice</a></li><li><a href="../device-registry/index.html">Device registry</a></li><li><a href="../file-evidence/index.html">File evidence</a></li><li><a href="../outcome-check/index.html">Outcome check</a></li></ul><h2>Specialists</h2><ul><li><a href="../specialists/index.html" aria-current="page">Specialists</a></li><li><a href="../talent-directory/index.html">Talent directory</a></li><li><a href="../playbooks/index.html">Playbooks</a></li><li><a href="../credits-and-demerits/index.html">Credits and demerits</a></li></ul><h2>Remote helpers</h2><ul><li><a href="../remote-connection/index.html">Remote connection</a></li><li><a href="../relay-activation/index.html">One-time activation</a></li><li><a href="../remote-host/index.html">Remote host</a></li><li><a href="../sending-work/index.html">Sending work</a></li><li><a href="../remote-relay/index.html">Remote relay</a></li><li><a href="../relay-sign-in/index.html">Relay sign-in</a></li><li><a href="../shared-results/index.html">Shared results</a></li></ul><h2>Test and background</h2><ul><li><a href="../testing/index.html">Testing</a></li><li><a href="../test-mac-linux/index.html">Test on Mac or Linux</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/LOOP_ARCHITECTURE.md">Why background workers exist</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/PROVENANCE.md">Provenance</a></li></ul></details></nav><main id="main" class="doc"><h1 id="project-local-named-specialists">Project-local named specialists</h1><details class="toc"><summary>On this page</summary><ul><li><a href="#enroll-once-update-deliberately">Enroll once, update deliberately</a></li><li><a href="#record-recommendations-without-claiming-human-verification">Record recommendations without claiming human verification</a></li><li><a href="#create-and-hire-with-one-yes">Create and hire with one yes</a></li><li><a href="#one-step-named-specialist-jobs">One-step named specialist jobs</a></li></ul></details>
+<p>A named specialist is a project-scoped virtual reviewer identity, not a bus seat, human, remote account, tool grant, or release approval. Its role and memory can be rehydrated by an authorized local host or operator without mixing the owner&#39;s global/private context into the project.</p>
+<h2 id="enroll-once-update-deliberately"><a class="a" href="#enroll-once-update-deliberately">Enroll once, update deliberately</a></h2>
+<p>In the actual project root create a small UTF-8 JSON profile (example only):</p>
+<div class="code"><pre tabindex="0"><code>{&quot;id&quot;:&quot;critic&quot;,&quot;name&quot;:&quot;Critic&quot;,&quot;role&quot;:&quot;Review continuity, staging and visual coherence against this project's agreed storyboard. Return concrete findings.&quot;,&quot;authority&quot;:&quot;review-recommendation&quot;,&quot;restartTemplate&quot;:&quot;Read only the current approved project material and report findings with evidence.&quot;,&quot;memory&quot;:{&quot;path&quot;:&quot;production/review-memory.md&quot;,&quot;sha256&quot;:&quot;&lt;exact SHA-256 of approved memory file&gt;&quot;}}</code></pre></div>
+<p>Roles can be advisory or review-recommendation. Neither grants new capabilities. Memory and restartTemplate are optional. Memory must be an explicitly selected project-relative UTF-8 text file, at most 32 KiB, with its exact SHA-256. Absolute paths, traversal, symlink escapes, private bus runtime and .git/.env paths are refused. Do not put secrets or unrelated private information into an approved document. Role/restart text is bounded; no external files, global memory or credential stores are read automatically.</p>
+<p>Calculate the profile SHA-256 locally, show the owner the role and approved memory scope, and enroll only after explicit approval:</p>
+<div class="code"><pre tabindex="0"><code>node bin/project-specialists.js enroll --root PROJECT_ROOT --profile relative/profile.json --profile-sha256 PROFILE_SHA --previous none --confirm</code></pre></div>
+<p>From a source checkout after compiling, use dist/project-specialists.js. The owner-approved local operator supplies --confirm; it is not an authentication mechanism against a malicious local OS user. Store the returned revision SHA in the project handoff. Revision records and memory snapshot are exclusive append-only files under .ai-bus/runtime/project-specialists, keyed to canonical filesystem identity. The record stores the approved profile digest. Updates repeat the same command with the latest revision SHA instead of none. Concurrent writes cannot silently overwrite revisions. A partial/corrupt revision fails closed. Existing historical memory snapshots remain retrievable even when the live document changes; rehydration verifies exact pinned revision and memory content integrity. Never copy this private runtime into a public repo.</p>
+<div class="code"><pre tabindex="0"><code>node bin/project-specialists.js list --root PROJECT_ROOT
+node bin/project-specialists.js show --root PROJECT_ROOT --id critic
+node bin/project-specialists.js rehydrate --root PROJECT_ROOT --id critic --revision-sha256 APPROVED_REVISION_SHA</code></pre></div>
+<p>These are read-only. Only rehydrate with an explicit revision pin returns the stored approved memory content; show/list return bounded metadata. A restarted named specialist is a new model instance using that role, not proof of model continuity. No named role overrides current user authority or existing tool permissions. Do not pass retrieved memory to an external provider without the project&#39;s separately approved data scope.</p>
+<h2 id="record-recommendations-without-claiming-human-verification"><a class="a" href="#record-recommendations-without-claiming-human-verification">Record recommendations without claiming human verification</a></h2>
+<p>Use the existing trusted local bus evidence-record workflow to record an observation with the exact work ID and recorder, subject:</p>
+<div class="code"><pre tabindex="0"><code>specialist:critic:artifact:sha256:ARTIFACT_SHA:revision:APPROVED_REVISION_SHA</code></pre></div>
+<p>The evidence statement must be exactly review:relayed-ai:revise (or the corresponding operator-recorded source and accept/revise/reject/hold recommendation). Keep detailed observations in the existing evidence system, not copied into specialist records. Then link that existing evidence ID:</p>
+<div class="code"><pre tabindex="0"><code>node bin/project-specialists.js review --root PROJECT_ROOT --id critic --revision-sha256 APPROVED_REVISION_SHA --artifact relative/artifact --artifact-sha256 ARTIFACT_SHA --work-id 12 --evidence-id EXISTING_UUID --recorded-by operator --source relayed-ai --recommendation revise --confirm</code></pre></div>
+<p>The artifact itself is hashed locally with the bus artifact-digest helper (streamed, maximum 2 GiB, regular project file; larger files require a reviewed artifact manifest), the approved role revision must authorize review recommendations, and the existing current evidence record must match work ID, recorder, artifact and role revision, source and recommendation. No evidence receipt can be supplied as an arbitrary JSON object. A duplicate evidence reference is refused; a later revision/recommendation uses its own new evidence record, preserving previous metadata.</p>
+<div class="code"><pre tabindex="0"><code>node bin/project-specialists.js reviews --root PROJECT_ROOT --id critic</code></pre></div>
+<p>Returns recorded recommendations and record SHA-256s, not evidence statement content. Even if the evidence store marks a particular observation verified, this does not prove human identity, artistic judgment or owner authorization to publish. Relayed AI and operator-recorded recommendations are distinguishable; neither is represented as verified human review. All output is recommendation-only. An independent production decision remains with the actual authorized owner/operator. No network calls, remote registration, publishing or automatic approval occurs.</p>
+<h2 id="create-and-hire-with-one-yes"><a class="a" href="#create-and-hire-with-one-yes">Create and hire with one yes</a></h2>
+<p>The assistant in the owner&#39;s chat runs these, for any mix of assistants:</p>
+<div class="code"><pre tabindex="0"><code>node .ai-bus/bin/specialist-jobs.js guide
+node .ai-bus/bin/specialist-jobs.js propose PROJECT_ROOT -
+node .ai-bus/bin/specialist-jobs.js create PROJECT_ROOT -</code></pre></div>
+<p><code>guide</code> prints the steps to ask and an example input. <code>-</code> reads the JSON from
+standard input. <code>propose</code> is read-only and returns the exact text to show the
+owner with its proposalSha256. <code>create</code> needs the same input, approved set to
+that hash and confirm:true; any difference is refused and nothing changes.
+The hash covers the whole text shown, including who may check and the credit
+setting, so if one of them changes, propose again. The accepted approval is
+written to .ai-bus/runtime/specialist-jobs first; a later try with it continues.
+A lock left by a program that was ended is never removed by itself.
+Over the server: specialist_propose for any registered seat, specialist_create
+for the operator only. The bus cannot prove who typed the yes, because
+assistants work in the owner&#39;s account.</p>
+<p>Creating and hiring are two steps with their own result. &quot;Created. No job yet.&quot;
+means that only the first one worked; the same command again continues and sends
+nothing twice. Without job, only the first step runs. Hiring follows the rules
+below, so credits and demerits turn on at the first hire and an explicit &quot;off&quot;
+stays off.</p>
+<p>Origin is required: own (written from the owner&#39;s words), online (address,
+licence and ideas are needed; write &quot;not stated&quot; if no licence is given) or
+import. The bus keeps ideas and, if you give it as sourceSha256, the hash of the
+page that was read. It takes no file name, never keeps the text, and
+never opens the address. Addresses are https without sign-in, <code>?</code> or <code>#</code>.
+Read it with <code>talent-directory.js origin --id ID</code>. See TALENT-DIRECTORY.md.</p>
+<h2 id="one-step-named-specialist-jobs"><a class="a" href="#one-step-named-specialist-jobs">One-step named specialist jobs</a></h2>
+<p>Owner operator: specialist-jobs hire PROJECT_ROOT JSON, with id, talentId,
+profileId, issuer, host, role and confirm:true (or authenticated operator
+specialist_job_hire). The selected owner-local talent supplies its skills and
+matching approved transferable playbook; only project-local memoryless
+review-recommendation profile and credit link are provisioned. Host is the
+maker. The first hire with no recorded reward policy automatically creates
+specialist-only credits and demerits, all registered independent reviewers;
+the immutable policy records the job and talent IDs. Explicit existing
+settings remain untouched, including disabled credits or demerits.
+Neither hire nor handoff starts a model or paid service.</p>
+<p>The authenticated host calls specialist_job_handoff with id, artifactPath,
+artifactSha256. Exact bytes are checked, and an eligible independent registered
+seat receives a review request. If no reviewer is eligible, handoff remains
+pending and can be replayed. The reviewer calls specialist_job_review with id,
+disposition, rubric (outcome, evidence, quality, efficiency), reason and lesson.
+The exact delegated work and artifact claim, fresh hash verification and
+separate recommendation must satisfy existing settlement. To identify an
+avoidable failure explicitly, use needs-improvement and demeritPoints (1–25);
+justified rejection and hold do not become penalties. If a policy is off,
+the review remains recorded with no points. No additional tools or authority.
+Ambiguous mailbox send reservations hold for reconciliation, not blind retries.</p>
+<p>For repeat hires, each job pins the exact approved role revision. A changed
+role for the same previously hired specialist creates a new revision of the
+same linked virtual account; older jobs retain their own review proof/revision.
+A revoked talent link stays revoked and is reported, while project work can
+continue. Hire and review-request mail preserve the existing baton.</p>
+<p>Private artifact reviews are limited to the owner-approved localReviewers
+list pinned on hire. If no list is supplied, registered built-in local seat
+names are the compatibility default; custom names require explicit operator
+approval as local. Durable relay remote identities and known remote names
+are excluded even if listed. Unknown seats that have a live lease are not
+automatically local. A live eligible local seat is preferred, then the
+eligible issuer; reviewerKnownAwake=false means wake status not demonstrated.
+No local candidate leaves the job pending with a diagnosis.</p>
+<p>Operator may use specialist_job_reassign with id, reviewer, confirm:true, or
+specialist-jobs reassign ROOT JSON, to replace an unanswered review with an
+eligible local reviewer. This appends a new delegation and refuses the old
+reviewer. If an evidence proof is already promoted or a review is recorded,
+the reassignment is held rather than rewriting the proof. If a job lock
+remains after a process stops, verify process death and review current
+reservation, mailbox messages, proof and settlement receipts manually;
+do not auto-remove locks or replay ambiguous sends. A missing send receipt
+requires operator reconciliation rather than duplicate dispatch.</p>
+<p>Existing hand-enrolled profiles may be hired and revised only if
+their exact project account is already linked to the same owner-local talent
+(active or revoked) or a prior job pins the existing revision and talent.
+Existing credit balance and revoked link state remain intact. An unlinked existing profile is not silently adopted unless its entire
+profile exactly matches the intended memoryless hire, allowing retry of an
+interrupted first hire without a new revision. Any extra memory or restart
+context makes that exact-match exception inapplicable. Only role text changes. The existing verified memory snapshot (path, hash,
+and stored content) and restart template are copied exactly, without re-reading
+the live memory file or placing either in job mail. Existing authority remains
+unchanged; advisory-only profiles cannot become reviewers through a job hire. Job IDs work-&lt;number&gt; are reserved for work index receipts.</p>
+<p class="meta">This page describes version 0.11.0. <a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/PROJECT-SPECIALISTS.md">See the original on GitHub</a>.</p><nav class="pager" aria-label="Previous and next page"><a href="../outcome-check/index.html">← Outcome check</a><a href="../talent-directory/index.html">Talent directory →</a></nav></main></div></div><footer class="studio-footer"><a href="../../../index.html">Hymlock Groves</a><span>Fear of the Dark Press</span><a href="../../../index.html#about">About &amp; credits</a><a href="https://github.com/Hymlock/Portable-AI-Bus">Portable AI Bus on GitHub</a></footer></body></html>

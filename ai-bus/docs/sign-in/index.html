@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><title>Provider sign-in | Portable AI Bus</title><meta name="description" content="Signing in to Claude, Codex and Grok for background work. Documentation of Portable AI Bus 0.11.0."><link rel="icon" type="image/png" href="../../../ai-bus/icon.png"><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../../grove.css?v=5"><link rel="stylesheet" href="../../../ai-bus/bus.css?v=1"><script src="../../../ai-bus/bus.js?v=1" defer></script><link rel="canonical" href="https://hymlock.github.io/ai-bus/docs/sign-in/"><meta property="og:type" content="article"><meta property="og:site_name" content="Hymlock Groves"><meta property="og:title" content="Provider sign-in | Portable AI Bus"><meta property="og:description" content="Signing in to Claude, Codex and Grok for background work. Documentation of Portable AI Bus 0.11.0."><meta property="og:image" content="https://hymlock.github.io/ai-bus/share.jpg"><meta property="og:url" content="https://hymlock.github.io/ai-bus/docs/sign-in/"><meta name="twitter:card" content="summary_large_image"></head><body class="studio-v2 bus-page"><a class="skip" href="#main">Skip to content</a><header class="studio-header"><a class="studio-brand" href="../../../index.html"><span class="studio-monogram" aria-hidden="true">HG</span><span>Hymlock Groves<small>Fear of the Dark Press</small></span></a><nav aria-label="Browse the catalog"><a href="../../../work/index.html#games">Games</a><a href="../../../work/index.html#music">Music</a><a href="../../../work/index.html#tabletop">Tabletop</a><a href="../../../work/index.html#mods">Tools</a><a href="../../../haley/index.html">Haley</a><a href="../../../ai-bus/index.html" aria-current="true">AI Bus</a><a href="../../../index.html#about">About</a></nav></header><div class="bus in"><div class="bus-brand"><img src="../../../ai-bus/icon.png" width="48" height="48" alt=""><a href="../../../ai-bus/index.html">Portable AI Bus</a><span aria-hidden="true">/</span><a href="../../../ai-bus/docs/index.html">Documentation</a></div><div class="doc-wrap"><nav class="doc-nav" aria-label="Documentation"><details><summary>All documentation pages</summary><h2>Begin</h2><ul><li><a href="../start-here/index.html">Start here</a></li><li><a href="../guide/index.html">Your guide</a></li><li><a href="../sign-in/index.html" aria-current="page">Provider sign-in</a></li><li><a href="../install-update-remove/index.html">Install, update, remove</a></li></ul><h2>Run the bus</h2><ul><li><a href="../operator/index.html">Operator guide</a></li><li><a href="../how-it-fits-together/index.html">How the parts fit together</a></li><li><a href="../joint-voice/index.html">Joint voice</a></li><li><a href="../device-registry/index.html">Device registry</a></li><li><a href="../file-evidence/index.html">File evidence</a></li><li><a href="../outcome-check/index.html">Outcome check</a></li></ul><h2>Specialists</h2><ul><li><a href="../specialists/index.html">Specialists</a></li><li><a href="../talent-directory/index.html">Talent directory</a></li><li><a href="../playbooks/index.html">Playbooks</a></li><li><a href="../credits-and-demerits/index.html">Credits and demerits</a></li></ul><h2>Remote helpers</h2><ul><li><a href="../remote-connection/index.html">Remote connection</a></li><li><a href="../relay-activation/index.html">One-time activation</a></li><li><a href="../remote-host/index.html">Remote host</a></li><li><a href="../sending-work/index.html">Sending work</a></li><li><a href="../remote-relay/index.html">Remote relay</a></li><li><a href="../relay-sign-in/index.html">Relay sign-in</a></li><li><a href="../shared-results/index.html">Shared results</a></li></ul><h2>Test and background</h2><ul><li><a href="../testing/index.html">Testing</a></li><li><a href="../test-mac-linux/index.html">Test on Mac or Linux</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/LOOP_ARCHITECTURE.md">Why background workers exist</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/PROVENANCE.md">Provenance</a></li></ul></details></nav><main id="main" class="doc"><h1 id="signing-in-to-claude-codex-and-grok">Signing in to Claude, Codex and Grok</h1><details class="toc"><summary>On this page</summary><ul><li><a href="#sign-in">Sign in</a></li><li><a href="#what-the-bus-looks-for">What the bus looks for</a></li><li><a href="#which-sign-in-is-used">Which sign-in is used</a></li><li><a href="#api-keys-can-cost-extra">API keys can cost extra</a></li><li><a href="#what-the-bus-never-does">What the bus never does</a></li><li><a href="#when-a-sign-in-stops-working">When a sign-in stops working</a></li></ul></details>
+<p>The bus has no account of its own. Each background worker starts its company&#39;s own program on your computer, and that program uses the sign-in you made there. You sign in once for each assistant, in a normal terminal.</p>
+<p>You don&#39;t need an API key. If you do have one set, read <a href="#api-keys-can-cost-extra">API keys can cost extra</a> first.</p>
+<h2 id="sign-in"><a class="a" href="#sign-in">Sign in</a></h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Assistant</th>
+<th>Sign in</th>
+<th>Check</th>
+<th>Sign out</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claude</td>
+<td><code>claude auth login</code></td>
+<td><code>claude auth status --text</code></td>
+<td><code>claude auth logout</code></td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>codex login</code></td>
+<td><code>codex login status</code></td>
+<td><code>codex logout</code></td>
+</tr>
+<tr>
+<td>Grok</td>
+<td><code>grok login</code></td>
+<td>send a test message, see below</td>
+<td><code>grok logout</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>You need this only for assistants that work in the background. The one in your chat window uses that window&#39;s own sign-in.</p>
+<p><strong>The real test is a message.</strong> When a worker starts, the bus only checks that the program is there. Whether the sign-in works shows with the first message. <a href="../testing/index.html#check-an-installation">Testing</a> has one that you can send.</p>
+<h2 id="what-the-bus-looks-for"><a class="a" href="#what-the-bus-looks-for">What the bus looks for</a></h2>
+<p>It takes the first program that it finds, in this order.</p>
+<p><strong>Claude</strong></p>
+<ol>
+<li>On Windows: <code>claude.exe</code> in npm&#39;s own folder, then <code>claude.exe</code>, <code>claude.cmd</code> or <code>claude.bat</code> in npm&#39;s program folder and in the folders of <code>PATH</code></li>
+<li>On Linux and macOS: <code>claude</code> in <code>PATH</code></li>
+</ol>
+<p><strong>Codex</strong></p>
+<ol>
+<li>The file named in <code>CODEX_CLI_PATH</code></li>
+<li><code>codex.exe</code> on Windows, otherwise <code>codex</code>, in the folders of <code>PATH</code></li>
+<li>The program inside the Codex extension of VS Code, newest first by name</li>
+</ol>
+<p>On Windows, npm may install Codex without a <code>codex.exe</code> in <code>PATH</code>. If the worker isn&#39;t found, set <code>CODEX_CLI_PATH</code> to the full path of the program.</p>
+<p><strong>Grok</strong></p>
+<ol>
+<li>The file named in <code>GROK_CLI_PATH</code></li>
+<li><code>bin</code> in the folder named in <code>GROK_HOME</code>, or in <code>.grok</code> in your home folder</li>
+<li><code>grok.exe</code> on Windows, otherwise <code>grok</code>, in the folders of <code>PATH</code></li>
+</ol>
+<p>The programs get the settings of the terminal in which you started the bus. If you change an environment variable, restart the bus from a new terminal.</p>
+<h2 id="which-sign-in-is-used"><a class="a" href="#which-sign-in-is-used">Which sign-in is used</a></h2>
+<p><strong>Codex and Grok</strong> have one way only: their own program. If it can&#39;t sign in or has no credit left, the worker does no more work until that is solved. It may keep running and waiting.</p>
+<p><strong>Claude</strong> has three, tried in this order. All of them belong to Anthropic.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>Way</th>
+<th>Uses</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>cli</code></td>
+<td>The Claude Code program with your sign-in</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>oauth</code></td>
+<td>Anthropic&#39;s programming library, if it is installed, with whatever sign-in that library finds by itself. That can be a profile made with <code>ant auth login</code>, but also a key that is set</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>api</code></td>
+<td>The same library, with the key in <code>ANTHROPIC_API_KEY</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>The bus goes to the next one if a way fails, whatever the reason. If it is only asked to slow down, it waits and tries the same way twice more first. You need only the first. Ways 2 and 3 can write messages and use the bus, but they can&#39;t open or change your files.</p>
+<p><code>PORTABLE_AI_BUS_PROVIDER_CHAIN</code> changes the order or leaves ways out, for example <code>cli</code> alone. It applies to <strong>every</strong> worker that you start with it, and a worker refuses to start if the list names another company. So use it only when Claude is your only background worker.</p>
+<h2 id="api-keys-can-cost-extra"><a class="a" href="#api-keys-can-cost-extra">API keys can cost extra</a></h2>
+<p>A key is usually paid by use, on top of a subscription. Which sign-in a program prefers is up to its company and can change, so check its own settings if you are unsure.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>If this is set where you start the bus</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ANTHROPIC_API_KEY</code> or <code>ANTHROPIC_AUTH_TOKEN</code></td>
+<td>Claude Code may use it <strong>instead of your subscription</strong> when a program starts it, as the bus does, and that can cost extra. It doesn&#39;t ask.</td>
+</tr>
+<tr>
+<td><code>CODEX_API_KEY</code></td>
+<td>The bus passes it on to Codex, which may use it instead of your saved sign-in</td>
+</tr>
+<tr>
+<td><code>XAI_API_KEY</code></td>
+<td>Grok uses it only if you aren&#39;t signed in</td>
+</tr>
+</tbody></table>
+</div>
+<p>To use only your subscriptions, start the bus from a terminal in which none of them is set. To look:</p>
+<div class="code"><pre tabindex="0"><code>env | cut -d= -f1 | grep -E &quot;ANTHROPIC|CODEX|XAI&quot;</code></pre></div>
+<p>In PowerShell: <code>Get-ChildItem Env: | Where-Object Name -match &#39;ANTHROPIC|CODEX|XAI&#39; | Select-Object Name</code>. Both show only the names, not the keys.</p>
+<h2 id="what-the-bus-never-does"><a class="a" href="#what-the-bus-never-does">What the bus never does</a></h2>
+<ul>
+<li><strong>It never asks you for a password or key,</strong> and it never signs you in or out.</li>
+<li><strong>It doesn&#39;t open the files in which Claude Code, Codex and Grok keep their sign-in.</strong> Only those programs do.</li>
+<li><strong>It doesn&#39;t put a sign-in into the project,</strong> a message or an answer.</li>
+<li><strong>It never lets one assistant use another company&#39;s account.</strong> If Grok is out of credit, Grok&#39;s work stops, and nobody else speaks in its name. This is a rule of the bus, not a wall: see the next two points.</li>
+</ul>
+<p>Three things you should know:</p>
+<ul>
+<li><strong>Keys in the environment are visible to all workers.</strong> Each program that the bus starts gets all environment variables, also those of the other companies.</li>
+<li><strong>Workers act as you.</strong> Their programs run with full permissions, so they could read your files, sign-ins included. Use only assistants that you would trust with that.</li>
+<li><strong>Error messages are saved.</strong> The first part of what a program says when it fails goes into its log in <code>.ai-bus/runtime</code>. Look through a log before you share it.</li>
+</ul>
+<p>The bus&#39;s own tokens are something else. They are made new at every start, are valid only on your computer, and let each worker use only its own seat. A remote helper has its own sign-in at GitHub, see <a href="../relay-sign-in/index.html">relay sign-in</a>.</p>
+<h2 id="when-a-sign-in-stops-working"><a class="a" href="#when-a-sign-in-stops-working">When a sign-in stops working</a></h2>
+<p>The status line shows <code>NOT-SIGNED-IN</code> with the assistant&#39;s name, or <code>SPENT-SEAT</code> if it is out of credit. If the reason isn&#39;t clear, the log says more, for example <code>.ai-bus/runtime/brain-codex.log</code>.</p>
+<ol>
+<li>Run the check from the first table.</li>
+<li>Sign in again, or wait until your limit starts anew.</li>
+<li>Send the worker a message. It uses the new sign-in by itself, and the mark goes away with its first answer. Messages that it couldn&#39;t handle meanwhile may have been put aside. Whoever sent such a message gets a report that begins with <code>NOT DONE</code>. The <a href="../operator/index.html#supervisor-and-brains">operator guide</a> shows how to put them back.</li>
+<li>If nothing happens, restart the bus.</li>
+</ol>
+<p>A sign-in can also run out by date. Some versions of Claude Code show when, with <code>claude auth status --text</code>.</p>
+<p class="meta">This page describes version 0.11.0. <a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/AUTH.md">See the original on GitHub</a>.</p><nav class="pager" aria-label="Previous and next page"><a href="../guide/index.html">← Your guide</a><a href="../install-update-remove/index.html">Install, update, remove →</a></nav></main></div></div><footer class="studio-footer"><a href="../../../index.html">Hymlock Groves</a><span>Fear of the Dark Press</span><a href="../../../index.html#about">About &amp; credits</a><a href="https://github.com/Hymlock/Portable-AI-Bus">Portable AI Bus on GitHub</a></footer></body></html>

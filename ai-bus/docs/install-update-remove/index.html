@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><title>Install, update, remove | Portable AI Bus</title><meta name="description" content="Building it, updating it, going back and taking it out. Documentation of Portable AI Bus 0.11.0."><link rel="icon" type="image/png" href="../../../ai-bus/icon.png"><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../../grove.css?v=5"><link rel="stylesheet" href="../../../ai-bus/bus.css?v=1"><script src="../../../ai-bus/bus.js?v=1" defer></script><link rel="canonical" href="https://hymlock.github.io/ai-bus/docs/install-update-remove/"><meta property="og:type" content="article"><meta property="og:site_name" content="Hymlock Groves"><meta property="og:title" content="Install, update, remove | Portable AI Bus"><meta property="og:description" content="Building it, updating it, going back and taking it out. Documentation of Portable AI Bus 0.11.0."><meta property="og:image" content="https://hymlock.github.io/ai-bus/share.jpg"><meta property="og:url" content="https://hymlock.github.io/ai-bus/docs/install-update-remove/"><meta name="twitter:card" content="summary_large_image"></head><body class="studio-v2 bus-page"><a class="skip" href="#main">Skip to content</a><header class="studio-header"><a class="studio-brand" href="../../../index.html"><span class="studio-monogram" aria-hidden="true">HG</span><span>Hymlock Groves<small>Fear of the Dark Press</small></span></a><nav aria-label="Browse the catalog"><a href="../../../work/index.html#games">Games</a><a href="../../../work/index.html#music">Music</a><a href="../../../work/index.html#tabletop">Tabletop</a><a href="../../../work/index.html#mods">Tools</a><a href="../../../haley/index.html">Haley</a><a href="../../../ai-bus/index.html" aria-current="true">AI Bus</a><a href="../../../index.html#about">About</a></nav></header><div class="bus in"><div class="bus-brand"><img src="../../../ai-bus/icon.png" width="48" height="48" alt=""><a href="../../../ai-bus/index.html">Portable AI Bus</a><span aria-hidden="true">/</span><a href="../../../ai-bus/docs/index.html">Documentation</a></div><div class="doc-wrap"><nav class="doc-nav" aria-label="Documentation"><details><summary>All documentation pages</summary><h2>Begin</h2><ul><li><a href="../start-here/index.html">Start here</a></li><li><a href="../guide/index.html">Your guide</a></li><li><a href="../sign-in/index.html">Provider sign-in</a></li><li><a href="../install-update-remove/index.html" aria-current="page">Install, update, remove</a></li></ul><h2>Run the bus</h2><ul><li><a href="../operator/index.html">Operator guide</a></li><li><a href="../how-it-fits-together/index.html">How the parts fit together</a></li><li><a href="../joint-voice/index.html">Joint voice</a></li><li><a href="../device-registry/index.html">Device registry</a></li><li><a href="../file-evidence/index.html">File evidence</a></li><li><a href="../outcome-check/index.html">Outcome check</a></li></ul><h2>Specialists</h2><ul><li><a href="../specialists/index.html">Specialists</a></li><li><a href="../talent-directory/index.html">Talent directory</a></li><li><a href="../playbooks/index.html">Playbooks</a></li><li><a href="../credits-and-demerits/index.html">Credits and demerits</a></li></ul><h2>Remote helpers</h2><ul><li><a href="../remote-connection/index.html">Remote connection</a></li><li><a href="../relay-activation/index.html">One-time activation</a></li><li><a href="../remote-host/index.html">Remote host</a></li><li><a href="../sending-work/index.html">Sending work</a></li><li><a href="../remote-relay/index.html">Remote relay</a></li><li><a href="../relay-sign-in/index.html">Relay sign-in</a></li><li><a href="../shared-results/index.html">Shared results</a></li></ul><h2>Test and background</h2><ul><li><a href="../testing/index.html">Testing</a></li><li><a href="../test-mac-linux/index.html">Test on Mac or Linux</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/LOOP_ARCHITECTURE.md">Why background workers exist</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/PROVENANCE.md">Provenance</a></li></ul></details></nav><main id="main" class="doc"><h1 id="build-install-update-and-remove">Build, install, update and remove</h1><details class="toc"><summary>On this page</summary><ul><li><a href="#build-the-extension">Build the extension</a></li><li><a href="#install">Install</a></li><li><a href="#back-up-first">Back up first</a></li><li><a href="#update-with-vs-code">Update with VS Code</a></li><li><a href="#update-without-vs-code">Update without VS Code</a></li><li><a href="#go-back-to-the-version-before">Go back to the version before</a></li><li><a href="#remove">Remove</a></li><li><a href="#release-folder-with-the-skyrim-kit">Release folder with the Skyrim kit</a></li></ul></details>
+<p>How to make the extension file, put the bus into a project, bring it up to date, go back, and take it out again. For a first start, the <a href="../start-here/index.html">README</a> is enough.</p>
+<p>There are two ways to use the bus, and they are updated differently:</p>
+<ul>
+<li><strong>With VS Code:</strong> the extension copies the whole bus into <code>.ai-bus</code> in your project. It runs from there.</li>
+<li><strong>Without VS Code:</strong> the bus runs from a copy of this repository. Your project&#39;s <code>.ai-bus</code> holds the commands, the messages and the settings.</li>
+</ul>
+<p><strong>Before an update, going back or removing, end the bus.</strong> A pause isn&#39;t enough, because the server and other programs keep running and Windows may not let their files be replaced. The <a href="../operator/index.html#start-restart-end">operator guide</a> shows how. Restarting the computer also ends it.</p>
+<h2 id="build-the-extension"><a class="a" href="#build-the-extension">Build the extension</a></h2>
+<p>You need Node.js 22 or newer.</p>
+<div class="code"><pre tabindex="0"><code>npm ci
+npm run check:release
+npm run package</code></pre></div>
+<p>This makes <code>portable-ai-bus-0.11.0.vsix</code> in the same folder. The second line is the full test, see <a href="../testing/index.html">testing</a>. The last one also checks the file: it must have everything it needs to run, and nothing that isn&#39;t in Git. If it names a file, that file may be private. Move it out of the folder. If the file is in <code>dist</code>, delete <code>dist</code> first. Then run the command again.</p>
+<p>If you hand the file to someone, give them its SHA-256 as well, so that they can check that it arrived unchanged:</p>
+<div class="code"><pre tabindex="0"><code>sha256sum portable-ai-bus-0.11.0.vsix</code></pre></div>
+<p>In PowerShell: <code>Get-FileHash portable-ai-bus-0.11.0.vsix</code>. On a Mac: <code>shasum -a 256 portable-ai-bus-0.11.0.vsix</code>.</p>
+<h2 id="install"><a class="a" href="#install">Install</a></h2>
+<p><strong>With VS Code:</strong> in VS Code, run <strong>Extensions: Install from VSIX...</strong>, or use the command below. Then open your project, trust it, and run <strong>Portable AI Bus: Initialize Workspace</strong>.</p>
+<div class="code"><pre tabindex="0"><code>code --install-extension portable-ai-bus-0.11.0.vsix</code></pre></div>
+<p>If a Mac doesn&#39;t know <code>code</code>, first run <strong>Shell Command: Install &#39;code&#39; command in PATH</strong> in VS Code.</p>
+<p><strong>Without VS Code:</strong> run <code>npm ci</code> and <code>npm run compile</code> in a copy of this repository. The first <code>bus-up.js</code> prepares the project, see the <a href="../start-here/index.html">README</a>.</p>
+<h2 id="back-up-first"><a class="a" href="#back-up-first">Back up first</a></h2>
+<p>After ending the bus, copy its folder to a place outside the project. Use a new name each time.</p>
+<div class="code"><pre tabindex="0"><code>cp -R .ai-bus ../ai-bus-backup-1</code></pre></div>
+<p>In PowerShell: <code>Copy-Item .ai-bus ..\ai-bus-backup-1 -Recurse</code>.</p>
+<p>The copy holds private messages, so don&#39;t publish it. A development kit in <code>.ai-bus/toolchains</code> can be several gigabytes. You may leave it out.</p>
+<h2 id="update-with-vs-code"><a class="a" href="#update-with-vs-code">Update with VS Code</a></h2>
+<ol>
+<li>End the bus and make the backup.</li>
+<li>Install the new file: <code>code --install-extension portable-ai-bus-0.11.0.vsix --force</code></li>
+<li>Reload VS Code and run <strong>Portable AI Bus: Initialize Workspace</strong> again.</li>
+<li>Start the bus as usual.</li>
+</ol>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Replaced</th>
+<th>Kept</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The programs, guides and templates: <code>bin</code>, <code>brains</code>, <code>docs</code>, <code>providers</code>, <code>templates</code>, and the bus&#39;s own scripts and libraries. Files that differ from the new version, your own ones too, are first copied to <code>.ai-bus/upgrade-backups</code> (only the libraries in <code>node_modules</code> aren&#39;t).</td>
+<td>Messages, goals, claims, evidence and receipts</td>
+</tr>
+<tr>
+<td>Instruction files that the bus made and nobody has changed since</td>
+<td>Instruction files that you changed</td>
+</tr>
+<tr>
+<td></td>
+<td><code>capabilities.json</code>, <code>joint-voice.json</code> and <code>toolchains</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>If the bus is suspended, resume it before you begin. Otherwise step 3 stops partway.</p>
+<h2 id="update-without-vs-code"><a class="a" href="#update-without-vs-code">Update without VS Code</a></h2>
+<ol>
+<li>End the bus and make the backup.</li>
+<li>In your copy of this repository, get the new version, then run <code>npm ci</code> and <code>npm run compile</code>.</li>
+<li>There, look at what would change, then do it:</li>
+</ol>
+<div class="code"><pre tabindex="0"><code>node scripts/install-bin.js --to path/to/project/.ai-bus --with-brain --dry-run
+node scripts/install-bin.js --to path/to/project/.ai-bus --with-brain</code></pre></div>
+<ol start="4">
+<li>Compare the installed files with your copy. <code>FULL_SHA</code> is the output of <code>git rev-parse HEAD</code>:</li>
+</ol>
+<div class="code"><pre tabindex="0"><code>node scripts/overlay-verify.js --root path/to/project --commit FULL_SHA --source .</code></pre></div>
+<p><code>&quot;ok&quot;: true</code> means that all of them are the same. Then start the bus from the repository as usual.</p>
+<ul>
+<li><strong>Your copy must be clean.</strong> The installer stops if you have changes that aren&#39;t committed.</li>
+<li><strong>Changed scripts.</strong> It also stops if a script in <code>.ai-bus/scripts</code> isn&#39;t one that it installed. <code>--replace-scripts</code> saves the old ones in <code>.ai-bus/upgrade-backups</code> and goes on.</li>
+<li><strong>Changed files in <code>bin</code></strong> are saved in the same folder before they are replaced.</li>
+<li><strong>A running bus.</strong> The installer tells you if the bus is running with the older programs. Restart it then.</li>
+<li><strong>What it leaves alone.</strong> Messages, settings, and the folders <code>brains</code>, <code>providers</code>, <code>templates</code> and <code>docs</code>. For a project that was set up with VS Code, use the VS Code way, so that these are updated too.</li>
+</ul>
+<h2 id="go-back-to-the-version-before"><a class="a" href="#go-back-to-the-version-before">Go back to the version before</a></h2>
+<p>End the bus first, and close the connection to a remote helper if there is one. Make a backup of how it is now, even if it doesn&#39;t work well.</p>
+<p>The safe way is to put back the older version together with the backup that you made while it was in use. An older version may also read the newer messages, but that isn&#39;t tested, so try it on a copy first. Versions before 0.3.1 refuse a newer mailbox.</p>
+<p><strong>With VS Code:</strong> install the older <code>.vsix</code> with <code>--force</code>, reload, and run <strong>Initialize Workspace</strong>. If you no longer have the file, check out the older commit in a copy of this repository and build it.</p>
+<p><strong>Without VS Code:</strong> check out the older commit, then repeat steps 2 to 4 of the update.</p>
+<p><strong>To get everything back as it was,</strong> messages too, rename <code>.ai-bus</code> and put the backup in its place under that name. All messages since the backup are then missing. What was done in the meantime, such as changed files or comments on GitHub, stays done, although the older messages don&#39;t know about it. Compare the two before you connect a remote helper again, so that nothing is done twice. Delete the renamed folder only when you are sure.</p>
+<h2 id="remove"><a class="a" href="#remove">Remove</a></h2>
+<p>This deletes saved work and can&#39;t be undone. If you may need the messages or the proof of what was done, make the backup first.</p>
+<p><strong>With VS Code:</strong> end the bus, then run <strong>Portable AI Bus: Remove Workspace Bus</strong> and confirm.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Deleted</th>
+<th>Kept</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Everything in <code>.ai-bus</code> except <code>toolchains</code>:</strong> messages and their archive, goals, claims, evidence, receipts, logs, your list of checks, specialists and their notes, remote helper and joint voice settings, and older backups in <code>upgrade-backups</code></td>
+<td><code>.ai-bus/toolchains</code>, which stays hidden from Git</td>
+</tr>
+<tr>
+<td><strong><code>tmp/ai-prompts</code></strong>, with everything in it</td>
+<td>The rest of <code>tmp</code></td>
+</tr>
+<tr>
+<td>Instruction and <code>docs/ai-*.md</code> files that the bus made and nobody has changed since</td>
+<td>Those that you changed, and all files that were there before</td>
+</tr>
+<tr>
+<td>The bus&#39;s own lines in <code>.git/info/exclude</code>, except the one for a kit that stays</td>
+<td>Your project&#39;s files and Git history</td>
+</tr>
+</tbody></table>
+</div>
+<p>If you used joint voice, its small log stays in the folder <code>portable-ai-bus-joint-voice</code> in your temp folder. You can delete that folder.</p>
+<p>The command stops only a server that this VS Code window started. It doesn&#39;t end background workers, so do that first.</p>
+<p>The command and <code>/remove</code> in the chat ask before they delete anything.</p>
+<p><strong>Without VS Code:</strong> end the bus. Move <code>.ai-bus/toolchains</code> elsewhere if you have a kit in it, delete <code>.ai-bus</code>, and take out the line for <code>.ai-bus</code> that you added to <code>.gitignore</code> or <code>.git/info/exclude</code>. Leave the other lines.</p>
+<p><strong>What may be left:</strong></p>
+<ul>
+<li><strong>The extension:</strong> <code>code --uninstall-extension local-dev.portable-ai-bus</code>. This alone removes nothing from your projects.</li>
+<li><strong><code>.portable-ai-bus</code> in your home folder:</strong> shared by all projects. It holds the talent directory and the device registry, so delete it only when no project uses the bus any more.</li>
+<li><strong>The claim guard:</strong> if you installed it, delete <code>.git/hooks/pre-commit</code>, because it would refuse your commits. If you have added checks of your own to that file, take out only the call to the bus.</li>
+<li><strong>A remote helper:</strong> close its GitHub issue or pull request, and take back the access that you gave it.</li>
+</ul>
+<h2 id="release-folder-with-the-skyrim-kit"><a class="a" href="#release-folder-with-the-skyrim-kit">Release folder with the Skyrim kit</a></h2>
+<p>Only for people who build SKSE plugins. This puts the extension and a development kit that you supply into one folder:</p>
+<div class="code"><pre tabindex="0"><code>npm run distribution -- --devkit-root path/to/SKSEDevKit --out path/to/new-folder --dry-run
+npm run distribution -- --devkit-root path/to/SKSEDevKit --out path/to/new-folder</code></pre></div>
+<p>The first line only counts files and bytes. The second copies the kit to <code>devkit</code>, builds the <code>.vsix</code> and writes <code>manifest.json</code> with the size and SHA-256 of every file. The new folder must be empty or not exist yet. <code>--vsix PATH</code> copies a finished file instead and doesn&#39;t test it, so use exactly the one that you tested. Links that lead out of the kit are refused.</p>
+<p>The tool doesn&#39;t check licenses, and it doesn&#39;t add missing tools. Pass on only what you are allowed to.</p>
+<p>To use the kit, put it in <code>.ai-bus/toolchains/skse-devkit</code>, or set <code>SKSE_DEVKIT_ROOT</code> to its folder. Then check it:</p>
+<div class="code"><pre tabindex="0"><code>node .ai-bus/bin/skse-devkit.js doctor --workspace .</code></pre></div>
+<p>You also need Microsoft&#39;s C++ Build Tools and a Windows SDK. If a project needs a certain Visual Studio, set <code>SKSE_VCVARS64</code> to the full path of its <code>vcvars64.bat</code> before you configure and build.</p>
+<p class="meta">This page describes version 0.11.0. <a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/DISTRIBUTION.md">See the original on GitHub</a>.</p><nav class="pager" aria-label="Previous and next page"><a href="../sign-in/index.html">← Provider sign-in</a><a href="../operator/index.html">Operator guide →</a></nav></main></div></div><footer class="studio-footer"><a href="../../../index.html">Hymlock Groves</a><span>Fear of the Dark Press</span><a href="../../../index.html#about">About &amp; credits</a><a href="https://github.com/Hymlock/Portable-AI-Bus">Portable AI Bus on GitHub</a></footer></body></html>

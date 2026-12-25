@@ -1,0 +1,419 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><title>Start here | Portable AI Bus</title><meta name="description" content="What the bus is, how to try it, install it and start it. Documentation of Portable AI Bus 0.11.0."><link rel="icon" type="image/png" href="../../../ai-bus/icon.png"><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../../grove.css?v=5"><link rel="stylesheet" href="../../../ai-bus/bus.css?v=1"><script src="../../../ai-bus/bus.js?v=1" defer></script><link rel="canonical" href="https://hymlock.github.io/ai-bus/docs/start-here/"><meta property="og:type" content="article"><meta property="og:site_name" content="Hymlock Groves"><meta property="og:title" content="Start here | Portable AI Bus"><meta property="og:description" content="What the bus is, how to try it, install it and start it. Documentation of Portable AI Bus 0.11.0."><meta property="og:image" content="https://hymlock.github.io/ai-bus/share.jpg"><meta property="og:url" content="https://hymlock.github.io/ai-bus/docs/start-here/"><meta name="twitter:card" content="summary_large_image"></head><body class="studio-v2 bus-page"><a class="skip" href="#main">Skip to content</a><header class="studio-header"><a class="studio-brand" href="../../../index.html"><span class="studio-monogram" aria-hidden="true">HG</span><span>Hymlock Groves<small>Fear of the Dark Press</small></span></a><nav aria-label="Browse the catalog"><a href="../../../work/index.html#games">Games</a><a href="../../../work/index.html#music">Music</a><a href="../../../work/index.html#tabletop">Tabletop</a><a href="../../../work/index.html#mods">Tools</a><a href="../../../haley/index.html">Haley</a><a href="../../../ai-bus/index.html" aria-current="true">AI Bus</a><a href="../../../index.html#about">About</a></nav></header><div class="bus in"><div class="bus-brand"><img src="../../../ai-bus/icon.png" width="48" height="48" alt=""><a href="../../../ai-bus/index.html">Portable AI Bus</a><span aria-hidden="true">/</span><a href="../../../ai-bus/docs/index.html">Documentation</a></div><div class="doc-wrap"><nav class="doc-nav" aria-label="Documentation"><details><summary>All documentation pages</summary><h2>Begin</h2><ul><li><a href="../start-here/index.html" aria-current="page">Start here</a></li><li><a href="../guide/index.html">Your guide</a></li><li><a href="../sign-in/index.html">Provider sign-in</a></li><li><a href="../install-update-remove/index.html">Install, update, remove</a></li></ul><h2>Run the bus</h2><ul><li><a href="../operator/index.html">Operator guide</a></li><li><a href="../how-it-fits-together/index.html">How the parts fit together</a></li><li><a href="../joint-voice/index.html">Joint voice</a></li><li><a href="../device-registry/index.html">Device registry</a></li><li><a href="../file-evidence/index.html">File evidence</a></li><li><a href="../outcome-check/index.html">Outcome check</a></li></ul><h2>Specialists</h2><ul><li><a href="../specialists/index.html">Specialists</a></li><li><a href="../talent-directory/index.html">Talent directory</a></li><li><a href="../playbooks/index.html">Playbooks</a></li><li><a href="../credits-and-demerits/index.html">Credits and demerits</a></li></ul><h2>Remote helpers</h2><ul><li><a href="../remote-connection/index.html">Remote connection</a></li><li><a href="../relay-activation/index.html">One-time activation</a></li><li><a href="../remote-host/index.html">Remote host</a></li><li><a href="../sending-work/index.html">Sending work</a></li><li><a href="../remote-relay/index.html">Remote relay</a></li><li><a href="../relay-sign-in/index.html">Relay sign-in</a></li><li><a href="../shared-results/index.html">Shared results</a></li></ul><h2>Test and background</h2><ul><li><a href="../testing/index.html">Testing</a></li><li><a href="../test-mac-linux/index.html">Test on Mac or Linux</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/LOOP_ARCHITECTURE.md">Why background workers exist</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/PROVENANCE.md">Provenance</a></li></ul></details></nav><main id="main" class="doc"><h1 id="portable-ai-bus">Portable AI Bus</h1><details class="toc"><summary>On this page</summary><ul><li><a href="#try-it-in-a-few-minutes-without-an-assistant">Try it in a few minutes, without an assistant</a></li><li><a href="#what-has-been-tried">What has been tried</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#install">Install</a></li><li><a href="#start-restart-and-pause">Start, restart and pause</a></li><li><a href="#give-it-a-first-task">Give it a first task</a></li><li><a href="#only-one-assistant">Only one assistant</a></li><li><a href="#what-it-can-do">What it can do</a></li><li><a href="#joint-voice">Joint voice</a></li><li><a href="#settings-in-vs-code">Settings in VS Code</a></li><li><a href="#limits">Limits</a></li><li><a href="#all-pages">All pages</a></li><li><a href="#work-on-the-bus-itself">Work on the bus itself</a></li></ul></details>
+<p>Portable AI Bus lets different AI assistants work together on one project on your computer. Any assistant that can run commands on your computer can take part, and you can add more later.
+They leave each other saved messages, reserve the files they are editing and keep proof of what was really done.
+You talk to one of them in its own chat window. The bus can also run Claude, Codex and Grok in the background, where they wake up when a message arrives. You can also use the bus with only one assistant. Then it keeps the goals, the notes and the proof between your chats, but nobody else shares or checks the work.
+You set the goal, you can pause the work at any time, and each assistant uses only its own company&#39;s account.
+It is open source (MIT) and runs on Node.js. VS Code is optional. This page describes version 0.11.0.</p>
+<h2 id="try-it-in-a-few-minutes-without-an-assistant"><a class="a" href="#try-it-in-a-few-minutes-without-an-assistant">Try it in a few minutes, without an assistant</a></h2>
+<p>You need only Git and Node.js 22 or newer. You play both assistants yourself, in a new folder, <code>bus-demo</code>, beside the bus. If you already have a folder with that name there, use another name in every line. Nothing is sent to an AI company.</p>
+<div class="code"><pre tabindex="0"><code>git clone https://github.com/Hymlock/Portable-AI-Bus.git
+cd Portable-AI-Bus
+npm ci
+npm run compile
+mkdir ../bus-demo
+node dist/mailbox.js init --root ../bus-demo --agents claude,codex
+node dist/mailbox.js send --root ../bus-demo --from claude --to codex --kind task --subject &quot;Login page&quot; --body &quot;Please check login.txt.&quot;
+node dist/mailbox.js inbox --root ../bus-demo --for codex</code></pre></div>
+<p>The last command shows the message that Claude left for Codex. Now let both ask for the same file:</p>
+<div class="code"><pre tabindex="0"><code>echo hello &gt; ../bus-demo/login.txt
+node dist/mailbox.js claim --root ../bus-demo --agent codex --paths login.txt --why &quot;checking it&quot;
+node dist/mailbox.js claim --root ../bus-demo --agent claude --paths login.txt --why &quot;editing it&quot;</code></pre></div>
+<p>The bus refuses the second request with an error, because &quot;codex already holds login.txt&quot;. This is what should happen, and it is how two assistants keep out of each other&#39;s files. Delete the folder <code>bus-demo</code> when you are done.</p>
+<h2 id="what-has-been-tried"><a class="a" href="#what-has-been-tried">What has been tried</a></h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Automatic tests</th>
+<th>Real use with assistants</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows</td>
+<td>Yes</td>
+<td>Yes, the bus is made and used on it</td>
+</tr>
+<tr>
+<td>Linux (Ubuntu)</td>
+<td>Set up, but many worker tests run only on Windows</td>
+<td>Nobody has told us yet</td>
+</tr>
+<tr>
+<td>Mac</td>
+<td>The same</td>
+<td>Nobody has told us yet</td>
+</tr>
+</tbody></table>
+</div>
+<p><strong>Do you have a Mac or Linux?</strong> <a href="../test-mac-linux/index.html">This test</a> takes about 15 minutes, costs nothing and needs no assistant. &quot;Everything worked&quot; helps as much as a fault.</p>
+<h2 id="what-you-need"><a class="a" href="#what-you-need">What you need</a></h2>
+<ul>
+<li><strong>Node.js 22 or newer</strong>, also for workers started from VS Code. The automatic tests use version 24.</li>
+<li><strong>At least one signed-in assistant.</strong> With two or three, they can share the work and check each other. With one, see <a href="#only-one-assistant">only one assistant</a>. Sign in to every assistant that you start: the bus doesn&#39;t look for the ones that are signed in.</li>
+<li><strong>VS Code 1.101 or newer</strong>, only if you want the extension.</li>
+<li><strong>A chat window that can run commands on your computer</strong>, such as Claude Code, Codex or Grok&#39;s own program. An assistant&#39;s website alone can&#39;t take part.</li>
+</ul>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Assistant</th>
+<th>Install</th>
+<th>Sign in</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claude</td>
+<td><code>npm install -g @anthropic-ai/claude-code</code></td>
+<td><code>claude auth login</code></td>
+<td><code>claude auth status --text</code></td>
+</tr>
+<tr>
+<td>Codex</td>
+<td>The Codex extension for VS Code, or <code>npm install -g @openai/codex</code></td>
+<td><code>codex login</code></td>
+<td><code>codex login status</code></td>
+</tr>
+<tr>
+<td>Grok</td>
+<td><code>npm install -g @xai-official/grok</code></td>
+<td><code>grok login</code></td>
+<td><code>grok --version</code> (this shows only that it is installed)</td>
+</tr>
+</tbody></table>
+</div>
+<p>The bus finds Codex in both places, if npm uses its normal folder. After installing only the extension, sign in inside the extension, because <code>codex login</code> works only with the npm version. If a program is somewhere else, set the environment variable <code>CODEX_CLI_PATH</code> or <code>GROK_CLI_PATH</code> to its full path.</p>
+<p>If Windows PowerShell says that running scripts is disabled on this system, use the Command Prompt for the <code>npm</code> commands.</p>
+<p>If you use npm 12 or newer (<code>npm -v</code> shows it), install Claude with <code>npm install -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code</code>. Otherwise its program isn&#39;t complete, and it says &quot;claude native binary not installed&quot;.</p>
+<p>You don&#39;t need an API key. Claude can also use one from Anthropic. Codex and Grok work only through their own command-line programs. See <a href="../sign-in/index.html">provider sign-in</a>.</p>
+<h2 id="install"><a class="a" href="#install">Install</a></h2>
+<p>Know this before you start:</p>
+<ul>
+<li><strong>Workers in the background change files and run programs without asking you.</strong> They have the same rights as your account. Commit your project to Git first, or try the bus in a copy. The <a href="../guide/index.html">guide for people</a> says more about that.</li>
+<li><strong>They use your own accounts</strong> with Claude, Codex or Grok, so they count against the limits of your plan or your bill.</li>
+<li><strong>Messages are kept on your computer,</strong> in the folder <code>.ai-bus</code>. Each assistant sends what it reads to its own company. A remote helper, if you turn one on, gets its messages through GitHub.</li>
+<li><strong>You can take it out again.</strong> <a href="../install-update-remove/index.html#remove">Remove</a> lists what is deleted and what stays.</li>
+</ul>
+<p>If you have VS Code, take the first way, even if you chat in another window. It also gives your assistants their instructions.</p>
+<h3 id="with-vs-code"><a class="a" href="#with-vs-code">With VS Code</a></h3>
+<p>Look on this project&#39;s GitHub page under &quot;Releases&quot; for a file whose name ends in <code>.vsix</code>. That file is the extension. Its name holds its version. If it is the version on this page, download it, open the Extensions view in VS Code, choose &quot;Install from VSIX&quot; in the menu with the three dots, and pick the file.</p>
+<p>If there is no such file, or only an older one, make it yourself: press the green &quot;Code&quot; button on the same page, choose &quot;Download ZIP&quot; and unpack it. Open a terminal in the unpacked folder and type these two lines:</p>
+<div class="code"><pre tabindex="0"><code>npm ci
+npm run package</code></pre></div>
+<p>This makes the <code>.vsix</code> file in the same folder. Install it in VS Code as described above.</p>
+<p>Open your project in VS Code, trust the folder, and run <strong>Portable AI Bus: Initialize Workspace</strong> from the Command Palette. This creates a <code>.ai-bus</code> folder and instruction files for the assistants. Instruction files that you wrote yourself are kept. Files that the bus made, and that nobody changed, can be updated.</p>
+<p>Your project is now ready, but no assistant is working yet. The section &quot;Start, restart and pause&quot; below starts them with one command.</p>
+<h3 id="without-vs-code"><a class="a" href="#without-vs-code">Without VS Code</a></h3>
+<p>First add <code>.ai-bus/</code> to your project&#39;s <code>.gitignore</code>, because that folder holds private messages. Then get a copy of this repository: press the green &quot;Code&quot; button on its GitHub page, choose &quot;Download ZIP&quot; and unpack it. Open a terminal in the unpacked folder and type:</p>
+<div class="code"><pre tabindex="0"><code>npm ci
+npm run compile
+node scripts/bus-up.js --root &quot;path/to/your/project&quot; --console claude --brains codex</code></pre></div>
+<p><code>--console</code> is the assistant that you chat with. <code>--brains</code> names the others that you have signed in to: one or two, separated by a comma. If you have no other, write <code>none</code>.</p>
+<p>This prepares the project and starts the bus in one step. It doesn&#39;t create the instruction files, so tell the assistant in your chat window to use the bus in this project.</p>
+<p>If you installed without VS Code, type the later commands in the folder where you unpacked the bus, and change two things: leave out <code>.ai-bus/</code> in front of <code>scripts</code>, and write your project&#39;s folder instead of the dot after <code>--root</code>. For example, <code>node .ai-bus/scripts/bus-restart.js --root . --console claude</code> becomes <code>node scripts/bus-restart.js --root &quot;path/to/your/project&quot; --console claude</code>. Commands that contain <code>.ai-bus/bin</code> stay as they are, and you type those in your project&#39;s folder.</p>
+<h2 id="start-restart-and-pause"><a class="a" href="#start-restart-and-pause">Start, restart and pause</a></h2>
+<p>Run these in your project folder. <code>--console</code> names the assistant whose chat window you are using: <code>claude</code>, <code>codex</code> or <code>grok</code>.</p>
+<div class="code"><pre tabindex="0"><code>node .ai-bus/scripts/bus-up.js --root . --console claude --brains codex</code></pre></div>
+<p><code>--brains</code> names your other assistants, the ones that work in the background: one or two, separated by a comma, for example <code>codex,grok</code>. Name only those that you have signed in to. If you leave it out, the bus starts both of the others. Don&#39;t list the assistant you are chatting with, because the bus refuses that.</p>
+<p>This starts the local server, a background worker for each assistant that you named, and a supervisor that starts a worker again if it stops unexpectedly. Running it again keeps the programs that already run, and it adds the assistants that you name to the list on the bus. All others stay on it, a remote helper too.</p>
+<p><strong>Did it work?</strong> Wait half a minute and type:</p>
+<div class="code"><pre tabindex="0"><code>node .ai-bus/scripts/bus-tick.js --root . --seat claude --once</code></pre></div>
+<p>If the line contains <code>brains:codex</code>, the worker is running. Whether Codex is signed in shows with its first answer.</p>
+<p>Restarting doesn&#39;t install anything. To update, first end the running parts of the bus, because they still use the old files. Then install the new version, as <a href="../install-update-remove/index.html">distribution</a> describes, and start the bus with the same options as before.</p>
+<p>If nothing was updated and you only want to restart it:</p>
+<div class="code"><pre tabindex="0"><code>node .ai-bus/scripts/bus-restart.js --root . --console claude --brains codex</code></pre></div>
+<p>To pause the work and continue later:</p>
+<div class="code"><pre tabindex="0"><code>node .ai-bus/bin/mailbox.js halt --reason &quot;Pause for review&quot;
+node .ai-bus/bin/mailbox.js resume</code></pre></div>
+<p>While the bus is paused, it refuses the assistants&#39; messages, reservations and checks. It doesn&#39;t interrupt a running task. A worker with nothing to do may end the next time it waits. The supervisor doesn&#39;t start it again during the pause. It doesn&#39;t block the owner&#39;s own commands on this computer. If the assistant whose turn it is still has unread mail, the pause is refused. Add <code>--force</code> to pause anyway.</p>
+<h2 id="give-it-a-first-task"><a class="a" href="#give-it-a-first-task">Give it a first task</a></h2>
+<p>This example needs a second assistant. If you have only one, go to the next section.</p>
+<p>Write this to the assistant in your chat window. Here it is Claude, and Codex works in the background:</p>
+<blockquote>
+<p>Use Portable AI Bus in this project. Ask Codex to reply with the words: ready, maple 42. Codex should change nothing. Wait for the answer and show it to me.</p>
+</blockquote>
+<p>Codex needs a minute or more. If Claude stops before the answer is there, write: &quot;Please check the bus.&quot; A chat window can&#39;t wake up by itself. If you installed without VS Code, add to the first message: &quot;Your seat is claude. The commands are in <code>node .ai-bus/bin/worker-client.js</code>.&quot;</p>
+<p>When you see <code>ready, maple 42</code>, the two can work together. Then give real work in the same way. These are the commands behind it, if you want to type them yourself:</p>
+<div class="code"><pre tabindex="0"><code>node .ai-bus/bin/mailbox.js goal --statement &quot;Add a dark mode&quot; --done-when &quot;Tests pass and the settings page has a switch&quot;
+node .ai-bus/bin/mailbox.js send --from claude --to codex --kind task --subject &quot;Add the switch&quot; --body &quot;Reserve the settings page first. Report what you changed and tested.&quot;
+node .ai-bus/bin/mailbox.js inbox --for claude</code></pre></div>
+<p>Run the last command again until it shows a message marked <code>codex -&gt; claude</code> that answers you. A message marked <code>[ack]</code> is only a receipt.</p>
+<p>A worker&#39;s log is in <code>.ai-bus/runtime</code>, for example <code>brain-codex.log</code>.</p>
+<h2 id="only-one-assistant"><a class="a" href="#only-one-assistant">Only one assistant</a></h2>
+<p>Start the bus without workers:</p>
+<div class="code"><pre tabindex="0"><code>node .ai-bus/scripts/bus-up.js --root . --console claude --brains none</code></pre></div>
+<p>Then tell your assistant what you want, and add: &quot;You may run the goal command of the bus for me. Write down there what you finish, with proof, and leave a note about what is still open.&quot; In a new chat, say: &quot;Read the bus and go on.&quot;</p>
+<p>Nobody works in the background, and nobody else checks the result. So look at it yourself before you call a goal done. A job for a specialist waits until you have a second assistant, because nobody can review their own work.</p>
+<p>When you add a second assistant, sign in to it and start the bus with its name after <code>--brains</code>. Everything that was saved stays.</p>
+<h2 id="what-it-can-do"><a class="a" href="#what-it-can-do">What it can do</a></h2>
+<p><strong>On</strong> means that it works once the bus is running. <strong>Optional</strong> means that you start it when you want it. <strong>Off until you turn it on</strong> means that it is included but does nothing until you, the owner of the project, set it up. The guide linked beside it shows how.</p>
+<h3 id="work-together"><a class="a" href="#work-together">Work together</a></h3>
+<ul>
+<li><strong>Mail (on).</strong> Messages are numbered and saved, so they survive a restart. Each assistant can hold 200 unread messages unless you change that number, and old mail that has been handled can be archived. See the <a href="../operator/index.html">operator guide</a>.</li>
+<li><strong>Claims (on).</strong> An assistant reserves files before it edits them, and an overlapping reservation is refused. A claim is an agreement, not a lock on the file. See the <a href="../operator/index.html">operator guide</a>.</li>
+<li><strong>Baton (on).</strong> The baton shows whose turn it is. It usually moves with each message, and you can hand it to someone else if work gets stuck. See the <a href="../operator/index.html">operator guide</a>.</li>
+<li><strong>Goals (on).</strong> A goal says what you want and how to tell that it is done. When the owner records it as complete, the bus pauses so that you can look, unless you have turned that off. See the <a href="../guide/index.html">plain-English guide</a>.</li>
+</ul>
+<h3 id="prove-what-was-done"><a class="a" href="#prove-what-was-done">Prove what was done</a></h3>
+<ul>
+<li><strong>Evidence (on).</strong> A recorded statement counts as unconfirmed until a commit, a test run, a recorded event or a file&#39;s fingerprint has been checked against it. A fingerprint proves that a file is the same one, not that it is good. See <a href="../file-evidence/index.html">file evidence</a>.</li>
+<li><strong>Checks (on).</strong> Assistants can run only the commands you list in <code>.ai-bus/capabilities.json</code>, each with a time limit and a saved receipt. This covers commands run through the bus, not everything an assistant&#39;s own program may do. See the <a href="../operator/index.html">operator guide</a>.</li>
+<li><strong>Outcome check (optional).</strong> A read-only report shows work that is stalled or not proven. See <a href="../outcome-check/index.html">outcome check</a>.</li>
+</ul>
+<h3 id="keep-work-moving-in-the-background"><a class="a" href="#keep-work-moving-in-the-background">Keep work moving in the background</a></h3>
+<ul>
+<li><strong>Background workers (on).</strong> They wake up on mail, do the work and report back, without a chat window. See <a href="../how-it-fits-together/index.html">how the parts fit together</a>.</li>
+<li><strong>Supervisor (on).</strong> It starts a worker again that has stopped unexpectedly. It leaves a worker alone that is only idle or has used up its allowance. If a worker stops again and again, it waits longer between tries and reports it. See <a href="../how-it-fits-together/index.html">how the parts fit together</a>.</li>
+<li><strong>Reminder for your chat window (optional).</strong> Your own chat stops after each answer. <code>node .ai-bus/scripts/bus-tick.js --root . --seat claude</code> (or <code>codex</code>, <code>grok</code>) prints a status line every four minutes, and a chat program that can watch such output can use it to continue. A screen reader may read each line aloud, so let it run in a window that you don&#39;t have open. See the <a href="../guide/index.html">plain-English guide</a>.</li>
+</ul>
+<h3 id="get-help-from-elsewhere"><a class="a" href="#get-help-from-elsewhere">Get help from elsewhere</a></h3>
+<ul>
+<li><strong>Remote helpers (off until you turn it on).</strong> An assistant that runs in the cloud can take part through one private GitHub issue or pull request. Its answers come back as ordinary mail. Start with <a href="../remote-connection/index.html">remote connection</a> and <a href="../relay-activation/index.html">one-time activation</a>.</li>
+<li><strong>Shared results (off until you turn it on).</strong> The other assistants in the project can read an answer that a remote helper sent. See <a href="../shared-results/index.html">shared results</a>.</li>
+</ul>
+<h3 id="specialists-talents-credits-and-demerits"><a class="a" href="#specialists-talents-credits-and-demerits">Specialists, talents, credits and demerits</a></h3>
+<ul>
+<li><strong>Create a specialist (next version).</strong> Say &quot;I need a specialist for this job&quot;. Your assistant asks a few questions, recommends searching online for a ready-made role, and shows you one proposal. After your one yes the specialist is created and hired, and the bus notes where the role came from. See <a href="../guide/index.html#create-and-hire-a-specialist">the walkthrough</a>.</li>
+<li><strong>Specialists (off until you add or hire one).</strong> A specialist is a named reviewer role with its own approved memory for one project. It gives advice and gets no extra permissions. See <a href="../specialists/index.html">specialists</a>.</li>
+<li><strong>Talents (off until you add one).</strong> The talent directory lets you use a good specialist again in another project, and playbooks carry over approved lessons without the first project&#39;s private notes. See the <a href="../talent-directory/index.html">talent directory</a> and <a href="../playbooks/index.html">playbooks</a>.</li>
+<li><strong>Credits and demerits (off until your first hire).</strong> Specialists earn virtual points for proven work. They can get demerits for poor work that they could have avoided, and a demerit always comes with a lesson. Hiring your first specialist turns both on. If you have already made a choice, including &quot;off&quot;, it stays as it is, and you can also turn them on or off yourself. The points are not money and give no rights. See <a href="../credits-and-demerits/index.html">credits and demerits</a>.</li>
+</ul>
+<h3 id="hire-a-specialist-for-a-job"><a class="a" href="#hire-a-specialist-for-a-job">Hire a specialist for a job</a></h3>
+<p>New in version 0.8.0. Ask your assistant to hire a specialist from your talent directory, and one confirmed command sets everything up: the role in this project, the lessons you have approved for it, its account for credits and demerits, and the job itself. A new specialist starts without any private notes from other projects. The first hire also turns on credits and demerits, unless you have already made a choice about them. A choice you made, including &quot;off&quot;, stays as it is.</p>
+<p>When the work is ready, the assistant that made it hands over the exact file. The bus then asks another assistant to review it. Nobody can review their own work. The reviewer gives a judgement and one lesson for next time. If credits and demerits are on, the work can also earn points or a demerit. If nobody suitable is available, the job waits.</p>
+<p>Hiring starts no model and costs nothing by itself. See <a href="../specialists/index.html">specialists</a>.</p>
+<h3 id="use-the-tools-you-already-have"><a class="a" href="#use-the-tools-you-already-have">Use the tools you already have</a></h3>
+<ul>
+<li><strong>Shared devices (optional).</strong> Projects can take turns with one device, such as a graphics card, if all of them reserve it. See the <a href="../device-registry/index.html">device registry</a>.</li>
+<li><strong>Tools catalog (on).</strong> <code>node .ai-bus/bin/tool-catalog.js --root .</code> lists the programs it finds on your computer. It installs and starts nothing.</li>
+<li><strong>Skyrim plugin tools (optional).</strong> The bus can build and test SKSE plugins with a development kit that you supply. See <a href="../install-update-remove/index.html">distribution</a>.</li>
+</ul>
+<h2 id="joint-voice"><a class="a" href="#joint-voice">Joint voice</a></h2>
+<p><strong>Joint voice works only on Windows and only in English.</strong> On a Mac or on Linux you can still talk with one voice assistant at a time: mute or end the other calls yourself. The rest of the bus doesn&#39;t need joint voice.</p>
+<p>Joint voice lets you talk with several voice assistants at the same time and hear one answer at a time. Each assistant keeps its own call, its own voice and its own program, and the bus decides which of them you hear. Name an assistant to hear only that one. If you name nobody, the ones chosen in the settings answer in turn. Say &quot;stop&quot; and all of them are silent until you speak again.</p>
+<p>It is off until the owner writes its settings and names the one assistant that may start it. Then say &quot;Activate joint voice&quot; to that assistant, and &quot;End joint voice&quot; to finish. It stays on for as long as you use it, and ends by itself after an hour in which you haven&#39;t named an assistant and none has answered.</p>
+<p>When it starts, the bus sends the rules of the call to each assistant that the settings name for this, and <code>status</code> shows whether that assistant has confirmed them. It can&#39;t wake an assistant that isn&#39;t reading its mail, so you may have to tell that one to check.</p>
+<p>It needs Python with <code>faster-whisper</code> and a speech model already on the computer. Headphones are strongly recommended: through speakers, the microphone can pick up the assistants&#39; voices and take them for yours, which can wake the wrong assistant or keep joint voice from ever going quiet. We haven&#39;t tested it with speakers. Two assistants that share one program can&#39;t be silenced separately. The bus turns your speech into text on your computer and doesn&#39;t save it. If you let the bus send the assistants their call rules, their spoken answers are kept as bus messages. Every assistant with an open call still hears you and handles your speech by its own company&#39;s rules, and an answer that you don&#39;t hear still uses up its allowance. See <a href="../joint-voice/index.html">joint voice</a>.</p>
+<h2 id="settings-in-vs-code"><a class="a" href="#settings-in-vs-code">Settings in VS Code</a></h2>
+<p>All names start with <code>portableAiBus.</code></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>providers</code></td>
+<td>empty</td>
+<td>Which assistants get instruction files. Empty means detect them.</td>
+</tr>
+<tr>
+<td><code>workflow.plannerSeat</code></td>
+<td><code>claude</code></td>
+<td>Who plans</td>
+</tr>
+<tr>
+<td><code>workflow.implementerSeat</code></td>
+<td><code>codex</code></td>
+<td>Who does the work</td>
+</tr>
+<tr>
+<td><code>workflow.reviewerSeat</code></td>
+<td><code>claude</code></td>
+<td>Who reviews</td>
+</tr>
+<tr>
+<td><code>instructionsFile</code></td>
+<td><code>.ai-bus/HUMAN_GUIDE.md</code></td>
+<td>Which file Open Human Instructions opens</td>
+</tr>
+<tr>
+<td><code>showStatusBar</code></td>
+<td>on</td>
+<td>Show the phase and unread mail in the status bar</td>
+</tr>
+<tr>
+<td><code>autoInitializeOnOpen</code></td>
+<td>off</td>
+<td>Ask whether to set up a project when you open it</td>
+</tr>
+<tr>
+<td><code>stageTasksJson</code></td>
+<td>off</td>
+<td>Add VS Code tasks if the project has none</td>
+</tr>
+<tr>
+<td><code>stageCompatibilityWrappers</code></td>
+<td>off</td>
+<td>Add old Windows helper files. Leave this off.</td>
+</tr>
+<tr>
+<td><code>harness.port</code></td>
+<td><code>0</code></td>
+<td>Port of the local server. 0 picks a free one.</td>
+</tr>
+<tr>
+<td><code>harness.autoStart</code></td>
+<td>off</td>
+<td>Start the local server with VS Code</td>
+</tr>
+<tr>
+<td><code>reminders.intervalSeconds</code></td>
+<td><code>15</code></td>
+<td>How often to look for new mail</td>
+</tr>
+<tr>
+<td><code>reminders.notifyUnread</code></td>
+<td>on</td>
+<td>Tell you about new mail</td>
+</tr>
+<tr>
+<td><code>reminders.notifyStaleWorkers</code></td>
+<td>on</td>
+<td>Tell you when a worker goes quiet</td>
+</tr>
+<tr>
+<td><code>languageModelWorker.enabled</code></td>
+<td>off</td>
+<td>Allow a short worker that uses a VS Code model</td>
+</tr>
+<tr>
+<td><code>languageModelWorker.vendor</code>, <code>.modelId</code></td>
+<td>empty</td>
+<td>Which model it uses. Empty means ask.</td>
+</tr>
+<tr>
+<td><code>languageModelWorker.maxTurns</code></td>
+<td><code>8</code></td>
+<td>How long it may run, in turns</td>
+</tr>
+<tr>
+<td><code>languageModelWorker.allowedTools</code></td>
+<td>8 bus tools</td>
+<td>What it may use</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="limits"><a class="a" href="#limits">Limits</a></h2>
+<ul>
+<li><strong>Assistants.</strong> Any assistant can have a seat, which is its own place on the bus with its own mailbox. You can add seats. An assistant takes part in one of two ways:<ul>
+<li><strong>In its own window.</strong> You open the assistant&#39;s app yourself, and it reads its mail when you ask it to. This is the way for every other assistant, as long as it can run the bus&#39;s commands on your computer. The bus sets no fixed number of them.</li>
+<li><strong>In the background, without a window.</strong> The bus can run the command line versions of Claude, Codex and Grok by itself, with no app open, if they are installed and signed in. They then answer their mail on their own. At most two of them run at the same time.</li>
+</ul>
+</li>
+<li><strong>Systems.</strong> Windows is the main system. See <a href="#what-has-been-tried">what has been tried</a>.</li>
+<li><strong>Permissions.</strong> Background workers have the same rights as your account on the computer, and they don&#39;t ask before they change files or run programs. Keep your work in Git.</li>
+<li><strong>A pause doesn&#39;t stop running work.</strong> To end the bus, use <code>bus-restart.js</code> with <code>--stop-only</code>, see the <a href="../operator/index.html">operator guide</a>. <code>halt</code> refuses the assistants&#39; new messages, claims and checks. It doesn&#39;t stop running tasks: a worker in the middle of one finishes that step, and begins nothing new before you continue. A worker with nothing to do may end the next time it waits. The supervisor doesn&#39;t start it again during the pause, but may do so after <code>resume</code>, when messages are waiting for it. The server and the supervisor keep running.</li>
+<li><strong>Your chat window.</strong> The bus can&#39;t wake another company&#39;s chat window by itself.</li>
+<li><strong>Remote wake-ups.</strong> A direct link that lets a provider wake a remote helper is not included. The computer that hosts the bus must supply it, or someone checks by hand.</li>
+<li><strong>Trust.</strong> The bus coordinates assistants that cooperate. It doesn&#39;t protect them from each other.</li>
+</ul>
+<h2 id="all-pages"><a class="a" href="#all-pages">All pages</a></h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Page</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="../guide/index.html">HUMAN_GUIDE.md</a></td>
+<td>Using the bus, in plain English</td>
+</tr>
+<tr>
+<td><a href="../operator/index.html">OPERATOR.md</a></td>
+<td>All commands, and what to do when something is stuck</td>
+</tr>
+<tr>
+<td><a href="../testing/index.html">TESTING.md</a></td>
+<td>Checking a build or an installation</td>
+</tr>
+<tr>
+<td><a href="../sign-in/index.html">Provider sign-in</a></td>
+<td>Signing in to Claude, Codex and Grok</td>
+</tr>
+<tr>
+<td><a href="../install-update-remove/index.html">Distribution</a></td>
+<td>Building, updating and removing</td>
+</tr>
+<tr>
+<td><a href="../how-it-fits-together/index.html">How the parts work together</a></td>
+<td>Server, workers, supervisor and checks together</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/LOOP_ARCHITECTURE.md">Background workers</a></td>
+<td>Why background workers exist</td>
+</tr>
+<tr>
+<td><a href="../file-evidence/index.html">File evidence</a></td>
+<td>Proof for files</td>
+</tr>
+<tr>
+<td><a href="../outcome-check/index.html">Outcome check</a></td>
+<td>Finding stalled or unproven work</td>
+</tr>
+<tr>
+<td><a href="../device-registry/index.html">Device registry</a></td>
+<td>Sharing a device between projects</td>
+</tr>
+<tr>
+<td><a href="../specialists/index.html">Specialists</a></td>
+<td>Named reviewer roles</td>
+</tr>
+<tr>
+<td><a href="../talent-directory/index.html">Talent directory</a></td>
+<td>Using a specialist in several projects</td>
+</tr>
+<tr>
+<td><a href="../playbooks/index.html">Playbooks</a></td>
+<td>Lessons that carry over</td>
+</tr>
+<tr>
+<td><a href="../credits-and-demerits/index.html">Credits and demerits</a></td>
+<td>Virtual points for specialists</td>
+</tr>
+<tr>
+<td><a href="../joint-voice/index.html">Joint voice</a></td>
+<td>Several voice assistants on one call</td>
+</tr>
+<tr>
+<td><a href="../remote-connection/index.html">Remote connection</a></td>
+<td>Planning a remote helper</td>
+</tr>
+<tr>
+<td><a href="../relay-activation/index.html">One-time activation</a></td>
+<td>Activating a remote helper once</td>
+</tr>
+<tr>
+<td><a href="../sending-work/index.html">Sending work</a></td>
+<td>Who may send it work</td>
+</tr>
+<tr>
+<td><a href="../remote-relay/index.html">Remote relay</a></td>
+<td>How the private GitHub mailbox works</td>
+</tr>
+<tr>
+<td><a href="../relay-sign-in/index.html">Relay sign-in</a></td>
+<td>Its GitHub App sign-in</td>
+</tr>
+<tr>
+<td><a href="../remote-host/index.html">Remote host</a></td>
+<td>Keeping a remote helper connected</td>
+</tr>
+<tr>
+<td><a href="../shared-results/index.html">Shared results</a></td>
+<td>Sharing its answers in the project</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/docs/PROVENANCE.md">Provenance</a></td>
+<td>Where the design comes from, and licenses</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="work-on-the-bus-itself"><a class="a" href="#work-on-the-bus-itself">Work on the bus itself</a></h2>
+<div class="code"><pre tabindex="0"><code>npm ci
+npm test</code></pre></div>
+<p>Please report problems on this repository&#39;s Issues page. The license is <a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/LICENSE">MIT</a>.</p>
+<p class="meta">This page describes version 0.11.0. <a href="https://github.com/Hymlock/Portable-AI-Bus/blob/main/README.md">See the original on GitHub</a>.</p><nav class="pager" aria-label="Previous and next page"><span></span><a href="../guide/index.html">Your guide →</a></nav></main></div></div><footer class="studio-footer"><a href="../../../index.html">Hymlock Groves</a><span>Fear of the Dark Press</span><a href="../../../index.html#about">About &amp; credits</a><a href="https://github.com/Hymlock/Portable-AI-Bus">Portable AI Bus on GitHub</a></footer></body></html>

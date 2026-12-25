@@ -61,8 +61,8 @@ body:after{content:"";position:absolute;inset:580px 0 0;z-index:-2;background:li
 .studio-project>div{grid-column:2;position:relative;z-index:1}
 .studio-project.parch-promo>.studio-feature-art{left:auto;right:0;}
 .parch-promo>div{grid-column:1}
-.studio-project:last-child{background:#061021;--accent:#9ce5ea}
-.studio-project:last-child .studio-button{background:#9ce5ea;box-shadow:none}
+.studio-project.haley-promo{background:#061021;--accent:#9ce5ea}
+.studio-project.haley-promo .studio-button{background:#9ce5ea;box-shadow:none}
 .identity{margin-block:85px 60px;padding:clamp(24px,5vw,70px);background:linear-gradient(90deg,#03100a77,#03100af0),url(assets/night-grove.webp) center/cover;border-block:1px solid var(--edge);align-items:center;gap:6%}
 .identity .eyebrow{color:var(--accent);letter-spacing:.2em;text-transform:uppercase;font-size:12px}
 .identity h2{font-size:clamp(29px,3.3vw,47px)}.identity h2 em{font-size:.75em;color:var(--accent)}
@@ -173,3 +173,4 @@ body:before{position:absolute;inset:370px 0 0;mask-image:linear-gradient(transpa
 }
 
 .studio-detail-art{border-radius:8px}.studio-detail-art>.keyart{width:100%}
+.studio-project.bus-promo>.studio-feature-art img{max-width:none;object-position:92% 60%}
