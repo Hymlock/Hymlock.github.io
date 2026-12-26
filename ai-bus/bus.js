@@ -1,15 +1,28 @@
-// Copy buttons for commands, and the documentation search.
-for (const pre of document.querySelectorAll('.code pre')) {
-  if (!navigator.clipboard) break;
+// Copy buttons for sentences and commands, and the documentation search.
+const live = document.createElement('span');
+live.className = 'sr'; live.setAttribute('role', 'status');
+document.querySelector('main')?.append(live);
+function copyButton(source, text, name, cls) {
   const b = document.createElement('button');
-  b.type = 'button'; b.textContent = 'Copy';
+  b.type = 'button'; b.className = cls; b.textContent = 'Copy';
+  b.setAttribute('aria-label', name);
   b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(pre.textContent.trimEnd()); b.textContent = 'Copied'; }
-    catch { b.textContent = 'Not copied'; }
-    setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+    try { await navigator.clipboard.writeText(text); b.textContent = live.textContent = 'Copied'; }
+    catch {
+      // Without access to the clipboard, the text is marked so that the reader can copy it.
+      getSelection().selectAllChildren(source); b.textContent = 'Marked'; live.textContent = 'The text is marked. Copy it with Ctrl and C.';
+    }
+    setTimeout(() => { b.textContent = 'Copy'; live.textContent = ''; }, 2500);
   });
-  pre.after(b);
+  return b;
 }
+for (const p of document.querySelectorAll('.say blockquote p')) {
+  const t = p.textContent.trim().replace(/’/g, "'"); p.after(copyButton(p, t, `Copy: ${t}`, 'copyit'));
+}
+for (const q of document.querySelectorAll('.said')) {
+  const s = q.querySelector('span'), t = s.textContent.trim(); q.append(copyButton(s, t, `Copy: ${t}`, 'copyit'));
+}
+for (const pre of document.querySelectorAll('.code pre')) pre.after(copyButton(pre, pre.textContent.trimEnd(), 'Copy this command', ''));
 // The menu beside a page is always open on wide screens and starts closed on narrow ones.
 const menu = document.querySelector('.doc-nav details'), wide = matchMedia('(min-width: 901px)');
 if (menu) { const fit = () => { menu.open = wide.matches; }; fit(); wide.addEventListener('change', fit); }
