@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><title>Joint voice | Portable AI Bus</title><meta name="description" content="Several voice assistants on one call. Documentation of Portable AI Bus 0.13.1."><link rel="icon" type="image/png" href="../../../ai-bus/icon.png"><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../../grove.css?v=5"><link rel="stylesheet" href="../../../ai-bus/bus.css?v=3"><script src="../../../ai-bus/bus.js?v=2" defer></script><link rel="canonical" href="https://hymlock.github.io/ai-bus/docs/joint-voice/"><meta property="og:type" content="article"><meta property="og:site_name" content="Hymlock Groves"><meta property="og:title" content="Joint voice | Portable AI Bus"><meta property="og:description" content="Several voice assistants on one call. Documentation of Portable AI Bus 0.13.1."><meta property="og:image" content="https://hymlock.github.io/ai-bus/share.jpg"><meta property="og:url" content="https://hymlock.github.io/ai-bus/docs/joint-voice/"><meta name="twitter:card" content="summary_large_image"></head><body class="studio-v2 bus-page"><a class="skip" href="#main">Skip to content</a><header class="studio-header"><a class="studio-brand" href="../../../index.html"><span class="studio-monogram" aria-hidden="true">HG</span><span>Hymlock Groves<small>Fear of the Dark Press</small></span></a><nav aria-label="Browse the catalog"><a href="../../../work/index.html#games">Games</a><a href="../../../work/index.html#music">Music</a><a href="../../../work/index.html#tabletop">Tabletop</a><a href="../../../work/index.html#mods">Tools</a><a href="../../../haley/index.html">Haley</a><a href="../../../ai-bus/index.html" aria-current="true">AI Bus</a><a href="../../../index.html#about">About</a></nav></header><div class="bus in"><div class="bus-brand"><img src="../../../ai-bus/icon.png" width="48" height="48" alt=""><a href="../../../ai-bus/index.html">Portable AI Bus</a><span aria-hidden="true">/</span><a href="../../../ai-bus/docs/index.html">Documentation</a></div><div class="doc-wrap"><nav class="doc-nav" aria-label="Documentation"><details open><summary>All documentation pages</summary><h2>Begin</h2><ul><li><a href="../start-here/index.html">Start here</a></li><li><a href="../guide/index.html">Your guide</a></li><li><a href="../sign-in/index.html">Provider sign-in</a></li><li><a href="../install-update-remove/index.html">Install, update, remove</a></li></ul><h2>Run the bus</h2><ul><li><a href="../operator/index.html">Operator guide</a></li><li><a href="../how-it-fits-together/index.html">How the parts fit together</a></li><li><a href="../joint-voice/index.html" aria-current="page">Joint voice</a></li><li><a href="../device-registry/index.html">Device registry</a></li><li><a href="../file-evidence/index.html">File evidence</a></li><li><a href="../outcome-check/index.html">Outcome check</a></li></ul><h2>Specialists</h2><ul><li><a href="../specialists/index.html">Specialists</a></li><li><a href="../talent-directory/index.html">Talent directory</a></li><li><a href="../playbooks/index.html">Playbooks</a></li><li><a href="../credits-and-demerits/index.html">Credits and demerits</a></li></ul><h2>Remote helpers</h2><ul><li><a href="../connect-a-remote-helper/index.html">Connect a remote helper</a></li><li><a href="../remote-connection/index.html">Remote connection</a></li><li><a href="../relay-activation/index.html">One-time activation</a></li><li><a href="../remote-host/index.html">Remote host</a></li><li><a href="../sending-work/index.html">Sending work</a></li><li><a href="../remote-relay/index.html">Remote relay</a></li><li><a href="../relay-sign-in/index.html">Relay sign-in</a></li><li><a href="../shared-results/index.html">Shared results</a></li></ul><h2>Test and background</h2><ul><li><a href="../testing/index.html">Testing</a></li><li><a href="../test-mac-linux/index.html">Test on Mac or Linux</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/40265ca520d6a4e1d0ac5fb628f597bdeced3b17/docs/LOOP_ARCHITECTURE.md">Why background workers exist</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/40265ca520d6a4e1d0ac5fb628f597bdeced3b17/docs/PROVENANCE.md">Provenance</a></li></ul></details></nav><main id="main" class="doc"><h1 id="joint-voice">Joint voice</h1><details class="toc"><summary>On this page</summary><ul><li><a href="#what-it-needs">What it needs</a></li><li><a href="#the-first-time">The first time</a></li><li><a href="#settings">Settings</a></li><li><a href="#turning-it-on-and-off">Turning it on and off</a></li><li><a href="#who-is-heard">Who is heard</a></li><li><a href="#privacy-and-limits">Privacy and limits</a></li></ul></details>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><title>Joint voice | Portable AI Bus</title><meta name="description" content="Several voice assistants on one call. Documentation of Portable AI Bus 0.14.0."><link rel="icon" type="image/png" href="../../../ai-bus/icon.png"><link rel="stylesheet" href="../../../styles.css"><link rel="stylesheet" href="../../../grove.css?v=5"><link rel="stylesheet" href="../../../ai-bus/bus.css?v=3"><script src="../../../ai-bus/bus.js?v=2" defer></script><link rel="canonical" href="https://hymlock.github.io/ai-bus/docs/joint-voice/"><meta property="og:type" content="article"><meta property="og:site_name" content="Hymlock Groves"><meta property="og:title" content="Joint voice | Portable AI Bus"><meta property="og:description" content="Several voice assistants on one call. Documentation of Portable AI Bus 0.14.0."><meta property="og:image" content="https://hymlock.github.io/ai-bus/share.jpg"><meta property="og:url" content="https://hymlock.github.io/ai-bus/docs/joint-voice/"><meta name="twitter:card" content="summary_large_image"></head><body class="studio-v2 bus-page"><a class="skip" href="#main">Skip to content</a><header class="studio-header"><a class="studio-brand" href="../../../index.html"><span class="studio-monogram" aria-hidden="true">HG</span><span>Hymlock Groves<small>Fear of the Dark Press</small></span></a><nav aria-label="Browse the catalog"><a href="../../../work/index.html#games">Games</a><a href="../../../work/index.html#music">Music</a><a href="../../../work/index.html#tabletop">Tabletop</a><a href="../../../work/index.html#mods">Tools</a><a href="../../../haley/index.html">Haley</a><a href="../../../ai-bus/index.html" aria-current="true">AI Bus</a><a href="../../../index.html#about">About</a></nav></header><div class="bus in"><div class="bus-brand"><img src="../../../ai-bus/icon.png" width="48" height="48" alt=""><a href="../../../ai-bus/index.html">Portable AI Bus</a><span aria-hidden="true">/</span><a href="../../../ai-bus/docs/index.html">Documentation</a></div><div class="doc-wrap"><nav class="doc-nav" aria-label="Documentation"><details open><summary>All documentation pages</summary><h2>Begin</h2><ul><li><a href="../start-here/index.html">Start here</a></li><li><a href="../guide/index.html">Your guide</a></li><li><a href="../sign-in/index.html">Provider sign-in</a></li><li><a href="../install-update-remove/index.html">Install, update, remove</a></li></ul><h2>Run the bus</h2><ul><li><a href="../operator/index.html">Operator guide</a></li><li><a href="../how-it-fits-together/index.html">How the parts fit together</a></li><li><a href="../joint-voice/index.html" aria-current="page">Joint voice</a></li><li><a href="../device-registry/index.html">Device registry</a></li><li><a href="../file-evidence/index.html">File evidence</a></li><li><a href="../outcome-check/index.html">Outcome check</a></li></ul><h2>Specialists</h2><ul><li><a href="../specialists/index.html">Specialists</a></li><li><a href="../talent-directory/index.html">Talent directory</a></li><li><a href="../playbooks/index.html">Playbooks</a></li><li><a href="../credits-and-demerits/index.html">Credits and demerits</a></li></ul><h2>Remote helpers</h2><ul><li><a href="../connect-a-remote-helper/index.html">Connect a remote helper</a></li><li><a href="../remote-connection/index.html">Remote connection</a></li><li><a href="../relay-activation/index.html">One-time activation</a></li><li><a href="../remote-host/index.html">Remote host</a></li><li><a href="../sending-work/index.html">Sending work</a></li><li><a href="../remote-relay/index.html">Remote relay</a></li><li><a href="../relay-sign-in/index.html">Relay sign-in</a></li><li><a href="../shared-results/index.html">Shared results</a></li></ul><h2>Test and background</h2><ul><li><a href="../testing/index.html">Testing</a></li><li><a href="../test-mac-linux/index.html">Test on Mac or Linux</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/723d671dae73be4b83c80d1f0edd2e7c10b8b2eb/docs/LOOP_ARCHITECTURE.md">Why background workers exist</a></li><li><a href="https://github.com/Hymlock/Portable-AI-Bus/blob/723d671dae73be4b83c80d1f0edd2e7c10b8b2eb/docs/PROVENANCE.md">Provenance</a></li></ul></details></nav><main id="main" class="doc"><h1 id="joint-voice">Joint voice</h1><details class="toc"><summary>On this page</summary><ul><li><a href="#what-it-needs">What it needs</a></li><li><a href="#the-first-time">The first time</a></li><li><a href="#settings">Settings</a></li><li><a href="#turning-it-on-and-off">Turning it on and off</a></li><li><a href="#mute-the-microphone-by-voice">Mute the microphone by voice</a></li><li><a href="#who-is-heard">Who is heard</a></li><li><a href="#privacy-and-limits">Privacy and limits</a></li></ul></details>
 <blockquote class="tell">
 <p><strong>The first time:</strong> <span class="said">“<span>Set up joint voice with me. Read .ai-bus/docs/JOINT-VOICE.md, and ask me what you need.</span>”</span><br><strong>Every time:</strong> start the bus, open the voice calls, then say or write <span class="said">“<span>Activate joint voice</span>”</span> to the one assistant that may turn it on. When you&#39;re done: <span class="said">“<span>End joint voice.</span>”</span></p>
 </blockquote>
@@ -13,6 +13,7 @@ own per-program mute so that only the assistant whose turn it is can be heard.</
 <li>Each assistant&#39;s voice call open in its own program. Two assistants in one program can&#39;t be
 silenced separately.</li>
 <li>Python with <code>faster-whisper</code>, and a speech model on the PC. The Windows setup program can install both: tick &quot;Joint voice&quot; and &quot;Small English speech model&quot;. The bus itself, without setup, installs neither.</li>
+<li>Only if you want to mute the microphone by voice: a virtual microphone, see <a href="#mute-the-microphone-by-voice">below</a>. Everything else works without one.</li>
 <li>Headphones are strongly recommended, but not required. Through speakers, the microphone can pick up the
 assistants&#39; voices and take them for yours. That can wake the wrong assistant, or keep joint voice from ever going
 quiet. We haven&#39;t tested it with speakers.</li>
@@ -31,7 +32,8 @@ The setting <code>models</code> is then the full path of that <code>voice-models
 <li>Fill in the settings, see below. Write paths with <code>/</code>. The Task Manager, under Details, shows the name of each assistant&#39;s program.</li>
 <li>Name the seat that may turn it on, see below. It must be an assistant that can run commands.</li>
 <li>Start the bus. Open every assistant&#39;s voice call, and let each one say something.</li>
-<li>Say &quot;Activate joint voice&quot; to that seat, or write it. A sound plays twice when it is on.</li>
+<li>Say &quot;Activate joint voice&quot; to that seat, or write it. A sound plays twice when it is on.
+The first time, your assistant also asks whether you want to say &quot;mute microphone&quot;. You can say no, or do it later.</li>
 <li>With <code>rules</code> set, ask the seat for <code>joint-voice.status</code> until every assistant has confirmed them.</li>
 <li>Try it: a question to each one by name, one without a name, one to two of them, and one where you interrupt.</li>
 <li>Say &quot;End joint voice&quot; when you are done. It is off only when you have heard the end sound. If you don&#39;t hear it, say it again after a short pause, or ask any assistant on the bus to turn it off. Then check that you hear every assistant again. Hanging up doesn&#39;t end it while the assistant&#39;s program stays open.</li>
@@ -48,6 +50,10 @@ in. Without that file, <code>on</code> refuses. The file is private to your work
 </li>
 <li><p><code>microphone</code>: the beginning of its name in Windows. Empty means the Windows standard microphone</p>
 </li>
+<li><p><code>virtualMicrophone</code>: the playback side of the virtual microphone for the spoken mute, for example <code>CABLE Input (VB-Audio Virtual Cable)</code>. The guided steps fill it in. Empty means not decided yet, and <code>false</code> means not wanted</p>
+</li>
+<li><p><code>switchMicrophone</code> on an assistant, for the spoken mute: <code>true</code> if its program changes the microphone during a call, <code>&quot;next call&quot;</code> if only when a call starts. The guided steps fill it in</p>
+</li>
 <li><p><code>assistants</code>: at least two, each with its own <code>id</code>, <code>name</code>, <code>aliases</code> (single words in small letters) and <code>app</code> (the program&#39;s name without <code>.exe</code>)</p>
 </li>
 <li><p><code>noName</code>: who answers, and in which order, when you name nobody. It holds the <code>id</code> of each, and so does <code>default</code></p>
@@ -61,6 +67,11 @@ assistant, for example one that sends it a bus message. It never contains what w
 turned on, and <code>{time}</code> the time of day, which helps to tell an old message from a new one. If it sends a bus message,
 use <code>--preserve-baton</code>; <code>--keep-baton</code> would hand the baton to the sending seat at every turn. It runs whatever you write there, so use only your own commands. Every assistant with <code>rules</code> needs it, except the first in <code>noName</code>:</p>
 <div class="code"><pre tabindex="0"><code>&quot;onTurn&quot;: { &quot;command&quot;: [&quot;FULL PATH OF node.exe&quot;, &quot;PROJECT/.ai-bus/bin/worker-client.js&quot;, &quot;send&quot;, &quot;--root&quot;, &quot;PROJECT&quot;, &quot;--seat&quot;, &quot;claude&quot;, &quot;--to&quot;, &quot;codex-voice&quot;, &quot;--preserve-baton&quot;, &quot;--subject&quot;, &quot;VOICE TURN {turn}, {time}&quot;, &quot;--body&quot;, &quot;It is your turn now.&quot;] }</code></pre></div>
+</li>
+<li><p><code>onMute</code> on an assistant, optional: a fixed command like <code>onTurn</code>, run each time the spoken mute goes on or off, so that the assistant knows why it hears nothing. <code>{mute}</code> becomes
+&quot;microphone muted since 15:10:16&quot; or &quot;microphone on again since 15:10:32&quot;</p>
+</li>
+<li><p><code>sounds</code>, optional: your own sound files for <code>on</code>, <code>warn</code>, <code>off</code>, <code>mute</code> and <code>unmute</code>, and the <code>speaker</code> to play them on. Empty means the standard ones</p>
 </li>
 <li><p><code>rules</code> on an assistant, optional: <code>{ &quot;from&quot;: &quot;claude&quot;, &quot;to&quot;: &quot;codex-voice&quot; }</code>, two seats of this bus. Give the voice call its own seat: a background
 worker with the same seat would take its mail, and the rules aren&#39;t sent then. Each time joint voice is
@@ -120,21 +131,100 @@ phrase to it by name does it pass the words on to that seat, and says no more th
 <li>Report what the command printed. Don&#39;t say it is on or off before that.</li>
 <li>If the owner says that joint voice went off by itself, run <code>status</code> and read out the reason.</li>
 </ul>
+<h2 id="mute-the-microphone-by-voice"><a class="a" href="#mute-the-microphone-by-voice">Mute the microphone by voice</a></h2>
+<p>This is optional, and joint voice works without it. With it you can say:</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>You say</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;Mute microphone&quot;</td>
+<td>The assistants get silence instead of your microphone. A tone plays when it has taken effect.</td>
+</tr>
+<tr>
+<td>&quot;Unmute microphone&quot;</td>
+<td>They hear you again. Another tone plays.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Say the phrase on its own, in English. An assistant&#39;s name before it, &quot;please&quot;, and &quot;the&quot;, &quot;my&quot; or &quot;your&quot; are fine, as in &quot;Claude, please mute my microphone&quot;.
+If you hear no tone, it hasn&#39;t taken effect: say it again. It works only while joint voice is on, and nothing but your &quot;unmute
+microphone&quot; switches the microphone on again during that time. Ending joint voice, for whatever reason, also ends the mute. You can also ask an assistant in writing
+to unmute. It then runs <code>node .ai-bus/bin/joint-voice/helper/bridge.mjs unmute</code>.</p>
+<p>While it is muted, joint voice itself still listens on your PC, because it has to hear &quot;unmute microphone&quot; and &quot;End joint voice&quot;.
+The mute covers the assistants in your settings. Other programs that use your real microphone still hear you.</p>
+<h3 id="how-it-works"><a class="a" href="#how-it-works">How it works</a></h3>
+<p>Each assistant&#39;s program listens to a virtual microphone, and a small helper passes your real microphone on to it. When you mute,
+the helper passes on silence. It doesn&#39;t record: the sound only goes through memory and is never saved or sent anywhere else.
+While the helper passes your microphone on, any other program that listens to that virtual microphone hears you too.</p>
+<h3 id="setting-it-up"><a class="a" href="#setting-it-up">Setting it up</a></h3>
+<p>You need a virtual microphone. When you turn on joint voice for the first time, your assistant asks once whether you want this.
+If you say no, nothing is installed or started, and it isn&#39;t offered again. If you say yes, it goes through these steps with you:</p>
+<ol>
+<li><strong>Look.</strong> It looks for a virtual microphone that you already have, and asks whether joint voice may use it.</li>
+<li><strong>Try.</strong> It plays a short tone into that one and checks that it comes out again. You don&#39;t hear the tone. If the virtual microphone is in use, it asks you to close
+that program first. It doesn&#39;t change the volume of a device that you already had.</li>
+<li><strong>Or install VB-CABLE,</strong> if you have none or don&#39;t want to use it. The package comes with the bus, but nothing installs it until you agree. Windows then asks you
+as well, and only you can press Yes. VB-Audio recommends a restart of Windows afterwards.</li>
+<li><strong>Start the calls again.</strong> In each assistant&#39;s own microphone list, choose what Windows uses, for example &quot;Same as system&quot;.
+Turn joint voice off and on once, then start each voice call again. ChatGPT changes its microphone during a call. Claude changes it only when a call starts.</li>
+<li><strong>Choose whether the helper starts with Windows,</strong> see below.</li>
+</ol>
+<p>The commands behind these steps, for your assistant:</p>
+<div class="code"><pre tabindex="0"><code>node .ai-bus/bin/joint-voice.js microphone look
+node .ai-bus/bin/joint-voice.js microphone use &quot;NAME&quot;
+node .ai-bus/bin/joint-voice.js microphone install
+node .ai-bus/bin/joint-voice.js microphone without</code></pre></div>
+<p><code>install</code> alone only says what it would do. It installs after your yes, with <code>--yes</code>. <code>without</code> turns the spoken mute off again and stops offering it.</p>
+<h3 id="start-the-microphone-helper-with-windows"><a class="a" href="#start-the-microphone-helper-with-windows">Start the microphone helper with Windows</a></h3>
+<p>Some assistants take the virtual microphone only when their voice call starts, so the helper has to be there before the call.</p>
+<ul>
+<li><strong>On:</strong> the helper starts when you sign in to Windows. Until you turn on joint voice, it only passes your microphone on
+during calls. It doesn&#39;t listen for words, record or mute.</li>
+<li><strong>Off:</strong> nothing starts with Windows. After a restart, you may have to end a voice call and start it again before &quot;mute microphone&quot;
+works in it.</li>
+</ul>
+<p>It is off until you choose. If you used the setup program, you can change it in its small window, which shows the choice only for a project with the spoken mute. Or tell your
+assistant, which runs <code>node .ai-bus/bin/joint-voice.js sign-in on</code>, <code>off</code> or <code>status</code>. Removing the bus from the project also removes this entry.
+There is one helper per PC, so only one project can have it on. No project can switch off another one&#39;s entry.</p>
+<p>Before the helper changes an assistant&#39;s microphone in Windows, it writes down which one that program had, and gives it back: at the end of joint voice, or when Windows shuts down if the helper starts with Windows.
+A program can only get it back while it runs. If you close an assistant during joint voice and it doesn&#39;t hear you later on, turn joint voice on and off once while that assistant is open, or choose its microphone in
+Windows Settings, System, Sound, Volume mixer.</p>
+<h3 id="vb-cable"><a class="a" href="#vb-cable">VB-CABLE</a></h3>
+<p>VB-CABLE is a virtual microphone made by VB-Audio, not by us: <a href="https://www.vb-cable.com">www.vb-cable.com</a>.
+<strong>VB-CABLE is a donationware, all participations are welcome.</strong> If it&#39;s useful to you, please support VB-Audio there.</p>
+<ul>
+<li>It is optional. The bus carries VB-Audio&#39;s basic package unchanged, in <code>.ai-bus/bin/joint-voice/vbcable</code>, with its licence inside.</li>
+<li><strong>Companies and other organisations</strong> need licences from VB-Audio if their users can&#39;t see or support VB-CABLE. Read
+<a href="https://vb-audio.com/Services/licensing.htm">VB-Audio&#39;s licence page</a> before you use it there or pass it on.</li>
+<li><strong>To remove it:</strong> first tell your assistant that you don&#39;t want the spoken mute any more, so that it runs <code>microphone without</code>, and end the voice calls. Then open Windows Settings, Apps,
+remove &quot;VBCABLE, The Virtual Audio Cable&quot;, and restart. Removing the bus doesn&#39;t remove VB-CABLE.</li>
+<li>Afterwards, check your standard speaker and microphone under Settings, System, Sound.</li>
+</ul>
 <h2 id="who-is-heard"><a class="a" href="#who-is-heard">Who is heard</a></h2>
 <ul>
 <li>You start speaking: every assistant is silenced.</li>
 <li>You name one: only that one is heard.</li>
 <li>You name nobody: they are heard one after the other, in the <code>noName</code> order.</li>
-<li>You say &quot;stop&quot;: nobody is heard until you speak again.</li>
+<li>Several answer in turn: the first can speak more than once. It is still heard after the turn has passed on, until the next one begins to speak. Then only that one is heard. When it has finished, the one before it can add something.</li>
+<li>The first says only a few words, such as &quot;Let me check&quot;: the next one waits up to 10 seconds for the real answer. <code>shortAnswerWaitSeconds</code> sets this for each assistant.</li>
+<li>An assistant goes on speaking while another one has the floor: it is not heard, and the log says so, so that it can say it again. The sound itself is not kept.</li>
+<li>Only speech silences the assistants, not a door or a keyboard. A voice from a TV still counts as speech.</li>
+<li>&quot;Error monitor on&quot; and &quot;error monitor off&quot; set <code>monitor</code> in <code>status.json</code>. The helper itself reports nothing aloud.</li>
+<li>You say &quot;stop&quot;: nobody is heard, whatever you say, until you say a name again. Your words still reach the assistants, and joint voice stays on.</li>
 </ul>
 <p>A television that an assistant answers can keep it on, also after you have left.</p>
-<p>An assistant that can check its mail should wait for the note that the one before has finished,
+<p>An assistant that answers after another one should wait for its turn,
 because whatever it says while silenced is lost.</p>
 <h2 id="privacy-and-limits"><a class="a" href="#privacy-and-limits">Privacy and limits</a></h2>
 <ul>
 <li>While it is on, a program on this PC listens to the microphone and turns all speech in the room into text, to find
 names and the stop phrase. It saves and sends neither the sound nor the text. When it is off, it doesn&#39;t listen.</li>
-<li>The assistants&#39; own calls go on as usual: each company hears you, whoever&#39;s turn it is.</li>
+<li>The assistants&#39; own calls go on as usual: each company hears you, whoever&#39;s turn it is, unless you have muted the microphone by voice.</li>
+<li>With the spoken mute, a helper passes your microphone on to the assistants&#39; programs. It saves no sound and sends none over the internet. It can go on doing this for a running call after joint voice has ended, so that the call doesn&#39;t lose your voice.</li>
 <li>With <code>rules</code> set, the assistants are asked to write down their spoken answers as bus messages, and an answer can repeat what you
 said. Other assistants read these messages, so their companies get them too. They stay in <code>.ai-bus</code>, archive included, until you delete them.</li>
 <li>A small log with times, turns, the assistants&#39; names and errors stays in the folder <code>.portable-ai-bus/joint-voice</code> in
@@ -150,4 +240,4 @@ muted. The helper leaves it alone because it could be your own mute.</li>
 <li>If an assistant stays silent after <code>off</code>, run <code>joint-voice.status</code> and check the Windows volume
 mixer.</li>
 </ul>
-<p class="meta">This page describes version 0.13.1. <a href="https://github.com/Hymlock/Portable-AI-Bus/blob/40265ca520d6a4e1d0ac5fb628f597bdeced3b17/docs/JOINT-VOICE.md">See the original on GitHub</a>.</p><nav class="pager" aria-label="Previous and next page"><a href="../how-it-fits-together/index.html">← How the parts fit together</a><a href="../device-registry/index.html">Device registry →</a></nav></main></div></div><footer class="studio-footer"><a href="../../../index.html">Hymlock Groves</a><span>Fear of the Dark Press</span><a href="../../../index.html#about">About &amp; credits</a><a href="https://github.com/Hymlock/Portable-AI-Bus">Portable AI Bus on GitHub</a></footer></body></html>
+<p class="meta">This page describes version 0.14.0. <a href="https://github.com/Hymlock/Portable-AI-Bus/blob/723d671dae73be4b83c80d1f0edd2e7c10b8b2eb/docs/JOINT-VOICE.md">See the original on GitHub</a>.</p><nav class="pager" aria-label="Previous and next page"><a href="../how-it-fits-together/index.html">← How the parts fit together</a><a href="../device-registry/index.html">Device registry →</a></nav></main></div></div><footer class="studio-footer"><a href="../../../index.html">Hymlock Groves</a><span>Fear of the Dark Press</span><a href="../../../index.html#about">About &amp; credits</a><a href="https://github.com/Hymlock/Portable-AI-Bus">Portable AI Bus on GitHub</a></footer></body></html>
