@@ -150,3 +150,4 @@ body.bus-page{background:#0b1d22}body.bus-page:before,body.bus-page:after{conten
 @media(max-width:900px){.pair,.halves{grid-template-columns:minmax(0,1fr)}.pair>:is(.scene,.shot){max-width:460px}}
 @media(max-width:480px){.alarm{flex-direction:column;align-items:flex-start;gap:.6rem}.alarm svg{width:64px}}
 .nb{white-space:nowrap}
+.stop ol{padding-left:1.3em}.stop li{margin:.45rem 0}.stop .jump li{margin:0}.halves .say{margin:1rem 0 1.8rem}

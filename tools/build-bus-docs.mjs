@@ -105,6 +105,8 @@ for (const [i, d] of hosted.entries()) {
   let body = marked.parse(readFileSync(join(src, file), 'utf8').replace(/\r\n/g, '\n').replace('No Dot process', 'No other assistant’s process'));
   // A quote that begins with a bold label ending in a colon holds sentences to say. Each gets a copy button.
   body = body.replace(/<blockquote>\s*<p><strong>[^<]*:<\/strong>[\s\S]*?<\/blockquote>/g, b => b.replace('<blockquote>', '<blockquote class="tell">').replace(/&quot;([\s\S]*?)&quot;/g, (m, x) => `<span class="said">“<span>${x}</span>”</span>`));
+  // The guide's permission text for a remote helper is a whole quote to copy.
+  body = body.replace(/<blockquote>\s*<p>(On pull request NUMBER[\s\S]*?)<\/p>\s*<\/blockquote>/, '<blockquote class="tell"><p class="said"><span>$1</span></p></blockquote>');
   // Lists and tables are read for the search from the finished page.
   const parts = body.split(/(?=<h[2-6] id=")/);
   parts.forEach((p, k) => { if (sections[k]) sections[k].text = strip(p.replace(/^<h[1-6][\s\S]*?<\/h[1-6]>/, '').replace(/<\/(p|li|td|th|tr|pre)>/g, ' ')).replace(/\s+/g, ' ').trim(); });

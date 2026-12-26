@@ -10,7 +10,7 @@ function copyButton(source, text, name, cls) {
     try { await navigator.clipboard.writeText(text); b.textContent = live.textContent = 'Copied'; }
     catch {
       // Without access to the clipboard, the text is marked so that the reader can copy it.
-      getSelection().selectAllChildren(source); b.textContent = 'Marked'; live.textContent = 'The text is marked. Copy it with Ctrl and C.';
+      getSelection().selectAllChildren(source); b.textContent = 'Marked'; live.textContent = 'The text is marked. Copy it now.';
     }
     setTimeout(() => { b.textContent = 'Copy'; live.textContent = ''; }, 2500);
   });
@@ -22,7 +22,7 @@ for (const p of document.querySelectorAll('.say blockquote p')) {
 for (const q of document.querySelectorAll('.said')) {
   const s = q.querySelector('span'), t = s.textContent.trim(); q.append(copyButton(s, t, `Copy: ${t}`, 'copyit'));
 }
-for (const pre of document.querySelectorAll('.code pre')) pre.after(copyButton(pre, pre.textContent.trimEnd(), 'Copy this command', ''));
+for (const pre of document.querySelectorAll('.code pre')) pre.after(copyButton(pre, pre.textContent.trimEnd(), `Copy: ${pre.textContent.trim().split('\n')[0]}`, ''));
 // The menu beside a page is always open on wide screens and starts closed on narrow ones.
 const menu = document.querySelector('.doc-nav details'), wide = matchMedia('(min-width: 901px)');
 if (menu) { const fit = () => { menu.open = wide.matches; }; fit(); wide.addEventListener('change', fit); }
