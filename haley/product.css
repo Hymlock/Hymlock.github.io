@@ -1,3 +1,8 @@
+/* Self-hosted OFL fonts (assets/fonts, licences alongside): Fraunces and Source Sans 3 (latin subset, variable weight). */
+@font-face{font-family:"Fraunces";src:url("../assets/fonts/fraunces-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("../assets/fonts/fraunces-latin-wght-italic.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../assets/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../assets/fonts/source-sans-3-latin-wght-italic.woff2") format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
 /* This sheet is scoped to Haley's GitHub Pages product tour. */
 .haley-product{--panel:#102225;--night:#081517;--line:#395657;--mint:#b0f1db;--soft:#b9cccb;--gold:#f7c48a;--glow:#78cfb4;--width:1180px;color:#f4f5eb}
 .haley-product :where(h1,h2,h3){color:#f4f5eb}
@@ -341,7 +346,7 @@ html:has(.shot-viewer[open]){overflow:hidden;scrollbar-gutter:stable}
 /* ---------------------------------------------------------------- v6: release page.
    Palette: midnight #071620, ivory #FFF3D6 headings, gold #FFD084 for actions only (ink text),
    mint #64EAD4 for links and focus, violet #C6B3FF for creative accents.
-   Fonts: Fraunces and Source Sans 3 are used when installed; otherwise the system fallbacks below. */
+   Fonts: self-hosted Fraunces and Source Sans 3 (see @font-face at top), with system fallbacks. */
 .haley-product.haley-story{--midnight:#071620;--ivory:#FFF3D6;--gold:#FFD084;--mint:#64EAD4;--violet:#C6B3FF;--ink:#071620;--muted:#B9CCD0;--panel:#0E2430;--panel-2:#122C3A;--line:#2C4C5A;--honey:var(--gold);--parchment:var(--ivory);--ring-a:var(--mint);--ring-b:var(--violet);
   --display:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --ui:"Source Sans 3","Source Sans Pro","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
