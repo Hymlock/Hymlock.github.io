@@ -11,7 +11,8 @@ function revealCapability() {
 const tools = document.querySelector('.guide-tools');
 const search = document.getElementById('cap-search');
 const cards = [...document.querySelectorAll('.cap-card')];
-const filters = [...document.querySelectorAll('.guide-filter button')];
+const filters = [...document.querySelectorAll('.guide-status button')];
+const editions = [...document.querySelectorAll('.guide-ed button')];
 const openAll = document.querySelector('.guide-all');
 const result = document.querySelector('.guide-result');
 const plain = text => text.toLowerCase().replace(/[‑-]/g, '-').replace(/[‘’]/g, "'");
@@ -19,19 +20,22 @@ const plain = text => text.toLowerCase().replace(/[‑-]/g, '-').replace(/[‘�
 function setAll(open) {
   cards.forEach(card => { card.open = open; });
   openAll.setAttribute('aria-pressed', String(open));
-  openAll.textContent = open ? 'Close all cards' : 'Open all cards';
+  openAll.textContent = open ? 'Close all' : 'Open all';
 }
 function showGuide() {
   const words = plain(search.value).split(/\s+/).filter(Boolean);
   const status = filters.find(b => b.getAttribute('aria-pressed') === 'true').dataset.filter;
-  const narrowed = words.length > 0 || status !== '';
+  // Full has every ability; Lite leaves out the ones tagged Full only.
+  const edition = editions.find(b => b.getAttribute('aria-pressed') === 'true')?.dataset.ed || '';
+  const narrowed = words.length > 0 || status !== '' || edition !== '';
   let shown = 0;
   for (const card of cards) {
     const about = plain(card.querySelector('.cap-title').textContent);
     let inCard = 0;
     for (const item of card.querySelectorAll('.cap-items li')) {
       const text = about + ' ' + plain(item.textContent);
-      item.hidden = !((!status || item.dataset.status === status) && words.every(w => text.includes(w)));
+      const inEdition = edition !== 'lite' || item.dataset.ed !== 'full';
+      item.hidden = !((!status || item.dataset.status === status) && inEdition && words.every(w => text.includes(w)));
       if (!item.hidden) inCard++;
     }
     card.hidden = inCard === 0;
@@ -45,13 +49,14 @@ function showGuide() {
 function resetGuide() {
   search.value = '';
   filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === '')));
+  editions.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ed === '')));
   showGuide();
 }
 if (tools && search) {
   tools.hidden = false;
   search.addEventListener('input', showGuide);
-  filters.forEach(button => button.addEventListener('click', () => {
-    filters.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  for (const group of [filters, editions]) group.forEach(button => button.addEventListener('click', () => {
+    group.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     showGuide();
   }));
   openAll.addEventListener('click', () => setAll(openAll.getAttribute('aria-pressed') !== 'true'));
