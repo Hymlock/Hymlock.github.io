@@ -24,14 +24,14 @@
             <p class="dl-abi">64-bit · arm64-v8a</p>
             <p class="dl-meta">{FULL_SIZE} · {RELEASE_DATE} · Android 8+</p>
             <a class="hp-button" href="https://github.com/Hymlock/project-haley/releases/download/v0.1.0-dev/haley-0.1.0-dev-full-arm64.apk">Download Full <span class="sr">(arm64-v8a APK)</span></a>
-            <p>Full supports local chat, pictures and sound with compatible models. Song generation is partial and in testing. Office editing needs Android 12+.</p>
+            <p>Full supports local chat, pictures and sound with compatible models. Song generation is partial and in testing. Office editing is in testing on both editions and needs Android 12+ and Android System WebView 98+.</p>
           </article>
           <article class="dl-card dl-lite" aria-labelledby="dl-lite-name">
             <h2 id="dl-lite-name">Haley Lite</h2>
             <p class="dl-abi">32-bit · armeabi-v7a</p>
             <p class="dl-meta">{LITE_SIZE} · {RELEASE_DATE} · Android 8+</p>
             <a class="hp-button" href="https://github.com/Hymlock/project-haley/releases/download/v0.1.0-dev/haley-0.1.0-dev-lite-armv7.apk">Download Lite <span class="sr">(armeabi-v7a APK)</span></a>
-            <p>Lite omits those local engines and Office. A compatible online provider can handle some AI requests.</p>
+            <p>Lite omits the local chat, picture, sound and song engines. Office editing is included and in testing, with Android 12+ and Android System WebView 98+ required. A compatible online provider can handle some AI requests.</p>
           </article>
           <p class="dl-also">Also on <a href="https://hymlock-groves.itch.io/project-haley">itch.io</a> and <a href="https://github.com/Hymlock/project-haley/releases">GitHub Releases</a>, with the changelog, checksums and source archive.</p>
         </div>
@@ -93,7 +93,7 @@
       </div>
       <div>
         <h3 class="h-small" id="size-lite">Haley Lite</h3>
-        <p class="soft"><b>In the APK:</b> the wake word and hearing, the sound recognizer, the text reader and the JavaScript engine. Lite has no on-phone chat, picture, sound or song engines and no Office, so there are no large models to download; an online model you connect can do some of that work.</p>
+        <p class="soft"><b>In the APK:</b> the wake word and hearing, the sound recognizer, the text reader and the JavaScript engine. Lite has no on-phone chat, picture, sound or song engines, so there are no large models for those jobs to download; an online model you connect can do some of that work. Local Office editing is included and in testing (Android 12+ and Android System WebView 98+ required).</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="size-lite"><table class="model-table"><thead><tr><th scope="col">Job</th><th scope="col">Download</th><th scope="col">Size</th></tr></thead><tbody>
           <tr><th scope="row">Translation</th><td>Opus-MT language packs, one per language pair</td><td>Shown in the app</td></tr>
         </tbody></table></div>
@@ -296,7 +296,7 @@
         <ul class="cap-items">
           <li data-status="working"><div class="cap-head"><b>List your documents</b><span class="tags"><span class="chip chip-working">Working</span></span></div><p>Without opening the app.</p><q>List my documents.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Read and summarize</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Reading aloud works on both. Summaries need the chat model, or an online one on Lite.</p><q>Read this document.</q></li>
-          <li data-status="testing" data-ed="full"><div class="cap-head"><b>Office editing</b><span class="tags"><span class="chip chip-testing">In testing</span><span class="ed ed-full">Full only</span></span></div><p>Word, Excel, PowerPoint, OpenDocument and PDF, by voice or touch. Needs Full and Android 12 or newer. Each change is read back and needs a yes; presentations are partial.</p><q>Set cell B7 to 125.</q></li>
+          <li data-status="testing"><div class="cap-head"><b>Office editing</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Word, Excel, PowerPoint, OpenDocument and PDF editing are in testing on both editions. Needs Android 12 or newer and Android System WebView 98 or newer. Use touch or voice where supported; AI-assisted requests on Lite need a compatible online model. Each voice-driven change is read back and needs a yes; presentations are partial.</p><q>Set cell B7 to 125.</q></li>
           <li data-status="testing"><div class="cap-head"><b>New documents</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Write a new document or start a blank spreadsheet. On Lite the writing itself needs an online model.</p></li>
           <li data-status="testing"><div class="cap-head"><b>Charts</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>From a table, or a photo of one.</p><q>Make a chart from this receipt.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Text from a photo</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Reads printed text from a photo, on the phone.</p><q>Read the text in this photo.</q></li>
@@ -482,7 +482,7 @@
     </div>
     <div class="faq">
       <details data-release="pre"><summary>When can I download Haley?</summary><p>Not yet. The first public release is planned as a free download, on itch.io and GitHub.</p></details>
-      <details><summary>Will my phone run her?</summary><p>Haley needs Android 8 or newer and an ARM phone. Choose Full if supported app ABIs include arm64-v8a, otherwise Lite if they include armeabi-v7a. No x86 build. Larger models need a powerful phone and plenty of free storage.</p></details>
+      <details><summary>Will my phone run her?</summary><p>Haley needs Android 8 or newer and an ARM phone. Choose Full if supported app ABIs include arm64-v8a, otherwise Lite if they include armeabi-v7a. No x86 build. Office editing is in testing on both editions and requires Android 12 or newer and Android System WebView 98 or newer. Larger models need a powerful phone and plenty of free storage.</p></details>
       <details><summary>Does she work without the internet?</summary><p>Much of her work does, once you’ve downloaded the models you want. Not every feature is offline: news, weather, web search, online models and connected accounts need a connection, and Lite needs an online model for chat, pictures and sounds.</p></details>
       <details><summary>Do I need an account?</summary><p>No. Haley has no account of her own. You only sign in to services you choose to connect.</p></details>
       <details><summary>Can she help me code?</summary><p>Edit web projects by touch, preview changes and compare saved versions. Projects use Documents/Haley/Code when available, otherwise app storage. Local Git history and Lite editing are in testing. Voice coding needs Full with its chat model. Haley never pushes code anywhere by herself.</p></details>
