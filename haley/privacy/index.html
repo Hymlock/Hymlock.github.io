@@ -22,7 +22,7 @@
     <section aria-labelledby="privacy-title">
       <p class="studio-kicker">Haley · Privacy</p>
       <img class="haley-mark" src="/assets/haley-icon.png" width="72" height="72" alt="Haley’s icon: a ring of light with a star"><h1 id="privacy-title">Haley Privacy Policy</h1>
-      <p><strong>Effective date:</strong> <time datetime="2026-12-12">December 12, 2026</time></p>
+      <p><strong>Effective date:</strong> <time datetime="2026-12-26">December 26, 2026</time></p>
       <p>Haley is a personal assistant app for Android by Hymlock Groves. For privacy questions, email <a href="mailto:hymlock@hotmail.com">hymlock@hotmail.com</a>.</p>
       <nav aria-label="On this page"><ul>
         <li><a href="#short">The short version</a></li><li><a href="#phone">What Haley can use on your phone</a></li><li><a href="#stays">What stays on your phone</a></li><li><a href="#leaves">What can leave your phone</a></li><li><a href="#google">Google accounts</a></li><li><a href="#mail">Microsoft and other email</a></li><li><a href="#off">Turning things off</a></li>
@@ -38,7 +38,7 @@
       <ul>
         <li><strong>Microphone:</strong> to hear her wake phrase and what you ask, including in the background while wake listening is on. Android shows a notification while she listens. Also for recordings you start.</li>
         <li><strong>Camera:</strong> for photos, video, scanning pages, and questions about what the camera sees.</li>
-        <li><strong>Texts (read, receive and send):</strong> to read messages to you, and to send one after you confirm it. If you turn on sign-in codes, Haley picks the code out of a text or email notification, keeps it in memory for three minutes and types it for you.</li>
+        <li><strong>Texts (read, receive and send):</strong> to read messages to you, and to send one after you confirm it. You can tell her not to ask again before texts. If you turn on the fall check, Haley texts the contact you chose when you don’t answer her within one minute. If you turn on sign-in codes, Haley picks the code out of a text or email notification, keeps it in memory for three minutes and types it for you.</li>
         <li><strong>Contacts and phone:</strong> to call or text someone by name, add a contact when you ask, and answer or decline a call.</li>
         <li><strong>Calendar (read and write):</strong> to tell you what is on, and add, move or delete events when you ask.</li>
         <li><strong>Notifications:</strong> to summarize or answer them, including messages in chat apps.</li>
@@ -83,15 +83,15 @@
       <h2 id="google">What Haley accesses in your Google account</h2>
       <p>Haley accesses your Google account only after you connect it and authorize access. You sign in on Google’s own screen; Haley does not see your password.</p>
       <ul>
-        <li><strong>Gmail:</strong> Read and search email. Send email only after you confirm.</li>
-        <li><strong>Google Drive:</strong> Search and read your files. When you ask for a download, Haley saves a copy on your phone. Google Docs, Sheets and Slides are exported as PDFs. Uploads require your confirmation.</li>
+        <li><strong>Gmail:</strong> Read and search email. Send email after you confirm, unless you’ve told Haley not to ask again before emails.</li>
+        <li><strong>Google Drive:</strong> Search and read your files. When you ask for a download, Haley saves a copy on your phone. Google Docs, Sheets and Slides are exported as PDFs. Uploads need your confirmation, unless you’ve told Haley not to ask again before uploads.</li>
         <li><strong>YouTube:</strong> Read playlists and subscriptions and open playlists through YouTube API Services. Haley does not change them.</li>
       </ul>
       <h3>Exact Google permissions</h3>
       <ul class="scope-list">
         <li><code>openid</code> and <code>email</code>: Sign in and identify the connected account by its email address.</li>
-        <li><code>https://mail.google.com/</code>: Google grants full Gmail access under this scope. Haley uses it to find and read requested mail and send only after you approve.</li>
-        <li><code>https://www.googleapis.com/auth/drive</code>: Google grants full Drive access under this scope. Haley uses it to search, read and download files you request and upload only after you approve.</li>
+        <li><code>https://mail.google.com/</code>: Google grants full Gmail access under this scope. Haley uses it to find and read requested mail, and to send mail after you approve it or, if you’ve told her not to ask again, when you ask for it.</li>
+        <li><code>https://www.googleapis.com/auth/drive</code>: Google grants full Drive access under this scope. Haley uses it to search, read and download files you request, and to upload after you approve it or, if you’ve told her not to ask again, when you ask for it.</li>
         <li><code>https://www.googleapis.com/auth/youtube.readonly</code>: Read YouTube data, including playlists and subscriptions.</li>
       </ul>
       <h2>On your phone by default</h2>
@@ -107,7 +107,7 @@
       <h2 id="mail">Microsoft and other email accounts</h2>
       <p><strong>Microsoft (Outlook, Hotmail and Live):</strong> you sign in on Microsoft’s own page, and Haley does not see your password. She asks to read your mail and to send mail (the IMAP and SMTP permissions), and to stay signed in. The sign-in is stored encrypted on your phone.</p>
       <p><strong>Other providers:</strong> you enter the address and password. They are stored encrypted on your phone and sent only to that provider’s mail servers.</p>
-      <p>For both, your search words go to the mail provider when you ask about your mail, and an email goes only after you say yes. You can disconnect an account in Connected accounts.</p>
+      <p>For both, your search words go to the mail provider when you ask about your mail, and an email goes after you say yes, or without that question if you’ve told Haley not to ask again before emails. You can disconnect an account in Connected accounts.</p>
       <h2>Storage, deletion and disconnecting</h2>
       <p>Haley keeps your connected Google account address and details in settings on your phone. Short-lived access tokens are held in memory. Haley does not save Google content in its learning, memory or logs. Recent Google context for follow-up questions stays on the phone and clears after two minutes, on phone lock, on account switch and on disconnect. Files you download stay on your phone until you delete them.</p>
       <p>When you connect a Google account, you choose it from the accounts already on your phone and Google shows its own permission page. Android keeps that sign-in. Haley does not receive or store a long-lived Google sign-in token: she asks Android for a short-lived token when she needs one, and it expires within about an hour. Google accounts connected through a browser in earlier versions of Haley keep their sign-in token, encrypted with a key held in the phone's secure hardware-backed keystore, until you disconnect them. Disconnecting an account in Haley asks Google to cancel her access.</p>
