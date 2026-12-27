@@ -11,30 +11,31 @@
         <p class="hero-plain">Project Haley is a voice assistant in development from Hymlock Groves. Say her name or type a request: Haley is being built to help with phone tasks, bring useful results to you as cards, and take on creative work as well as everyday questions.</p>
         <p class="status-strip" data-release="pre">In development · Android 8 or newer · Free · <a href="#get-haley">No download yet</a></p>
         <p class="status-strip" data-release="live">Early development release 0.1.0-dev · Android 8 or newer · Free</p>
+        <nav class="dl-quick" data-release="live" aria-label="Choose a download"><a class="hp-button" href="https://github.com/Hymlock/project-haley/releases/download/v0.1.0-dev/haley-0.1.0-dev-full-arm64.apk">Full · arm64-v8a</a><a class="hp-button" href="https://github.com/Hymlock/project-haley/releases/download/v0.1.0-dev/haley-0.1.0-dev-lite-armv7.apk">Lite · armeabi-v7a</a><a class="hp-button secondary" href="#edition">Help me choose</a></nav>
       </div>
       <div class="downloads" id="download" aria-label="Downloads">
         <div class="dl-pre" data-release="pre">
-          <p>There’s no public download yet. When she’s ready, Haley will be free here, on <a href="https://hymlock-groves.itch.io/">itch.io</a> and on GitHub, in two editions: <strong>Full</strong> for 64-bit phones and <strong>Lite</strong> for 32-bit ones.</p>
+          <p>There’s no public download yet. When she’s ready, Haley will be free here, on <a href="https://hymlock-groves.itch.io/">itch.io</a> and on GitHub, in two editions: <strong>Full</strong> for arm64-v8a and <strong>Lite</strong> for armeabi-v7a.</p>
           <a class="hp-button" href="https://hymlock-groves.itch.io/">Follow on itch.io <span aria-hidden="true">↗</span></a>
         </div>
         <div class="dl-cards" data-release="live">
           <article class="dl-card dl-full" aria-labelledby="dl-full-name">
             <h2 id="dl-full-name">Haley Full</h2>
             <p class="dl-abi">64-bit · arm64-v8a</p>
-            <p>For phones whose supported app ABI is arm64-v8a, which covers most phones from recent years. Includes the on-phone chat, picture, sound and song engines, and Office editing on Android 12 or newer.</p>
             <p class="dl-meta">{FULL_SIZE} · {RELEASE_DATE} · Android 8+</p>
-            <a class="hp-button" href="https://github.com/Hymlock/project-haley/releases/download/v0.1.0-dev/haley-0.1.0-dev-full-arm64.apk">Download Full <span class="sr">(64-bit APK)</span></a>
+            <a class="hp-button" href="https://github.com/Hymlock/project-haley/releases/download/v0.1.0-dev/haley-0.1.0-dev-full-arm64.apk">Download Full <span class="sr">(arm64-v8a APK)</span></a>
+            <p>Full supports local chat, pictures and sound with compatible models. Song generation is partial and in testing. Office editing needs Android 12+.</p>
           </article>
           <article class="dl-card dl-lite" aria-labelledby="dl-lite-name">
             <h2 id="dl-lite-name">Haley Lite</h2>
             <p class="dl-abi">32-bit · armeabi-v7a</p>
-            <p>For older or budget phones that support only armeabi-v7a apps. It has no on-phone chat, picture, sound or song engines and no Office; an online model you connect can take on some of that work.</p>
             <p class="dl-meta">{LITE_SIZE} · {RELEASE_DATE} · Android 8+</p>
-            <a class="hp-button" href="https://github.com/Hymlock/project-haley/releases/download/v0.1.0-dev/haley-0.1.0-dev-lite-armv7.apk">Download Lite <span class="sr">(32-bit APK)</span></a>
+            <a class="hp-button" href="https://github.com/Hymlock/project-haley/releases/download/v0.1.0-dev/haley-0.1.0-dev-lite-armv7.apk">Download Lite <span class="sr">(armeabi-v7a APK)</span></a>
+            <p>Lite omits those local engines and Office. A compatible online provider can handle some AI requests.</p>
           </article>
           <p class="dl-also">Also on <a href="https://hymlock-groves.itch.io/project-haley">itch.io</a> and <a href="https://github.com/Hymlock/project-haley/releases">GitHub Releases</a>, with the changelog, checksums and source archive.</p>
         </div>
-        <p class="dl-which" id="edition"><strong>Which edition?</strong> A free app such as CPU-Z lists your phone’s supported ABIs on its System tab. If <code>arm64-v8a</code> is there, take Full; if only <code>armeabi-v7a</code> is, take Lite. Go by the supported ABIs, not the processor alone. There is no x86 build.</p>
+        <p class="dl-which" id="edition"><strong>Which edition?</strong> Choose Full if supported app ABIs include <code>arm64-v8a</code>, otherwise Lite if they include <code>armeabi-v7a</code>. No x86 build.</p>
         <nav class="quick-links" aria-label="Quick links"><a href="#edition">Which edition?</a><a href="#install">Install help</a><a href="#features">Field guide</a><a href="#help">Help and bugs</a><a data-release="live" href="https://github.com/Hymlock/project-haley">Source</a><a href="/haley/privacy/">Privacy</a></nav>
       </div>
     </div>
@@ -44,10 +45,10 @@
     <svg class="aurora-sweep" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="sweep" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD084"/><stop offset=".45" stop-color="#64EAD4"/><stop offset="1" stop-color="#C6B3FF"/></linearGradient></defs><path d="M1010 0C930 70 640 40 420 92S170 150 120 160" fill="none" stroke="url(#sweep)" stroke-width="2.5" stroke-linecap="round"/></svg>
     <h2 id="hl-title"><span class="h-topic">Highlights<i>Real results</i></span>Ask once. See what comes back.</h2>
     <div class="hl-grid">
-      <figure class="hl shot"><a href="screens/cards-grid.webp"><img src="screens/cards-grid.webp" width="824" height="1280" alt="Three numbered picture cards arranged in a grid" loading="lazy" decoding="async"></a><figcaption><b>Voice to cards.</b> Ask, and the answer comes back as a card you can move, organize or dock. Haley’s card interface, captured with sample artwork.</figcaption></figure>
-      <figure class="hl shot"><a href="screens/documents.webp"><img src="screens/documents.webp" width="824" height="1660" alt="Document Chart showing rainfall bars" loading="lazy" decoding="async"></a><figcaption><b>A table to a chart.</b> Open a file or photograph a table, and turn the numbers into a chart. Document Chart · Haley’s real screen, with a sample table. In testing.</figcaption></figure>
-      <figure class="hl shot"><a href="screens/queue.webp"><img src="screens/queue.webp" width="824" height="900" alt="Queue showing running and waiting picture jobs" loading="lazy" decoding="async"></a><figcaption><b>Pictures made offline.</b> “Make a picture of a blue glass cube.” On Full, picture jobs run on the phone and show their progress in the Queue. Queue · Haley’s real screen, with example requests.</figcaption></figure>
-      <div class="hl hl-text"><p class="hl-say">“Make me a recipe site with a dark theme.”</p><p><b>A sentence to a web page.</b> A starter page has been made offline on a test phone. Change it by asking, and compare versions. Voice coding needs Full; the live preview is in testing.</p><a class="story-link" href="#cap-code">Code with her <span aria-hidden="true">↗</span></a></div>
+      <figure class="hl shot"><a href="screens/cards-grid.webp"><img src="screens/cards-grid.webp" width="824" height="1280" alt="Three numbered picture cards arranged in a grid" loading="lazy" decoding="async"></a><figcaption><span class="hl-tag">Real screen · sample art</span><b>Voice to cards.</b> Ask, and the answer comes back as a card you can move, organize or dock. Cards use sample art.</figcaption></figure>
+      <figure class="hl shot"><a href="screens/documents.webp"><img src="screens/documents.webp" width="824" height="1660" alt="Document Chart showing rainfall bars" loading="lazy" decoding="async"></a><figcaption><span class="hl-tag">Real screen · example data</span><b>A table to a chart.</b> Open a file or photograph a table, and turn the numbers into a chart. The chart shows example data. In testing.</figcaption></figure>
+      <figure class="hl shot"><a href="screens/queue.webp"><img src="screens/queue.webp" width="824" height="900" alt="Queue showing running and waiting picture jobs" loading="lazy" decoding="async"></a><figcaption><span class="hl-tag">Real screen · pending jobs</span><b>Pictures made offline.</b> On Full with a compatible model, picture jobs run on the phone. The Queue shows pending jobs, not a finished picture.</figcaption></figure>
+      <div class="hl hl-text"><span class="hl-tag">Example request · text, not a screenshot</span><p class="hl-say">“Make me a recipe site with a dark theme.”</p><p><b>A sentence to a web page.</b> Change it by asking, and compare saved versions. Voice coding needs Full with its chat model; the live preview is in testing.</p><a class="story-link" href="#cap-code">Code with her <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 
@@ -56,9 +57,9 @@
     <p class="soft">Haley isn’t on Google Play. You install the APK yourself, on the phone.</p>
     <ol class="steps">
       <li><b>Download</b> the APK for your phone: Full or Lite. The itch.io desktop app doesn’t install Android apps, so download on the phone, or copy the file over.</li>
-      <li><b>Allow this one install source.</b> When you open the APK, Android asks once whether your browser or file app may install apps. Allow it.</li>
+      <li><b>Allow the install.</b> If prompted, allow your browser or file manager to install this APK.</li>
       <li><b>Install.</b> Afterwards you can turn that permission off again in Android’s settings.</li>
-      <li><b>Open Haley.</b> The first-run setup walks through what she can ask for. None of it is needed to start; each permission is asked when you first use the feature that needs it.</li>
+      <li><b>Open Haley</b> and follow the first-run setup. Review permission requests for the features you choose.</li>
       <li class="first-win"><b>Your first success, no model needed.</b> Type <q>Open the calculator.</q></li>
       <li><b>Then choose one job</b> in Model setup, check your free storage and what fits your phone, download it, and try it. Wi‑Fi is a good idea for the large files.</li>
     </ol>
@@ -76,16 +77,17 @@
     <div class="model-tables">
       <div>
         <h3 class="h-small" id="size-full">Haley Full</h3>
-        <p class="soft"><b>In the APK:</b> the wake word and hearing, the sound recognizer, the text reader, the JavaScript engine, quick pictures (SDXS) and sound effects (Stable Audio Open Small). Available voices depend on the installed voice files.</p>
+        <p class="soft"><b>In the APK:</b> the wake word and hearing, the sound recognizer, the text reader, the JavaScript engine, and the picture and sound engines. Available voices depend on the installed voice files. Model setup shows which models are already on the phone.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="size-full"><table class="model-table"><thead><tr><th scope="col">Job</th><th scope="col">Download</th><th scope="col">Size</th></tr></thead><tbody>
+          <tr><th scope="row">Quick pictures</th><td>SDXS</td><td>576 MB</td></tr>
+          <tr><th scope="row">Sound effects</th><td>Stable Audio Open Small</td><td>397 MB</td></tr>
           <tr><th scope="row">Conversation and planning</th><td>Gemma 4 E4B</td><td>4.6 GB</td></tr>
           <tr><th scope="row">Describing pictures</th><td>Gemma 4 picture reader</td><td>560 MB</td></tr>
           <tr><th scope="row">Steps and tools</th><td>Nemotron 3.5 Bolt E4B</td><td>6.2 GB</td></tr>
           <tr><th scope="row">Hearing you, larger model</th><td>Nemotron Speech 0.6B</td><td>662 MB</td></tr>
           <tr><th scope="row">Best pictures</th><td>FLUX.2 klein 4B, with Qwen3 4B to read your words</td><td>5.3 GB</td></tr>
           <tr><th scope="row">Songs (in testing)</th><td>ACE-Step 1.5</td><td>4.5 to 7 GB</td></tr>
-          <tr><th scope="row">Translation</th><td>M2M100 418M</td><td>642 MB</td></tr>
-          <tr><th scope="row">Interpreter, other languages</th><td>Whisper base or large v3 turbo</td><td>160 MB or 1 GB</td></tr>
+          <tr><th scope="row">Translation</th><td>M2M100 418M language model</td><td>642 MB</td></tr>
           <tr><th scope="row">Finding memories</th><td>MiniLM L6</td><td>23 MB</td></tr>
         </tbody></table></div>
       </div>
@@ -119,9 +121,9 @@
   <section class="hp-inner hp-section" aria-labelledby="repeat-title">
     <div class="story-pair repeat-intro">
       <div><h2 id="repeat-title"><span class="h-topic">Memory and routines<i>Make it yours</i></span>Keep the good ideas.</h2><p>Haley learns from everyday use by default, and you can switch learning off. Open Memory to review, correct or erase what she knows; a change can also wait for your confirmation, as in this example. Or build a repeatable job in Pipeline Studio, where you can see how inputs, actions and results connect, bypass a step without deleting it, and undo or redo an edit.</p><a class="story-link" href="#cap-workflow">Read about workflows and macros <span aria-hidden="true">↗</span></a></div>
-      <figure class="shot"><a href="screens/memory.webp" aria-label="Expand haley reviewing a sample memory request"><img src="screens/memory.webp" width="824" height="1350" alt="Haley reviewing a sample memory request" decoding="async" loading="lazy"></a><figcaption>Memory review · Haley’s real screen, with an example request</figcaption></figure>
+      <figure class="shot"><a href="screens/memory.webp" aria-label="Expand haley reviewing a sample memory request"><img src="screens/memory.webp" width="824" height="1350" alt="Haley reviewing a sample memory request" decoding="async" loading="lazy"></a><figcaption>Memory review · Haley’s real screen, showing example data</figcaption></figure>
     </div>
-    <div class="studio-wide"><figure class="shot"><a href="screens/studio.webp" aria-label="Expand pipeline studio with a three-step image workflow"><img src="screens/studio.webp" width="1800" height="1300" alt="Pipeline Studio with a three-step image workflow" decoding="async" loading="lazy"></a><figcaption>Pipeline Studio · Haley’s real screen, with an example workflow</figcaption></figure><div class="studio-wide-caption"><img src="/assets/haley-icon.png" width="46" height="46" alt=""><span>See each step: <strong>Start → Make picture → Open pictures.</strong> Pipeline Studio is still being tested.</span></div></div>
+    <div class="studio-wide"><figure class="shot"><a href="screens/studio.webp" aria-label="Expand pipeline studio with a three-step image workflow"><img src="screens/studio.webp" width="1800" height="1300" alt="Pipeline Studio with a three-step image workflow" decoding="async" loading="lazy"></a><figcaption>Pipeline Studio · Haley’s real screen, showing a three-step workflow</figcaption></figure><div class="studio-wide-caption"><img src="/assets/haley-icon.png" width="46" height="46" alt=""><span>See each step: <strong>Start → Make picture → Open pictures.</strong> Pipeline Studio is still being tested.</span></div></div>
   </section>
 
   <section class="hp-inner hp-section field-guide" id="features" aria-labelledby="cap-title">
@@ -206,15 +208,15 @@
         </ul>
       </details>
       <details class="cap-card" id="cap-connect">
-        <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><span class="cap-title"><span class="cap-name" role="heading" aria-level="4">Messages and calls</span><small>Hear them, answer them. She checks before sending.</small></span><span class="cap-count">9<span class="sr"> abilities</span></span></summary>
+        <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-4 4v-4H4z"/></svg><span class="cap-title"><span class="cap-name" role="heading" aria-level="4">Messages and calls</span><small>Hear them, answer them. By default she reads back before sending.</small></span><span class="cap-count">9<span class="sr"> abilities</span></span></summary>
         <ul class="cap-items">
           <li data-status="testing"><div class="cap-head"><b>Catch up</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>A short spoken summary of your notifications.</p><q>What did I miss?</q></li>
           <li data-status="testing"><div class="cap-head"><b>Clear notifications</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Clears them after you confirm. This can’t be undone.</p><q>Clear my notifications.</q></li>
-          <li data-status="testing"><div class="cap-head"><b>Texts</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Read new ones, and send yours after she reads it back.</p><q>Text Sam that I’m running late.</q></li>
+          <li data-status="testing"><div class="cap-head"><b>Texts</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Read new ones, and send yours. By default she reads it back for confirmation first.</p><q>Text Sam that I’m running late.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Chat apps</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Read and answer Messenger, Discord, WhatsApp and others.</p><q>Read my WhatsApp messages.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Calls and contacts</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Call by name, hear who’s ringing, answer or decline.</p><q>Call Mom.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Missed calls</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Shows your missed calls through Android. Haley doesn’t read the call log herself.</p><q>Show my missed calls.</q></li>
-          <li data-status="testing"><div class="cap-head"><b>Email</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Search, read and draft; she reads it back and waits for your yes before sending.</p><q>Check my email.</q></li>
+          <li data-status="testing"><div class="cap-head"><b>Email</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Search, read and draft. By default she reads it back for confirmation before sending.</p><q>Check my email.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Share photos and files</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Send something you made or saved to a person.</p><q>Send this photo to Sam on Messenger.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Sign-in codes</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Types a code from a text or email into the box in front of you. Off until you turn it on.</p></li>
         </ul>
@@ -249,7 +251,7 @@
       <details class="cap-card" id="cap-images">
         <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="m4 17 5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9.5" r="1.4"/></svg><span class="cap-title"><span class="cap-name" role="heading" aria-level="4">Pictures and camera</span><small>Make them, change them, ask about them.</small></span><span class="cap-count">9<span class="sr"> abilities</span></span></summary>
         <ul class="cap-items">
-          <li data-status="working" data-ed="online"><div class="cap-head"><b>Make a picture offline</b><span class="tags"><span class="chip chip-working">Working</span><span class="ed ed-online">Lite: online model</span></span></div><p>From a sentence. The best model takes about two minutes on our test phone.</p><q>Make a picture of a green rabbit.</q></li>
+          <li data-status="working" data-ed="online"><div class="cap-head"><b>Make a picture offline</b><span class="tags"><span class="chip chip-working">Working</span><span class="ed ed-online">Lite: online model</span></span></div><p>From a sentence, on Full with a compatible model. The best model took about two minutes on our test phone.</p><q>Make a picture of a green rabbit.</q></li>
           <li data-status="working"><div class="cap-head"><b>Camera</b><span class="tags"><span class="chip chip-working">Working</span></span></div><p>Her own camera: front and back, flash, zoom, photo, selfie and video. Seen on a test phone in December.</p><q>Take a selfie.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Edit a photo</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Crop, flip, rotate, resize, brighten, or make it black and white, without an AI model. A new copy is kept.</p><q>Crop the photo to the left half.</q></li>
           <li data-status="testing" data-ed="online"><div class="cap-head"><b>Change what’s in a picture</b><span class="tags"><span class="chip chip-testing">In testing</span><span class="ed ed-online">Lite: online model</span></span></div><p>Describe the change and a model redraws it.</p><q>Change this picture so the sky is purple.</q></li>
@@ -263,7 +265,7 @@
       <details class="cap-card" id="cap-sound">
         <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3"/></svg><span class="cap-title"><span class="cap-name" role="heading" aria-level="4">Sound, music and recording</span><small>Make a sound, record, trim and convert.</small></span><span class="cap-count">8<span class="sr"> abilities</span></span></summary>
         <ul class="cap-items">
-          <li data-status="working" data-ed="online"><div class="cap-head"><b>Sound effects offline</b><span class="tags"><span class="chip chip-working">Working</span><span class="ed ed-online">Lite: online model</span></span></div><p>Short clips from a description.</p><q>Make the sound of rain.</q></li>
+          <li data-status="working" data-ed="online"><div class="cap-head"><b>Sound effects offline</b><span class="tags"><span class="chip chip-working">Working</span><span class="ed ed-online">Lite: online model</span></span></div><p>Short clips from a description, on Full with a compatible model.</p><q>Make the sound of rain.</q></li>
           <li data-status="testing" data-ed="online"><div class="cap-head"><b>Songs</b><span class="tags"><span class="chip chip-testing">In testing</span><span class="ed ed-online">Lite: online model</span></span></div><p>Instrumental unless you ask for words. Song making is partial and still in testing; on-phone songs need Full and their own model download.</p><q>Make thirty seconds of calm piano music.</q></li>
           <li data-status="testing" data-ed="online"><div class="cap-head"><b>Songs with singing</b><span class="tags"><span class="chip chip-testing">In testing</span><span class="ed ed-online">Lite: online model</span></span></div><p>She writes the lyrics first, then sings them.</p></li>
           <li data-status="testing"><div class="cap-head"><b>Media control</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Play, pause, skip, seek, shuffle and repeat in supported players, or pause in 20 minutes.</p><q>What’s playing?</q></li>
@@ -276,10 +278,10 @@
       <details class="cap-card" id="cap-code">
         <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><span class="cap-title"><span class="cap-name" role="heading" aria-level="4">Code with her</span><small>Web projects and small scripts.</small></span><span class="cap-count">6<span class="sr"> abilities</span></span></summary>
         <ul class="cap-items">
-          <li data-status="testing"><div class="cap-head"><b>Coding workspace</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Edit web projects by touch, preview changes and compare versions. Projects go in Documents/Haley/Code when available, otherwise in app storage. Using it on Lite is still in testing.</p></li>
-          <li data-status="testing" data-ed="full"><div class="cap-head"><b>Make a web page by voice</b><span class="tags"><span class="chip chip-testing">In testing</span><span class="ed ed-full">Full only</span></span></div><p>Start from a sentence, then change it by asking. Voice creation and edits need Full with its chat model. A starter page has been made on a test phone.</p><q>Make me a recipe site with a dark theme.</q></li>
+          <li data-status="testing"><div class="cap-head"><b>Coding workspace</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Edit web projects by touch, preview changes and compare saved versions. Projects use Documents/Haley/Code when available, otherwise app storage. Local Git history and Lite editing are in testing.</p></li>
+          <li data-status="testing" data-ed="full"><div class="cap-head"><b>Make a web page by voice</b><span class="tags"><span class="chip chip-testing">In testing</span><span class="ed ed-full">Full only</span></span></div><p>Start from a sentence, then change it by asking. Voice coding needs Full with its chat model.</p><q>Make me a recipe site with a dark theme.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Live preview</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>The page runs inside Haley and reloads after every change.</p></li>
-          <li data-status="testing"><div class="cap-head"><b>Versions, undo and local Git</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Step back when a change wasn’t better. Each version can also be a local Git commit that a computer can clone. Haley never pushes code anywhere.</p><q>Undo that change.</q></li>
+          <li data-status="testing"><div class="cap-head"><b>Versions, undo and local Git</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Step back when a change wasn’t better. Local Git history is in testing. Haley never pushes code anywhere.</p><q>Undo that change.</q></li>
           <li data-status="testing" data-ed="online"><div class="cap-head"><b>Write and explain code</b><span class="tags"><span class="chip chip-testing">In testing</span><span class="ed ed-online">Lite: online model</span></span></div><p>Draft a script, fix one, or have it explained.</p><q>Explain this code.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Run small scripts</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>JavaScript in a closed-off offline scratchpad, after a yes.</p><q>Run my code.</q></li>
         </ul>
@@ -344,8 +346,8 @@
       <details class="cap-card" id="cap-translate">
         <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c0 4-3 7-6 8M13 20l4-9 4 9M14.5 17h5"/></svg><span class="cap-title"><span class="cap-name" role="heading" aria-level="4">Translation</span><small>Between languages, offline.</small></span><span class="cap-count">3<span class="sr"> abilities</span></span></summary>
         <ul class="cap-items">
-          <li data-status="testing"><div class="cap-head"><b>Translate</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Offline, with the language files for your edition. Single words have come out right on a test phone; longer text is still being checked. A Languages list shows what each language can do.</p><q>How do you say good morning in Spanish?</q></li>
-          <li data-status="testing"><div class="cap-head"><b>Live interpreter</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>A two-way conversation between two languages. Say “stop interpreting” to end it.</p></li>
+          <li data-status="testing"><div class="cap-head"><b>Translate</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Offline translation uses language packs. Single words have come out right on a test phone; longer text is still being checked. A Languages list shows what each language can do.</p><q>How do you say good morning in Spanish?</q></li>
+          <li data-status="planned"><div class="cap-head"><b>Live interpreter</b><span class="tags"><span class="chip chip-planned">Planned</span></span></div><p>A two-way conversation between two languages. Not verified for this release.</p></li>
           <li data-status="testing"><div class="cap-head"><b>Translate what the camera sees</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Point the camera at a sign or a menu.</p><q>Translate this.</q></li>
         </ul>
       </details>
@@ -368,10 +370,11 @@
         </ul>
       </details>
       <details class="cap-card" id="cap-devices">
-        <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-5v-6H9v6H4z"/></svg><span class="cap-title"><span class="cap-name" role="heading" aria-level="4">Devices and home</span><small>Around the house.</small></span><span class="cap-count">5<span class="sr"> abilities</span></span></summary>
+        <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 11 8-7 8 7v9h-5v-6H9v6H4z"/></svg><span class="cap-title"><span class="cap-name" role="heading" aria-level="4">Devices and home</span><small>Around the house.</small></span><span class="cap-count">6<span class="sr"> abilities</span></span></summary>
         <ul class="cap-items">
           <li data-status="testing"><div class="cap-head"><b>Devices on your home network</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Finds TVs, speakers and PCs without the internet; name them, or wake a PC.</p><q>What devices are on my Wi‑Fi?</q></li>
-          <li data-status="testing"><div class="cap-head"><b>Cast and print</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Play a chosen file or photo on a TV or speaker (Chromecast or DLNA), or print it.</p><q>Play this on the TV.</q></li>
+          <li data-status="planned"><div class="cap-head"><b>Cast to a TV or speaker</b><span class="tags"><span class="chip chip-planned">Planned</span></span></div><p>Play a chosen file or photo on another screen. Not verified for this release.</p></li>
+          <li data-status="testing"><div class="cap-head"><b>Print</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Print a document or photo.</p></li>
           <li data-status="testing"><div class="cap-head"><b>Smart home</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Lights, climate and scenes through Home Assistant.</p><q>Turn off the living room lights.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Telegram remote</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Message Haley from another device.</p><q>Pair Telegram.</q></li>
           <li data-status="testing"><div class="cap-head"><b>UWB readiness</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Reported on Android 16 or newer.</p></li>
@@ -431,7 +434,7 @@
 
   <section class="charge-section" id="in-charge" aria-labelledby="charge-title">
     <div class="hp-inner hp-section">
-      <div class="section-intro"><h2 id="charge-title"><span class="h-topic">Permissions and privacy<i>Your phone, your rules</i></span>You stay in charge.</h2><p>Haley asks for a lot of access because she does a lot. Each permission belongs to a feature and is asked when you first use it. You can start by typing with none of them, and turn any of them off in Android’s settings.</p></div>
+      <div class="section-intro"><h2 id="charge-title"><span class="h-topic">Permissions and privacy<i>Your phone, your rules</i></span>You stay in charge.</h2><p>Haley asks for a lot of access because she does a lot. Each permission belongs to a feature. You can start using basic typed features without granting optional permissions; Android may prompt for access during setup or the first time a feature needs it. You can turn permissions off in Android’s settings.</p></div>
       <h3 class="perm-title">What she asks for, and why</h3>
       <ul class="perm-list">
         <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><div><b>Microphone</b><p>For the wake word and to hear you. Her own speech recognition runs on the phone.</p></div></li>
@@ -447,7 +450,7 @@
       <div class="promise-grid">
         <div><h3>The online switch</h3><p>Online features start switched off. The switch controls requests to online models and services. Model downloads, integrations you set up yourself, and Android’s own functions are separate.</p></div>
         <div><h3>What goes online</h3><p>When you use an online model or connected service, Haley sends it the information your request needs. That service’s own privacy policy applies.</p></div>
-        <div><h3>She checks first</h3><p>Haley reads your email or text back to you and waits for your yes before she sends it. If you’d rather not be asked each time, you can tell her so, separately for texts and email.</p></div>
+        <div><h3>She reads back first</h3><p>By default, Haley reads outgoing texts and emails back for confirmation. You can change each setting.</p></div>
         <div><h3>Memory is yours</h3><p>Learning is on by default. You can switch it off, and review, correct or erase what she has learned. Memory is encrypted on the phone.</p></div>
       </div>
       <p class="soft privacy-foot">No Haley account, no ads, no developer-run analytics. Saved scans and charts are kept in Haley’s private app storage, without extra encryption.</p>
@@ -461,6 +464,7 @@
       <li>Most abilities are still <b>in testing</b>; the field guide labels each one, and the 0.1.0-dev release build is still being checked on a phone.</li>
       <li><b>Song making</b> is partial and in testing.</li>
       <li><b>Sensors and alerts</b> are in testing.</li>
+      <li>Offline translation uses language packs. <b>Live interpreting and casting</b> are not verified for this release.</li>
       <li>The <b>coding workspace on Lite</b> is in testing; voice coding needs Full.</li>
       <li><b>Google connections</b> stay in testing until Google’s app verification is done.</li>
       <li><b>Phone-to-PC sync</b> is experimental and not supported in this release.</li>
@@ -478,11 +482,11 @@
     </div>
     <div class="faq">
       <details data-release="pre"><summary>When can I download Haley?</summary><p>Not yet. The first public release is planned as a free download, on itch.io and GitHub.</p></details>
-      <details><summary>Will my phone run her?</summary><p>Haley needs Android 8 or newer and an ARM phone. Take Full if your phone supports arm64-v8a apps, and Lite if it supports only armeabi-v7a. Larger models need a powerful phone and plenty of free storage.</p></details>
+      <details><summary>Will my phone run her?</summary><p>Haley needs Android 8 or newer and an ARM phone. Choose Full if supported app ABIs include arm64-v8a, otherwise Lite if they include armeabi-v7a. No x86 build. Larger models need a powerful phone and plenty of free storage.</p></details>
       <details><summary>Does she work without the internet?</summary><p>Much of her work does, once you’ve downloaded the models you want. Not every feature is offline: news, weather, web search, online models and connected accounts need a connection, and Lite needs an online model for chat, pictures and sounds.</p></details>
       <details><summary>Do I need an account?</summary><p>No. Haley has no account of her own. You only sign in to services you choose to connect.</p></details>
-      <details><summary>Can she help me code?</summary><p>A web coding workspace with live preview and versions is included and still in testing. Voice coding needs Haley Full. Haley never pushes code anywhere by herself.</p></details>
-      <details><summary>Can I see the source code?</summary><p data-release="pre">The source will be published with the first public release, under the GNU GPL, version 3 or later. The <a href="https://github.com/Hymlock/haley-models">model files we host</a> are already public, with their licences.</p><p data-release="live">Yes. Haley is free software under the GNU GPL, version 3 or later. The source is on <a href="https://github.com/Hymlock/project-haley">GitHub</a>, and the complete source archive for each version is with its APKs.</p></details>
+      <details><summary>Can she help me code?</summary><p>Edit web projects by touch, preview changes and compare saved versions. Projects use Documents/Haley/Code when available, otherwise app storage. Local Git history and Lite editing are in testing. Voice coding needs Full with its chat model. Haley never pushes code anywhere by herself.</p></details>
+      <details><summary>Can I see the source code?</summary><p data-release="pre">The source will be published with the first public release, under the GNU GPL version 3. The <a href="https://github.com/Hymlock/haley-models">model files we host</a> are already public, with their licences.</p><p data-release="live">Yes. Haley is free software under the GNU GPL version 3. The source is on <a href="https://github.com/Hymlock/project-haley">GitHub</a>, and the complete source archive for each version is with its APKs.</p></details>
       <details><summary>Is there an iPhone or PC version?</summary><p>No iPhone version. A separate Windows version is in testing and is not part of this download.</p></details>
     </div>
     <p class="status-line pc-note"><strong>On your PC:</strong> a separate Windows version of Haley is in testing and is not part of this download. Phone-to-PC sync is experimental and not supported in this release.</p>
@@ -491,7 +495,8 @@
 
   <section class="hp-inner closing" aria-label="About this release">
     <p class="young-note">Haley works, but she is young: expect rough edges and changes between versions. The screens shown here are development examples, not a promise that every feature is finished or available on every device.</p>
-    <p class="credit">Haley is based on <a href="https://github.com/AbuZar-Ansarii/Jarvis">Jarvis</a> by AbuZar Ansarii, used under the MIT License. Haley is free and open source under the GNU GPL, version 3 or later.<span data-release="live"> The complete source for this version is in the downloads and on GitHub: <a href="https://github.com/Hymlock/project-haley">github.com/Hymlock/project-haley</a>.</span> Bundled and downloadable models have their own licences.</p>
+    <p class="credit">Haley is based on <a href="https://github.com/AbuZar-Ansarii/Jarvis">Jarvis</a> by AbuZar Ansarii, used under the MIT License. Haley is free and open source under the GNU GPL version 3.<span data-release="live"> The complete source for this version is in the downloads and on GitHub: <a href="https://github.com/Hymlock/project-haley">github.com/Hymlock/project-haley</a>.</span> Bundled and downloadable models have their own licences.</p>
+    <p class="ai-note">AI tools helped develop Haley and create promotional artwork. Generated answers can be wrong.</p>
     <p class="made-by">Created by <a href="https://hymlock.github.io/">Hymlock Groves</a>.</p>
     <div class="hp-legal"><a href="credits/">Credits and licences</a><a href="/haley/privacy/">Privacy</a><a href="/haley/terms/">Terms</a></div>
   </section>
