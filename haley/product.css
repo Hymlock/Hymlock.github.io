@@ -523,3 +523,8 @@ html:has(.shot-viewer[open]){overflow:hidden;scrollbar-gutter:stable}
 @media(hover:hover) and (pointer:fine){.haley-product .card-kind a:hover{border-color:var(--mint)}}
 @media(max-width:520px){.card-kinds-grid{grid-template-columns:minmax(0,1fr)}}
 .voice-first .hl-text{justify-content:flex-start}.voice-first .hl-text .tags{align-self:flex-start}.voice-first h3{margin:2.2rem 0 0}.voice-first .say-list+.soft{margin-top:1.2rem}
+.vg-stuck{margin:1.8rem 0;padding:1.4rem 1.5rem;border-radius:18px;background:linear-gradient(160deg,#0e3a35,#122a3a 70%);border:1px solid #64ead488}.vg-stuck .hl-say{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 .5rem}.vg-stuck p{margin:0;color:#DCE7E5}
+.vg-toc{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.2rem 0 0}.vg-toc a{padding:.35rem .8rem;border:1px solid var(--line);border-radius:2rem;font-size:.92rem;text-decoration:none}
+.vg-group{margin:2.6rem 0}.vg-group h2{margin:0 0 .4rem}.vg-table{overflow-x:auto}.vg-table th q{display:block;font-style:italic;margin:.1rem 0}.vg-table td:last-child{white-space:nowrap}
+.voice-guide .vg-group h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
+@media(max-width:640px){.vg-table thead{display:none}.vg-table table,.vg-table tbody{display:block}.vg-table tr{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;padding:.9rem 0;border-top:1px solid #4b6b674d}.vg-table th,.vg-table td{border:0;padding:0}.vg-table th{grid-column:1/-1}.vg-table td:nth-child(2){grid-column:1/-1}.vg-table td:nth-child(3){font-size:.9rem}.vg-table td:nth-child(3)::before{content:"Needs: ";color:var(--ring-a)}}
