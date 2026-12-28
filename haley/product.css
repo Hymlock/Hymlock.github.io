@@ -522,3 +522,4 @@ html:has(.shot-viewer[open]){overflow:hidden;scrollbar-gutter:stable}
 .card-kind a:focus-visible{outline:2px solid var(--card-accent);outline-offset:4px}
 @media(hover:hover) and (pointer:fine){.haley-product .card-kind a:hover{border-color:var(--mint)}}
 @media(max-width:520px){.card-kinds-grid{grid-template-columns:minmax(0,1fr)}}
+.voice-first .hl-text{justify-content:flex-start}.voice-first .hl-text .tags{align-self:flex-start}.voice-first h3{margin:2.2rem 0 0}.voice-first .say-list+.soft{margin-top:1.2rem}
