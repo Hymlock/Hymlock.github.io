@@ -528,3 +528,20 @@ html:has(.shot-viewer[open]){overflow:hidden;scrollbar-gutter:stable}
 .vg-group{margin:2.6rem 0}.vg-group h2{margin:0 0 .4rem}.vg-table{overflow-x:auto}.vg-table th q{display:block;font-style:italic;margin:.1rem 0}.vg-table td:last-child{white-space:nowrap}
 .voice-guide .vg-group h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
 @media(max-width:640px){.vg-table thead{display:none}.vg-table table,.vg-table tbody{display:block}.vg-table tr{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;padding:.9rem 0;border-top:1px solid #4b6b674d}.vg-table th,.vg-table td{border:0;padding:0}.vg-table th{grid-column:1/-1}.vg-table td:nth-child(2){grid-column:1/-1}.vg-table td:nth-child(3){font-size:.9rem}.vg-table td:nth-child(3)::before{content:"Needs: ";color:var(--ring-a)}}
+
+/* Scatter and Organize share one window with one set of cards (radio buttons, works without script). */
+.card-walk.card-walk-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card-window{min-width:0;display:flex;flex-direction:column}
+.cw-controls{order:2;display:flex;gap:.4rem;margin:.75rem 0 0;padding:0;border:0}
+.cw-controls label{cursor:pointer;padding:.4rem .9rem;border:1px solid #4e8174;border-radius:2rem;background:#12302f;color:#e9f7ef;font-weight:650;font-size:.94rem}
+.cw-frame{order:1;display:grid;overflow:hidden;border:1px solid #455564;border-radius:18px;outline:4px solid #060d12;box-shadow:0 0 0 5px #3c5462,0 18px 40px #0009;background:#111528;aspect-ratio:824/1280}
+.cw-shot{grid-area:1/1;width:100%;height:100%;object-fit:contain;opacity:0;visibility:hidden;transition:opacity 220ms ease,visibility 0s linear 220ms}
+.cw-caps{order:3;padding:.6rem 0;font-size:.94rem}
+.cw-cap{display:none;margin:0;overflow-wrap:anywhere}
+.cw-cap b{display:inline-block;color:#ecf8f9;font-size:1.1em;margin-block-end:.3rem}.cw-cap b span{color:var(--card-accent);margin-inline-end:.35em}
+#cw-1:checked~.cw-frame .cw-shot-1,#cw-2:checked~.cw-frame .cw-shot-2{opacity:1;visibility:visible;transition:opacity 220ms ease}
+#cw-1:checked~.cw-caps .cw-cap-1,#cw-2:checked~.cw-caps .cw-cap-2{display:block}
+#cw-1:checked~.cw-controls [for=cw-1],#cw-2:checked~.cw-controls [for=cw-2]{background:#1f6f63;border-color:#8df0d8;color:#fff}
+#cw-1:focus-visible~.cw-controls [for=cw-1],#cw-2:focus-visible~.cw-controls [for=cw-2]{outline:2px solid var(--card-accent);outline-offset:3px}
+@media(max-width:850px){.card-walk.card-walk-3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card-walk-3 .card-window{grid-column:1/-1;max-width:22rem;justify-self:center;width:100%}}
+@media(prefers-reduced-motion:reduce){.cw-shot,#cw-1:checked~.cw-frame .cw-shot-1,#cw-2:checked~.cw-frame .cw-shot-2{transition:none}}
