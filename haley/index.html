@@ -162,7 +162,7 @@
   <section class="hp-inner hp-section field-guide" id="features" aria-labelledby="cap-title">
     <div class="section-intro"><p class="product-kicker">Haley’s field guide</p><h2 id="cap-title">Everything she can do.</h2><p>Open a card to see what’s inside, with something to say for each. The <a href="voice/">voice guide</a> has examples of supported voice commands, grouped by what you want to do. The label tells you how far along it is, and the tag tells you if it needs Full.</p>
       <dl class="legend"><div><dt><span class="chip chip-working">Working</span></dt><dd>Seen working on our own test phone.</dd></div><div><dt><span class="chip chip-testing">In testing</span></dt><dd>Built into Haley and still being checked.</dd></div><div><dt><span class="chip chip-planned">Planned</span></dt><dd>Not built yet.</dd></div><div><dt><span class="ed ed-full">Full only</span></dt><dd>Not in Lite.</dd></div><div><dt><span class="ed ed-online">Lite: online model</span></dt><dd>On Lite, only with an online model you connect.</dd></div></dl>
-      <p class="guide-note">Working labels come from test builds in December and from a check of the 0.1.0-dev release build on test phones. Full was checked on the PC’s 64-bit test phone, not on a real 64-bit phone.</p>
+      <p class="guide-note">Working labels come from test builds in December and from a check of the 0.1.0-dev release build on test phones. Full was checked on the PC’s 64-bit test phone; on a real 64-bit phone, only sound edits were tried.</p>
     </div>
     <div class="guide-tools" hidden>
       <label class="guide-search"><span class="sr">Search what Haley can do</span><input type="search" id="cap-search" placeholder="Search, like “alarm” or “photo”" autocomplete="off"></label>
@@ -494,7 +494,7 @@
   <section class="hp-inner hp-section status-section" id="status" aria-labelledby="status-title">
     <h2 id="status-title" class="h-small">What’s still young</h2>
     <ul class="young-list">
-      <li>Most abilities are still <b>in testing</b>; the field guide labels each one. Full’s release build was checked on the PC’s 64-bit test phone, not on a real 64-bit phone.</li>
+      <li>Most abilities are still <b>in testing</b>; the field guide labels each one. Full’s release build was checked on the PC’s 64-bit test phone; on a real 64-bit phone, only sound edits were tried.</li>
       <li><b>Song making</b> is partial and in testing.</li>
       <li><b>Sensors and alerts</b> are in testing.</li>
       <li>Full includes M2M100 for offline translation. Both editions can use downloaded Opus-MT language packs. <b>Live interpreting and casting</b> are not verified for this release.</li>
@@ -506,11 +506,11 @@
     <div class="known-issues" id="known-issues" data-release="live"><h3>Known issues you may meet</h3>
       <ul>
         <li>Before you open or save documents by name, choose a folder for Haley: in her Permissions, tap Selected Phone Folder and pick one (All Files Access alone isn't enough).</li>
-        <li>Sound edits worked on a real 32-bit phone (three out of three). On the PC's 32-bit test phone, Haley closed during the edit both times, and on the 64-bit test phone the edits didn't finish. They haven't been checked on a real 64-bit phone. If an edit doesn't finish, tap Cancel edit; your original is kept.</li>
+        <li>Sound edits worked on a real 32-bit phone and on a real 64-bit phone (three out of three on each); on the 64-bit phone, Cancel edit stopped the edit and the original still played. On the PC's 32-bit test phone, Haley closed during the edit both times, and on the PC's 64-bit test phone the edits didn't finish. If an edit doesn't finish, tap Cancel edit; your original is kept.</li>
         <li>To play a recording, open Haley's app. Playing from the panel doesn't work yet.</li>
         <li>On slides, Find may need a second try.</li>
       </ul>
-      <details><summary>All 42 known issues, the same list as the release notes</summary>
+      <details><summary>All 46 known issues, the same list as the release notes</summary>
       <ul>
         <li>In the code editor, the first letters typed after you tap at the end of a word, or while the keyboard is closing after Save, can be missed. Check the word, and type them again.</li>
         <li>The small Haley box may say "Say “Haley” to ask for more" before the wake word is set up.</li>
@@ -522,7 +522,7 @@
         <li>In an Office document on a card, the keyboard may once in a while not come up when you tap right after Edit. Each tap asks for the keyboard afresh, so tap the cell or the text again.</li>
         <li>Recording is in testing. Recording with the record button, and stopping it by voice from her panel (over Home, over another app and with the studio card open), were checked on emulators of both editions, with the clip saved and played back. They weren't checked on a real 32-bit phone, and stopping a recording with the phone locked wasn't tested. Asking by voice to start recording may open the phone's own recorder app or not start, so use the button.</li>
         <li>To play a recording, open Haley's app. Playing from the panel doesn't work yet.</li>
-        <li>Sound edits worked on a real 32-bit phone (three out of three). On the PC's 32-bit test phone, Haley closed during the edit both times, and on the 64-bit test phone the edits didn't finish. They haven't been checked on a real 64-bit phone. If an edit doesn't finish, tap Cancel edit; your original is kept.</li>
+        <li>Sound edits worked on a real 32-bit phone and on a real 64-bit phone (three out of three on each); on the 64-bit phone, Cancel edit stopped the edit and the original still played. On the PC's 32-bit test phone, Haley closed during the edit both times, and on the PC's 64-bit test phone the edits didn't finish. If an edit doesn't finish, tap Cancel edit; your original is kept.</li>
         <li>With nothing playing, "stop playing" can answer "Paused."</li>
         <li>"Play it" from the panel, with a clip open, looks for an app called "it".</li>
         <li>In the code view, the file list doesn’t open by touch.</li>
@@ -548,12 +548,16 @@
         <li>With a live document and Files both open, Organize may say the cards don't fit, and Files can stay over the document's Edit button. Move or close Files.</li>
         <li>After you close a document's card with X, the next request can still be told that the document is open.</li>
         <li>If a "Do you mean…" question is left for about three minutes, tapping one of its buttons asks again instead of taking your choice. Tap it soon after she asks, or say your answer.</li>
+        <li>On the PC's 64-bit test phone, first-run setup closed to the home screen for a newly added Android user, right after the permissions page opened. The cause isn't known. On a real 64-bit phone, setup opened and stayed open. If it closes, open Haley again.</li>
         <li>Haley Full hasn't been confirmed on Android 11: an earlier test build stopped at start on an Android 11 emulator, and the cause isn't known yet.</li>
         <li>With the code view open, typing on a physical keyboard goes into Haley's message box behind it. Use the on-screen keyboard to type code.</li>
         <li>Opening a plain text file by name, such as "open Shopping list.txt", may hand it to another app's chooser, and words you dictate next can go into the document that is still open in Haley. Close the open document first.</li>
         <li>While the "Picture details" window is open, the assist button doesn't bring up Haley's panel. Close that window first.</li>
         <li>"Open my web project …", which Haley herself suggests, doesn't open the project yet. Say "open the web project" and its name instead, for example "open the web project Tip Calculator".</li>
         <li>Word, Excel, PowerPoint, OpenDocument and CSV files you open by name open in Haley's own card. Other kinds of file, such as PDFs, pictures, sounds, videos, text and zip files, are handed to an app on the phone; if no app on the phone takes that kind of file, Haley says so and nothing opens. Zip files can also be listed, zipped and unzipped in Haley.</li>
+        <li>When a file won't open, the reason is shown below the file list, so it can be off the screen. Scroll down to see it.</li>
+        <li>If you don't answer a question about saving soon, it expires. Your edits stay; ask again to save.</li>
+        <li>While you have control of a spreadsheet, Haley won't save or open another file until you say "resume".</li>
       </ul>
       </details>
     </div>
