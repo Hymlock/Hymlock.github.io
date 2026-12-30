@@ -24,14 +24,14 @@
             <p class="dl-abi">64-bit · arm64-v8a</p>
             <p class="dl-meta">{FULL_SIZE} · {RELEASE_DATE} · Android 8+</p>
             <a class="hp-button" href="https://github.com/Hymlock/project-haley/releases/download/v0.1.0-dev/haley-0.1.0-dev-full-arm64.apk">Download Full <span class="sr">(arm64-v8a APK)</span></a>
-            <p>Full supports local chat, pictures and sound with compatible models. Song generation is partial and in testing. Word and Excel editing are in testing on both editions; PowerPoint editing is on Full only, and Lite opens PowerPoint files to view only in this version. Office editing needs Android 12+ and Android System WebView 98+.</p>
+            <p>Full supports local chat, pictures and sound with compatible models. Song generation is partial and in testing. Word and Excel editing are in testing on both editions; presentation editing is partial and in testing on both editions. Office editing needs Android 12+ and Android System WebView 98+.</p>
           </article>
           <article class="dl-card dl-lite" aria-labelledby="dl-lite-name">
             <h2 id="dl-lite-name">Haley Lite</h2>
             <p class="dl-abi">32-bit · armeabi-v7a</p>
             <p class="dl-meta">{LITE_SIZE} · {RELEASE_DATE} · Android 8+</p>
             <a class="hp-button" href="https://github.com/Hymlock/project-haley/releases/download/v0.1.0-dev/haley-0.1.0-dev-lite-armv7.apk">Download Lite <span class="sr">(armeabi-v7a APK)</span></a>
-            <p>Lite omits the local chat, picture, sound and song engines. Word and Excel editing are included and in testing, and PowerPoint files open to view only in this version, with Android 12+ and Android System WebView 98+ required. A compatible online provider can answer questions and handle some AI requests, but doesn’t make charts, documents or code projects in this release.</p>
+            <p>Lite omits the local chat, picture, sound and song engines. Word and Excel editing are included and in testing, and presentation editing is partial and in testing, with Android 12+ and Android System WebView 98+ required. A compatible online provider can answer questions and handle some AI requests, but doesn’t make charts, documents or code projects in this release.</p>
           </article>
           <p class="dl-also">Also on <a href="https://hymlock-groves.itch.io/project-haley">itch.io</a> and <a href="https://github.com/Hymlock/project-haley/releases">GitHub Releases</a>, with the changelog, checksums and source archive.</p>
         </div>
@@ -89,6 +89,7 @@
       <li><b>Allow the install.</b> If prompted, allow your browser or file manager to install this APK.</li>
       <li><b>Install.</b> Afterwards you can turn that permission off again in Android’s settings.</li>
       <li><b>Open Haley</b> and follow the first-run setup. Review permission requests for the features you choose.</li>
+      <li><b>Choose a folder for your documents.</b> Before you open or save documents by name: in her Permissions, tap Selected Phone Folder and pick one (All Files Access alone isn’t enough).</li>
       <li class="first-win"><b>Your first success, no model needed.</b> Type <q>Open the calculator.</q> Then go to your home screen and say <q>Haley, open the calculator.</q></li>
       <li><b>Then choose one job</b> in Model setup, check your free storage and what fits your phone, download it, and try it. Wi‑Fi is a good idea for the large files.</li>
     </ol>
@@ -122,7 +123,7 @@
       </div>
       <div>
         <h3 class="h-small" id="size-lite">Haley Lite</h3>
-        <p class="soft"><b>In the APK:</b> the wake word and hearing, the sound recognizer, the text reader and the JavaScript engine. Lite has no on-phone chat, picture, sound or song engines, so there are no large models for those jobs to download; an online model you connect can do some of that work. Word and Excel editing are included and in testing, and PowerPoint files open to view only in this version (Android 12+ and Android System WebView 98+ required).</p>
+        <p class="soft"><b>In the APK:</b> the wake word and hearing, the sound recognizer, the text reader and the JavaScript engine. Lite has no on-phone chat, picture, sound or song engines, so there are no large models for those jobs to download; an online model you connect can do some of that work. Word and Excel editing are included and in testing, and presentation editing is partial and in testing (Android 12+ and Android System WebView 98+ required).</p>
         <div class="table-wrap" tabindex="0" role="region" aria-labelledby="size-lite"><table class="model-table"><thead><tr><th scope="col">Job</th><th scope="col">Download</th><th scope="col">Size</th></tr></thead><tbody>
           <tr><th scope="row">Translation</th><td>Opus-MT language packs, one per language pair</td><td>Shown in the app</td></tr>
         </tbody></table></div>
@@ -161,7 +162,7 @@
   <section class="hp-inner hp-section field-guide" id="features" aria-labelledby="cap-title">
     <div class="section-intro"><p class="product-kicker">Haley’s field guide</p><h2 id="cap-title">Everything she can do.</h2><p>Open a card to see what’s inside, with something to say for each. The <a href="voice/">voice guide</a> has examples of supported voice commands, grouped by what you want to do. The label tells you how far along it is, and the tag tells you if it needs Full.</p>
       <dl class="legend"><div><dt><span class="chip chip-working">Working</span></dt><dd>Seen working on our own test phone.</dd></div><div><dt><span class="chip chip-testing">In testing</span></dt><dd>Built into Haley and still being checked.</dd></div><div><dt><span class="chip chip-planned">Planned</span></dt><dd>Not built yet.</dd></div><div><dt><span class="ed ed-full">Full only</span></dt><dd>Not in Lite.</dd></div><div><dt><span class="ed ed-online">Lite: online model</span></dt><dd>On Lite, only with an online model you connect.</dd></div></dl>
-      <p class="guide-note">Working labels come from test builds in December. The 0.1.0-dev release build is still being checked on a phone.</p>
+      <p class="guide-note">Working labels come from test builds in December and from a check of the 0.1.0-dev release build on test phones. Full was checked on the PC’s 64-bit test phone, not on a real 64-bit phone.</p>
     </div>
     <div class="guide-tools" hidden>
       <label class="guide-search"><span class="sr">Search what Haley can do</span><input type="search" id="cap-search" placeholder="Search, like “alarm” or “photo”" autocomplete="off"></label>
@@ -302,7 +303,7 @@
           <li data-status="testing" data-ed="online"><div class="cap-head"><b>Songs with singing</b><span class="tags"><span class="chip chip-testing">In testing</span><span class="ed ed-online">Lite: online model</span></span></div><p>She writes the lyrics first, then sings them.</p></li>
           <li data-status="testing"><div class="cap-head"><b>Media control</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Play, pause, skip, seek, shuffle and repeat in supported players, or pause in 20 minutes.</p><q>What’s playing?</q></li>
           <li data-status="working"><div class="cap-head"><b>Play something in its own app</b><span class="tags"><span class="chip chip-working">Working</span></span></div><p>Opens your request for an audiobook or music in the app you already use. Some apps, YouTube among them, may only show the results and not start playing.</p><q>Open Audible and play my book.</q></li>
-          <li data-status="testing"><div class="cap-head"><b>Record and transcribe</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Voice memos, transcribed on the phone. Recording is in testing: the record button on Haley’s screen recorded and saved in our test of Lite, and isn’t confirmed on Full yet. Asking by voice may open the phone’s own recorder app or not start, so use the button. The summary and to-dos need the chat model, or an online one on Lite.</p><q>Transcribe my last recording.</q></li>
+          <li data-status="testing"><div class="cap-head"><b>Record and transcribe</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Voice memos, transcribed on the phone. Recording is in testing: the record button, and stopping by voice from her panel, were checked on emulators of both editions. Asking by voice to start may open the phone’s own recorder app or not start, so use the button. To play a recording, open Haley’s app: playing from the panel doesn’t work yet. The summary and to-dos need the chat model, or an online one on Lite.</p><q>Transcribe my last recording.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Audio and video studio</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Trim, cut, join, fade, change speed, convert, or take the sound out of a video.</p><q>Trim it to the first 30 seconds.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Use it on your phone</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Set a sound you made as a ringtone, alarm or notification.</p><q>Set that sound as my ringtone.</q></li>
         </ul>
@@ -328,9 +329,9 @@
         <ul class="cap-items">
           <li data-status="testing"><div class="cap-head"><b>List your documents</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Without opening the app.</p><q>List my documents.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Read and summarize</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Reading aloud works on both. Summaries need Full with its local chat model.</p><q>Read this document.</q></li>
-          <li data-status="testing"><div class="cap-head"><b>Office editing</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Word, Excel, PowerPoint and OpenDocument editing are in testing on Full; Lite edits Word, Excel and OpenDocument text and spreadsheets, and opens presentations to view only in this version; PDFs can be read and exported, but PDF editing is not offered in this release. Needs Android 12 or newer and Android System WebView 98 or newer. Open one document at a time in a live card, without bringing Haley full screen, and switch to full screen and back with your unsaved edits. Ask Haley to type or set a number in a cell, no chat model needed. Tap Edit to take over and type with the on-screen keyboard, in the card or full screen; say resume or tap Resume Haley to hand it back. Closing a document with unsaved edits asks first. The editor also offers Find, Undo, Redo and Save a copy. On Lite, slides can only be viewed; Find, selected-text reading, editing, Undo/Redo, Save a copy and export are unavailable. Check edits before saving. Presentation editing is partial on Full. Lite opens slides for viewing only. Lite shows PowerPoint files and can't search, export or save copies of them yet; the original file stays as it is, and you can copy or share it from your phone's Files app.</p><q>Set cell B7 to 125.</q></li>
+          <li data-status="testing"><div class="cap-head"><b>Office editing</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Word, Excel, PowerPoint and OpenDocument editing are in testing on both editions; PDFs can be read and exported, but PDF editing is not offered in this release. Needs Android 12 or newer and Android System WebView 98 or newer. Open one document at a time in a live card, without bringing Haley full screen, and switch to full screen and back with your unsaved edits. Ask Haley to type or set a number in a cell, no chat model needed. Tap Edit to take over and type with the on-screen keyboard, in the card or full screen; say resume or tap Resume Haley to hand it back. Closing a document with unsaved edits asks first. The editor also offers Find, Undo, Redo and Save a copy. Check edits before saving. Presentation editing is partial and in testing on both editions.</p><q>Set cell B7 to 125.</q></li>
           <li data-status="testing"><div class="cap-head"><b>New documents</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Write a new document or start a blank spreadsheet. Drafting the writing needs Full with its local chat model; on Lite, start a blank document and write it yourself by touch.</p><q>Write a document about growing herbs.</q></li>
-          <li data-status="testing"><div class="cap-head"><b>Charts</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>From a table, or a photo of one, on the Document chart screen. Saying “Make a chart from this document” with a table (CSV) document in front of you needs no model. Charts from a photo, or other requests, need Full with its local chat model; an online model doesn’t make charts in this release.</p><q>Make a chart from this document.</q></li>
+          <li data-status="testing"><div class="cap-head"><b>Charts</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>From a table, or a photo of one, on the Document chart screen. Charts from an opened spreadsheet don’t work yet. Charts from a photo, or other requests, need Full with its local chat model; an online model doesn’t make charts in this release.</p><q>Make a chart from this receipt.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Text from a photo</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Reads printed text from a photo, on the phone.</p><q>Read the text in this photo.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Scan and translate</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>Photograph a page, or save a translation as a PDF.</p><q>Translate this document to French.</q></li>
           <li data-status="testing"><div class="cap-head"><b>Fill in a form</b><span class="tags"><span class="chip chip-testing">In testing</span></span></div><p>With Screen Control on and a form visible, Haley suggests familiar fields from details she already knows. Review the suggested entries and confirm before she types; she never presses Submit. Unusual fields may need Full’s on-phone model; online models aren’t used.</p></li>
@@ -493,15 +494,69 @@
   <section class="hp-inner hp-section status-section" id="status" aria-labelledby="status-title">
     <h2 id="status-title" class="h-small">What’s still young</h2>
     <ul class="young-list">
-      <li>Most abilities are still <b>in testing</b>; the field guide labels each one, and the 0.1.0-dev release build is still being checked on a phone.</li>
+      <li>Most abilities are still <b>in testing</b>; the field guide labels each one. Full’s release build was checked on the PC’s 64-bit test phone, not on a real 64-bit phone.</li>
       <li><b>Song making</b> is partial and in testing.</li>
       <li><b>Sensors and alerts</b> are in testing.</li>
       <li>Full includes M2M100 for offline translation. Both editions can use downloaded Opus-MT language packs. <b>Live interpreting and casting</b> are not verified for this release.</li>
       <li>Generating a web project from a description needs Full with its local chat model. Lite supports manual editing in testing. Connecting an online model does not make charts, documents or code projects for you in this release.</li>
-      <li><b>Word and Excel editing</b> are in testing on both editions; <b>PowerPoint editing</b> is on Full only, and Lite opens PowerPoint files to view only in this version. Office editing needs Android 12+ with Android System WebView 98+; <b>PDF editing</b> is not offered in this release. On a shared or current photo, use the hold menu’s <b>Details</b>; asking for details by voice can open your history instead.</li>
+      <li><b>Word and Excel editing</b> are in testing on both editions; <b>presentation editing</b> is partial and in testing on both editions. Office editing needs Android 12+ with Android System WebView 98+; <b>PDF editing</b> is not offered in this release. On a shared or current photo, use the hold menu’s <b>Details</b>; asking for details by voice can open your history instead.</li>
       <li><b>Google connections</b> stay in testing until Google’s app verification is done.</li>
       <li><b>Phone-to-PC sync</b> is experimental and not supported in this release.</li>
     </ul>
+    <div class="known-issues" id="known-issues" data-release="live"><h3>Known issues you may meet</h3>
+      <ul>
+        <li>Before you open or save documents by name, choose a folder for Haley: in her Permissions, tap Selected Phone Folder and pick one (All Files Access alone isn't enough).</li>
+        <li>Sound edits worked on a real 32-bit phone (three out of three). On the PC's 32-bit test phone, Haley closed during the edit both times, and on the 64-bit test phone the edits didn't finish. They haven't been checked on a real 64-bit phone. If an edit doesn't finish, tap Cancel edit; your original is kept.</li>
+        <li>To play a recording, open Haley's app. Playing from the panel doesn't work yet.</li>
+        <li>On slides, Find may need a second try.</li>
+      </ul>
+      <details><summary>All 42 known issues, the same list as the release notes</summary>
+      <ul>
+        <li>In the code editor, the first letters typed after you tap at the end of a word, or while the keyboard is closing after Save, can be missed. Check the word, and type them again.</li>
+        <li>The small Haley box may say "Say “Haley” to ask for more" before the wake word is set up.</li>
+        <li>Office editing (Word, Excel, PowerPoint, OpenDocument) is in testing on both editions. Presentation support is partial; check edits and saved copies before relying on them. PDFs can be read and exported; PDF editing is not offered in this release.</li>
+        <li>Asking "What is this presentation about?" with slides open can start the question about the camera instead of answering.</li>
+        <li>Typing "switch to style.css" in Haley's small panel is taken as an app name; switch files in her code screen instead.</li>
+        <li>When more than one app can open a file, Haley's panel may stay in front of Android's app list. Press Back or tap Stop listening to see it.</li>
+        <li>On a shared or current photo, use the hold menu's Details; asking for details by voice can open your history instead.</li>
+        <li>In an Office document on a card, the keyboard may once in a while not come up when you tap right after Edit. Each tap asks for the keyboard afresh, so tap the cell or the text again.</li>
+        <li>Recording is in testing. Recording with the record button, and stopping it by voice from her panel (over Home, over another app and with the studio card open), were checked on emulators of both editions, with the clip saved and played back. They weren't checked on a real 32-bit phone, and stopping a recording with the phone locked wasn't tested. Asking by voice to start recording may open the phone's own recorder app or not start, so use the button.</li>
+        <li>To play a recording, open Haley's app. Playing from the panel doesn't work yet.</li>
+        <li>Sound edits worked on a real 32-bit phone (three out of three). On the PC's 32-bit test phone, Haley closed during the edit both times, and on the 64-bit test phone the edits didn't finish. They haven't been checked on a real 64-bit phone. If an edit doesn't finish, tap Cancel edit; your original is kept.</li>
+        <li>With nothing playing, "stop playing" can answer "Paused."</li>
+        <li>"Play it" from the panel, with a clip open, looks for an app called "it".</li>
+        <li>In the code view, the file list doesn’t open by touch.</li>
+        <li>Hardware-keyboard accent (dead) keys are unsupported in Office documents; use the on-screen keyboard for accents.</li>
+        <li>A document's card left open from earlier can stay on "Live document hidden or loading." when the panel opens. Your unsaved edits are kept: open the document again by name, for example "open Fruit stock.xlsx", to bring it back.</li>
+        <li>Asking Haley to write a note, such as "write a short note about watering the garden", may not produce one. Writing a new note or document needs Haley Full and its chat model.</li>
+        <li>Sound cards on Full weren't tested on a phone for this build; they need a real 64-bit phone, which we didn't have for this check.</li>
+        <li>Charts from an opened spreadsheet don't work yet.</li>
+        <li>On a slow phone, stopping a recording can take longer than Haley waits. She then says she can't tell whether it stopped, although it was saved. Check your recordings.</li>
+        <li>"open hello.py" isn't found as a file. "open the file hello.py" finds it, but then needs an app on the phone that opens it.</li>
+        <li>A live spreadsheet can draw over the top of the coding panel. Press Back once to close the document.</li>
+        <li>If the keyboard doesn't come up in a spreadsheet, tap the cell once more.</li>
+        <li>On slides, Find may need a second try.</li>
+        <li>Near the 200,000-character limit of a text document, a paste with emoji can be refused. Haley shows the refusal and the text stays in the box.</li>
+        <li>After you save a copy of a spreadsheet, Close can still say it has edits that aren't saved. The copy has them, so you can close it.</li>
+        <li>The panel's web project card can show the old page after you change the code in the app.</li>
+        <li>In the code editor, Save can light up after only a tap, and saving then makes a version with no changes.</li>
+        <li>On a phone that can't run a chat model, such as many 32-bit phones, saying "yes" to a discard after a newer edit, or "discard" on an empty new document, can answer "This phone cannot run a chat model…". Nothing is lost.</li>
+        <li>When Haley offers a list of apps from her panel, the panel can cover it.</li>
+        <li>When an answer is slow, the panel can close first; the result then comes as a notification.</li>
+        <li>If you ask for a picture in Haley's app and then leave her screen, the picture stops and she says it couldn't be made. Stay on her screen, or ask from her panel.</li>
+        <li>If the phone's voice fails while she reads aloud, she can say she reached the end without having read it. Reading aloud wasn't confirmed on a 64-bit phone for this build.</li>
+        <li>With a live document and Files both open, Organize may say the cards don't fit, and Files can stay over the document's Edit button. Move or close Files.</li>
+        <li>After you close a document's card with X, the next request can still be told that the document is open.</li>
+        <li>If a "Do you mean…" question is left for about three minutes, tapping one of its buttons asks again instead of taking your choice. Tap it soon after she asks, or say your answer.</li>
+        <li>Haley Full hasn't been confirmed on Android 11: an earlier test build stopped at start on an Android 11 emulator, and the cause isn't known yet.</li>
+        <li>With the code view open, typing on a physical keyboard goes into Haley's message box behind it. Use the on-screen keyboard to type code.</li>
+        <li>Opening a plain text file by name, such as "open Shopping list.txt", may hand it to another app's chooser, and words you dictate next can go into the document that is still open in Haley. Close the open document first.</li>
+        <li>While the "Picture details" window is open, the assist button doesn't bring up Haley's panel. Close that window first.</li>
+        <li>"Open my web project …", which Haley herself suggests, doesn't open the project yet. Say "open the web project" and its name instead, for example "open the web project Tip Calculator".</li>
+        <li>Word, Excel, PowerPoint, OpenDocument and CSV files you open by name open in Haley's own card. Other kinds of file, such as PDFs, pictures, sounds, videos, text and zip files, are handed to an app on the phone; if no app on the phone takes that kind of file, Haley says so and nothing opens. Zip files can also be listed, zipped and unzipped in Haley.</li>
+      </ul>
+      </details>
+    </div>
     <p class="soft" data-release="live">What changed in each version is in the <a href="https://github.com/Hymlock/project-haley/releases">changelog on GitHub Releases</a>.</p>
   </section>
 
@@ -515,7 +570,7 @@
     </div>
     <div class="faq">
       <details data-release="pre"><summary>When can I download Haley?</summary><p>Not yet. The first public release is planned as a free download, on itch.io and GitHub.</p></details>
-      <details><summary>Will my phone run her?</summary><p>Haley needs Android 8 or newer and an ARM phone. Choose Full if supported app ABIs include arm64-v8a, otherwise Lite if they include armeabi-v7a. No x86 build. Word and Excel editing are in testing on both editions; PowerPoint editing is on Full only, and Lite opens PowerPoint files to view only in this version. Office editing requires Android 12 or newer and Android System WebView 98 or newer. Larger models need a powerful phone and plenty of free storage.</p></details>
+      <details><summary>Will my phone run her?</summary><p>Haley needs Android 8 or newer and an ARM phone. Choose Full if supported app ABIs include arm64-v8a, otherwise Lite if they include armeabi-v7a. No x86 build. Word and Excel editing are in testing on both editions; presentation editing is partial and in testing on both editions. Office editing requires Android 12 or newer and Android System WebView 98 or newer. Larger models need a powerful phone and plenty of free storage.</p></details>
       <details><summary>Does she work without the internet?</summary><p>Much of her work does, once you’ve downloaded the models you want. Not every feature is offline: news, weather, web search, online models and connected accounts need a connection, and Lite needs an online model for chat, pictures and sounds.</p></details>
       <details><summary>Do I need an account?</summary><p>No. Haley has no account of her own. You only sign in to services you choose to connect.</p></details>
       <details><summary>Can she help me code?</summary><p>Edit web projects by touch, preview changes and compare saved versions. Projects use Documents/Haley/Code when available, otherwise app storage. Local Git history and Lite editing are in testing. Generating a web project from a description needs Full with its local chat model. Lite supports manual editing in testing. Haley never pushes code anywhere by herself.</p></details>
