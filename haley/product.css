@@ -545,3 +545,21 @@ html:has(.shot-viewer[open]){overflow:hidden;scrollbar-gutter:stable}
 #cw-1:focus-visible~.cw-controls [for=cw-1],#cw-2:focus-visible~.cw-controls [for=cw-2]{outline:2px solid var(--card-accent);outline-offset:3px}
 @media(max-width:850px){.card-walk.card-walk-3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card-walk-3 .card-window{grid-column:1/-1;max-width:22rem;justify-self:center;width:100%}}
 @media(prefers-reduced-motion:reduce){.cw-shot,#cw-1:checked~.cw-frame .cw-shot-1,#cw-2:checked~.cw-frame .cw-shot-2{transition:none}}
+
+/* Real Android card examples. Keep each capture at its native aspect ratio. */
+.qa-cards{margin-block:clamp(2rem,5vw,4rem);scroll-margin-top:6rem}
+.qa-cards h3{margin-bottom:.5rem}
+.qa-cards>p{max-width:63ch;margin:0 0 1.4rem}
+.qa-cards nav{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.qa-cards nav a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .9rem;border:1px solid #477876;border-radius:2rem;background:#102a30;color:#cbfff4;text-decoration:none}
+.qa-cards nav a:hover{border-color:var(--card-accent);background:#1b4045}
+.qa-cards h4{border-top:1px solid #466364;padding:1.3rem 0 .35rem;font-size:1.15rem;margin:0;color:#e4f9f8}
+.qa-cards nav a:focus-visible,.qa-cards .shot a:focus-visible,.qa-grid .shot:target a{outline:3px solid var(--card-accent);outline-offset:4px}
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,12rem),1fr));align-items:start;gap:clamp(1rem,2vw,2rem);padding:1rem .4rem 2rem}
+.qa-grid .shot{min-width:0;margin:0 auto;width:100%;max-width:16rem;scroll-margin-top:6rem}
+@media(max-width:560px){.qa-grid{grid-template-columns:minmax(0,1fr);gap:1.6rem}.qa-grid .shot{max-width:20rem}}
+.haley-product .qa-grid .shot img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.haley-product .qa-grid .shot figcaption{font-size:.97rem;line-height:1.5}
+.qa-grid strong,.qa-grid small{display:block}
+.qa-grid strong{font-size:1.12rem;color:#efffff;margin:.9rem 0 .25rem}
+.qa-grid small{margin-top:.55rem;color:#a7c7ca}
