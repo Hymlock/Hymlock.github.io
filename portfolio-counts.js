@@ -48,6 +48,8 @@
   let counted = false;
   function ready() {
     if (document.visibilityState !== 'visible') return;
+    // Re-read the preference on a restored or newly visible page.
+    readPreference();
     if (!counted && !excluded && !navigator.webdriver) {
       counted = true;
       send(paths.visits, false);
